@@ -1,5 +1,7 @@
 import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, startDiscussion } from '@/app/meetings/actions'
+import { CopyButton } from '@/components/copy-button'
 import { Button } from '@/components/ui/button'
+import ReactMarkdown from 'react-markdown'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -119,9 +121,16 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                     {meeting.results.length > 0 ? (
                         <div className="space-y-6">
                             {meeting.results.map((result: { id: string; content: string; createdAt: Date }) => (
-                                <div key={result.id} className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg space-y-2">
-                                    <div className="text-xs text-gray-500">{new Date(result.createdAt).toLocaleString()}</div>
-                                    <div className="whitespace-pre-wrap leading-relaxed">{result.content}</div>
+                                <div key={result.id} className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg space-y-2 relative group">
+                                    <div className="flex justify-between items-start">
+                                        <div className="text-xs text-gray-500">{new Date(result.createdAt).toLocaleString()}</div>
+                                        <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <CopyButton text={result.content} />
+                                        </div>
+                                    </div>
+                                    <div className="prose dark:prose-invert max-w-none text-sm">
+                                        <ReactMarkdown>{result.content}</ReactMarkdown>
+                                    </div>
                                 </div>
                             ))}
                         </div>
