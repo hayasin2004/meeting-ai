@@ -1,4 +1,4 @@
-import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting } from '@/app/meetings/actions'
+import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, startDiscussion } from '@/app/meetings/actions'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -16,7 +16,9 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
 
     const deleteMeetingWithId = deleteMeeting.bind(null, meeting.id)
     const addAgendaItemWithId = addAgendaItem.bind(null, meeting.id)
+
     const addParticipantWithId = addParticipant.bind(null, meeting.id)
+    const startDiscussionWithId = startDiscussion.bind(null, meeting.id)
 
     return (
         <div className="container mx-auto py-10 space-y-8">
@@ -105,8 +107,45 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                         </form>
                     </CardContent>
                 </Card>
+
             </div>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>Discussion</CardTitle>
+                    <CardDescription>AI-generated discussion based on agenda and participants</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {meeting.results.length > 0 ? (
+                        <div className="space-y-6">
+                            {meeting.results.map((result: { id: string; content: string; createdAt: Date }) => (
+                                <div key={result.id} className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg space-y-2">
+                                    <div className="text-xs text-gray-500">{new Date(result.createdAt).toLocaleString()}</div>
+                                    <div className="whitespace-pre-wrap leading-relaxed">{result.content}</div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                        <p className="text-sm text-gray-500">No discussion generated yet.</p>
+                    )}
+
+                    <form action={startDiscussionWithId}>
+                        <Button
+                            type="submit"
+                            disabled={meeting.agendaItems.length === 0 || meeting.participants.length === 0}
+                        >
+                            Start Discussion
+                        </Button>
+                        {(meeting.agendaItems.length === 0 || meeting.participants.length === 0) && (
+                            <p className="text-xs text-red-500 mt-2">
+                                Add at least one agenda item and one participant to start a discussion.
+                            </p>
+                        )}
+                    </form>
+                </CardContent>
+            </Card>
         </div>
+
     )
 }
 

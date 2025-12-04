@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import prisma from '@/lib/prisma'
+import { generateDiscussion } from '@/lib/gemini'
 
 async function getProfileId() {
     const supabase = await createClient()
@@ -219,3 +220,39 @@ export async function deleteParticipant(participantId: string, meetingId: string
     revalidatePath(`/meetings/${meetingId}`)
 }
 
+export async function startDiscussion(meetingId: string) {
+    const profileId = await getProfileId()
+
+    const meeting = await prisma.meeting.findUnique({
+        where: { id: meetingId },
+        include: {
+            agendaItems: true,
+            participants: true,
+        },
+    })
+
+    if (!meeting || meeting.profileId !== profileId) {
+        throw new Error('Unauthorized')
+    }
+
+    try {
+        const result = await generateDiscussion(
+            meeting.title,
+            meeting.format,
+            meeting.agendaItems,
+            meeting.participants
+        )
+
+        await prisma.discussionResult.create({
+            data: {
+                content: result,
+                meetingId: meeting.id,
+            },
+        })
+
+        revalidatePath(`/meetings/${meetingId}`)
+    } catch (error) {
+        console.error('Error generating discussion:', error)
+        throw new Error('Failed to generate discussion')
+    }
+}
