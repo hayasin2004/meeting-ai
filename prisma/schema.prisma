@@ -1,15 +1,59 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  output   = "../node_modules/.prisma/client"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id        String   @id @default(uuid())
+  userId    String   @unique // Supabase Auth User ID
+  email     String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  meetings  Meeting[]
+}
+
+model Meeting {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  format      String   // e.g., "debate", "brainstorming"
+  status      String   @default("draft") // draft, in_progress, completed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  profileId   String
+  profile     Profile  @relation(fields: [profileId], references: [id])
+  
+  agendaItems AgendaItem[]
+  participants AIParticipant[]
+  results     DiscussionResult[]
+}
+
+model AgendaItem {
+  id        String   @id @default(uuid())
+  content   String
+  meetingId String
+  meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+}
+
+model AIParticipant {
+  id        String   @id @default(uuid())
+  name      String
+  role      String   // e.g., "Facilitator", "Critic"
+  personality String?
+  meetingId String
+  meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+}
+
+model DiscussionResult {
+  id        String   @id @default(uuid())
+  content   String   // JSON or text content of the result
+  meetingId String
+  meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
 }
