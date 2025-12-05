@@ -5,6 +5,8 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import prisma from '@/lib/prisma'
 import { generateDiscussion, verifyDiscussion, generateDiagramCode, generateImagePrompt, generateSlides } from '@/lib/gemini'
+import { runMultiModelDiscussion } from '@/lib/multi-model'
+import { runMultiModelDiscussion } from '@/lib/multi-model'
 import { generateImage } from '@/lib/openai'
 
 async function getProfileId() {
@@ -371,5 +373,52 @@ export async function generatePresentation(meetingId: string, resultId: string) 
     } catch (error) {
         console.error('Error generating presentation:', error)
         throw new Error('Failed to generate presentation')
+    }
+}
+
+export async function generateConsensus(meetingId: string, resultId: string) {
+    const profileId = await getProfileId()
+
+    const meeting = await prisma.meeting.findUnique({
+        where: { id: meetingId },
+        include: {
+            agendaItems: true,
+            participants: true,
+            results: true
+        },
+    })
+
+    if (!meeting || meeting.profileId !== profileId) {
+        throw new Error('Unauthorized')
+    }
+
+    // Verify result exists
+    const result = await prisma.discussionResult.findUnique({
+        where: { id: resultId },
+    })
+
+    if (!result) {
+        throw new Error('Result not found')
+    }
+
+    try {
+        const modelsResults = await runMultiModelDiscussion({
+            title: meeting.title,
+            format: meeting.format,
+            agendaItems: meeting.agendaItems,
+            participants: meeting.participants,
+        })
+
+        await prisma.discussionResult.update({
+            where: { id: resultId },
+            data: {
+                multiModelResults: { results: modelsResults },
+            },
+        })
+
+        revalidatePath(`/meetings/${meetingId}`)
+    } catch (error) {
+        console.error('Error generating consensus:', error)
+        throw new Error('Failed to generate consensus')
     }
 }

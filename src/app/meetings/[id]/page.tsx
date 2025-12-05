@@ -1,8 +1,10 @@
-import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, startDiscussion, generateVisuals, generatePresentation } from '@/app/meetings/actions'
+import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, startDiscussion, generateVisuals, generatePresentation, generateConsensus } from '@/app/meetings/actions'
 import { CopyButton } from '@/components/copy-button'
 import { DiscussionViewer, VerificationResult } from '@/components/discussion-viewer'
 import { MermaidDiagram } from '@/components/mermaid-diagram'
+import { MermaidDiagram } from '@/components/mermaid-diagram'
 import { SlideViewer } from '@/components/slide-viewer'
+import { ConsensusViewer } from '@/components/consensus-viewer'
 import { Image, ImageIcon, LayoutTemplate, Presentation } from 'lucide-react'
 import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from '@/components/ui/button'
@@ -30,6 +32,7 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
     const latestResult = meeting.results.length > 0 ? meeting.results[meeting.results.length - 1] : null
     const generateVisualsWithId = latestResult ? generateVisuals.bind(null, meeting.id, latestResult.id) : async () => { }
     const generatePresentationWithId = latestResult ? generatePresentation.bind(null, meeting.id, latestResult.id) : async () => { }
+    const generateConsensusWithId = latestResult ? generateConsensus.bind(null, meeting.id, latestResult.id) : async () => { }
 
     const visuals = latestResult?.visuals as { mermaidCode?: string, imageUrl?: string, imagePrompt?: string } | null
     const presentation = latestResult?.presentation as { slides: [] } | null
@@ -238,6 +241,12 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                                 <Button variant="outline" size="lg" className="gap-2 border-indigo-200 hover:bg-indigo-50 dark:border-indigo-800 dark:hover:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300">
                                     <Presentation className="w-4 h-4" />
                                     スライド生成
+                                </Button>
+                            </form>
+                            <form action={generateConsensusWithId}>
+                                <Button variant="outline" size="lg" className="gap-2 border-purple-200 hover:bg-purple-50 dark:border-purple-800 dark:hover:bg-purple-900/20 text-purple-700 dark:text-purple-300">
+                                    <Sparkles className="w-4 h-4" />
+                                    他モデルと合意形成
                                 </Button>
                             </form>
                         </div>
