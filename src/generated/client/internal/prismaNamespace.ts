@@ -875,7 +875,8 @@ export const DiscussionResultScalarFieldEnum = {
   meetingId: 'meetingId',
   createdAt: 'createdAt',
   verification: 'verification',
-  visuals: 'visuals'
+  visuals: 'visuals',
+  presentation: 'presentation'
 } as const
 
 export type DiscussionResultScalarFieldEnum = (typeof DiscussionResultScalarFieldEnum)[keyof typeof DiscussionResultScalarFieldEnum]

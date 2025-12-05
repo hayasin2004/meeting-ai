@@ -162,3 +162,39 @@ Output ONLY the prompt text in English.
     const response = await result.response
     return response.text().trim()
 }
+
+export async function generateSlides(discussionContent: string) {
+    const apiKey = process.env.GEMINI_API_KEY
+    if (!apiKey) {
+        throw new Error('GEMINI_API_KEY is not set')
+    }
+
+    const genAI = new GoogleGenerativeAI(apiKey)
+    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' })
+
+    const prompt = `
+Based on the following meeting discussion, generate a slide deck summary.
+Create 3 to 5 slides that capture the most important points, decisions, and action items.
+
+Discussion:
+${discussionContent.substring(0, 10000)}
+
+IMPORTANT: Output strictly as a JSON object with a "slides" array.
+Do not include \`\`\`json or markdown.
+
+Format:
+{
+  "slides": [
+    {
+      "title": "Title of the slide",
+      "bullets": ["Point 1", "Point 2", "Point 3"],
+      "content": "Optional detailed text for speaker notes or body."
+    }
+  ]
+}
+`
+
+    const result = await model.generateContent(prompt)
+    const response = await result.response
+    return response.text()
+}

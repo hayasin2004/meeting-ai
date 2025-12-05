@@ -1,8 +1,10 @@
-import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, startDiscussion, generateVisuals } from '@/app/meetings/actions'
+import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, startDiscussion, generateVisuals, generatePresentation } from '@/app/meetings/actions'
 import { CopyButton } from '@/components/copy-button'
 import { DiscussionViewer, VerificationResult } from '@/components/discussion-viewer'
 import { MermaidDiagram } from '@/components/mermaid-diagram'
-import { Image, ImageIcon, LayoutTemplate } from 'lucide-react'
+import { SlideViewer } from '@/components/slide-viewer'
+import { Image, ImageIcon, LayoutTemplate, Presentation } from 'lucide-react'
+import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -26,7 +28,10 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
 
     const latestResult = meeting.results.length > 0 ? meeting.results[meeting.results.length - 1] : null
     const generateVisualsWithId = latestResult ? generateVisuals.bind(null, meeting.id, latestResult.id) : async () => { }
+    const generatePresentationWithId = latestResult ? generatePresentation.bind(null, meeting.id, latestResult.id) : async () => { }
+
     const visuals = latestResult?.visuals as { mermaidCode?: string, imageUrl?: string, imagePrompt?: string } | null
+    const presentation = latestResult?.presentation as { slides: [] } | null
 
     // Meeting createdAt is available from schema
     const meetingDate = meeting.createdAt ? new Date(meeting.createdAt).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '日付不明'
@@ -225,7 +230,35 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                                     資料・図解を生成
                                 </Button>
                             </form>
+                            <form action={generatePresentationWithId}>
+                                <Button variant="outline" size="lg" className="gap-2 border-indigo-200 hover:bg-indigo-50 dark:border-indigo-800 dark:hover:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300">
+                                    <Presentation className="w-4 h-4" />
+                                    スライド生成
+                                </Button>
+                            </form>
                         </div>
+
+                        {presentation && (
+                            <div className="mt-8 mb-4">
+                                <Dialog>
+                                    <DialogTrigger asChild>
+                                        <div className="bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 p-8 rounded-xl cursor-pointer hover:shadow-xl transition-all group relative overflow-hidden">
+                                            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
+                                            <div className="relative z-10 flex flex-col items-center justify-center text-white space-y-3">
+                                                <Presentation className="w-12 h-12 text-white/80 group-hover:scale-110 transition-transform duration-300" />
+                                                <div className="text-xl font-bold">プレゼンテーションを表示</div>
+                                                <p className="text-white/60 text-sm">クリックしてフルスクリーンで表示</p>
+                                            </div>
+                                        </div>
+                                    </DialogTrigger>
+                                    <DialogContent className="max-w-5xl w-full bg-transparent border-none p-0 shadow-none">
+                                        <div className="w-full">
+                                            <SlideViewer slides={presentation.slides} />
+                                        </div>
+                                    </DialogContent>
+                                </Dialog>
+                            </div>
+                        )}
 
                         {visuals && (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">

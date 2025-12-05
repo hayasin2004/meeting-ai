@@ -1,0 +1,75 @@
+'use client'
+
+import React from 'react'
+import useEmblaCarousel from 'embla-carousel-react'
+import { ChevronLeft, ChevronRight, Presentation } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+
+interface Slide {
+    title: string
+    bullets: string[]
+    content?: string
+}
+
+interface SlideViewerProps {
+    slides: Slide[]
+}
+
+export function SlideViewer({ slides }: SlideViewerProps) {
+    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false })
+
+    const scrollPrev = React.useCallback(() => {
+        if (emblaApi) emblaApi.scrollPrev()
+    }, [emblaApi])
+
+    const scrollNext = React.useCallback(() => {
+        if (emblaApi) emblaApi.scrollNext()
+    }, [emblaApi])
+
+    return (
+        <div className="relative bg-gray-900 rounded-xl overflow-hidden shadow-2xl aspect-[16/9] flex flex-col">
+            <div className="overflow-hidden flex-1" ref={emblaRef}>
+                <div className="flex h-full">
+                    {slides.map((slide, index) => (
+                        <div className="flex-[0_0_100%] min-w-0 h-full p-12 flex flex-col justify-center items-center text-center text-white bg-gradient-to-br from-indigo-900 to-purple-900" key={index}>
+                            <div className="max-w-3xl space-y-8">
+                                <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">{slide.title}</h2>
+                                {slide.bullets && slide.bullets.length > 0 && (
+                                    <ul className="text-left space-y-3 text-xl md:text-2xl list-disc pl-8 opacity-90">
+                                        {slide.bullets.map((bullet, i) => (
+                                            <li key={i}>{bullet}</li>
+                                        ))}
+                                    </ul>
+                                )}
+                                {slide.content && (
+                                    <p className="text-lg opacity-80 mt-6">{slide.content}</p>
+                                )}
+                            </div>
+                            <div className="absolute bottom-6 right-6 text-sm opacity-50">
+                                {index + 1} / {slides.length}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            <Button
+                variant="ghost"
+                size="icon"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white hover:bg-white/10"
+                onClick={scrollPrev}
+            >
+                <ChevronLeft className="w-8 h-8" />
+            </Button>
+
+            <Button
+                variant="ghost"
+                size="icon"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white hover:bg-white/10"
+                onClick={scrollNext}
+            >
+                <ChevronRight className="w-8 h-8" />
+            </Button>
+        </div>
+    )
+}

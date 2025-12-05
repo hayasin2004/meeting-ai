@@ -58,4 +58,5 @@ model DiscussionResult {
   createdAt    DateTime @default(now())
   verification Json?    // Stores { score: "High"|"Medium"|"Low", issues: [] }
   visuals      Json?    // Stores { mermaidCode: string, imageUrl: string, imagePrompt: string }
+  presentation Json?    // Stores { slides: [{ title, bullets: [], content: string }] }
 }
