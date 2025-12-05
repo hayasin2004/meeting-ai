@@ -1,9 +1,11 @@
 'use client'
 
 import React from 'react'
+import React from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
-import { ChevronLeft, ChevronRight, Presentation } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Presentation, Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { exportToPPTX } from '@/lib/export-utils'
 
 interface Slide {
     title: string
@@ -69,6 +71,16 @@ export function SlideViewer({ slides }: SlideViewerProps) {
                 onClick={scrollNext}
             >
                 <ChevronRight className="w-8 h-8" />
+            </Button>
+
+            <Button
+                variant="outline"
+                size="sm"
+                className="absolute top-4 right-4 bg-white/10 text-white border-white/20 hover:bg-white/20"
+                onClick={() => exportToPPTX(slides, 'Meeting Presentation')}
+            >
+                <Download className="w-4 h-4 mr-2" />
+                PPTX
             </Button>
         </div>
     )
