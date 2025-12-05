@@ -422,3 +422,46 @@ export async function generateConsensus(meetingId: string, resultId: string) {
         throw new Error('Failed to generate consensus')
     }
 }
+
+export async function saveDiscussionResult(meetingId: string, content: string) {
+    const profileId = await getProfileId()
+
+    const meeting = await prisma.meeting.findUnique({
+        where: { id: meetingId },
+        include: { agendaItems: true, participants: true }
+    })
+
+    if (!meeting || meeting.profileId !== profileId) {
+        throw new Error('Unauthorized')
+    }
+
+    try {
+        // Run verification on the full content
+        const verificationRaw = await verifyDiscussion(
+            meeting.agendaItems,
+            meeting.participants,
+            content
+        )
+
+        let verificationJson
+        try {
+            verificationJson = JSON.parse(verificationRaw)
+        } catch (e) {
+            console.error('Failed to parse verification JSON', e)
+            verificationJson = { score: 'Unknown', issues: [] }
+        }
+
+        await prisma.discussionResult.create({
+            data: {
+                content: content,
+                meetingId: meeting.id,
+                verification: verificationJson
+            },
+        })
+
+        revalidatePath(`/meetings/${meetingId}`)
+    } catch (error) {
+        console.error('Error saving discussion result:', error)
+        throw new Error('Failed to save discussion result')
+    }
+}

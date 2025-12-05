@@ -1,0 +1,238 @@
+'use client'
+
+import React, { useState, useEffect } from 'react'
+import { useCompletion } from 'ai/react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Sparkles, Loader2, LayoutTemplate, Presentation } from 'lucide-react'
+import { DiscussionViewer, VerificationResult } from '@/components/discussion-viewer'
+import { saveDiscussionResult } from '@/app/meetings/actions'
+import { toast } from 'sonner'
+import { useRouter } from 'next/navigation'
+import { SlideViewer } from '@/components/slide-viewer'
+import { ConsensusViewer } from '@/components/consensus-viewer'
+import { MermaidDiagram } from '@/components/mermaid-diagram'
+import { CopyButton } from '@/components/copy-button'
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
+import { Image, ImageIcon } from 'lucide-react'
+
+// types
+interface MeetingContext {
+    title: string
+    format: string
+    agendaItems: { content: string }[]
+    participants: { name: string; role: string }[]
+}
+
+interface StreamingViewProps {
+    meetingId: string
+    initialResult: {
+        content: string
+        verification: VerificationResult | null
+        visuals: any
+        presentation: any
+        multiModelResults: any
+    } | null
+    context: MeetingContext
+    // Server Actions passed as props
+    generateVisualsAction: () => Promise<void>
+    generatePresentationAction: () => Promise<void>
+    generateConsensusAction: () => Promise<void>
+}
+
+export function StreamingDiscussionView({
+    meetingId,
+    initialResult,
+    context,
+    generateVisualsAction,
+    generatePresentationAction,
+    generateConsensusAction
+}: StreamingViewProps) {
+    const router = useRouter()
+    const [isStreaming, setIsStreaming] = useState(false)
+
+    const { complete, completion, isLoading } = useCompletion({
+        api: '/api/discussion',
+        onFinish: async (prompt, result) => {
+            try {
+                await saveDiscussionResult(meetingId, result)
+                toast.success('議論が完了し保存されました')
+                setIsStreaming(false)
+                router.refresh()
+            } catch (e) {
+                toast.error('保存に失敗しました')
+                setIsStreaming(false)
+            }
+        },
+        onError: (err) => {
+            toast.error('エラーが発生しました')
+            setIsStreaming(false)
+        }
+    })
+
+    const handleStart = async () => {
+        setIsStreaming(true)
+        const prompt = `Simulate a meeting discussion based on the following context.
+        Title: ${context.title}
+        Format: ${context.format}
+        Agenda: ${context.agendaItems.map((i) => i.content).join(', ')}
+        Participants: ${context.participants.map((p) => `${p.name} (${p.role})`).join(', ')}
+        
+        Provide a realistic dialogue script.`
+
+        await complete(prompt)
+    }
+
+    // Determine what content to show
+    // If streaming, show completion
+    // If initialResult exists (and not streaming), show that
+    // Else show empty state
+
+    // Note: If we just finished streaming, we might want to rely on the fresh server data (router.refresh),
+    // but React state might still hold 'completion'.
+    // We should prefer 'initialResult' if available and not streaming?
+
+    // Strategy:
+    // Display content = isStreaming ? completion : (initialResult?.content || '')
+
+    const displayContent = isStreaming ? completion : (initialResult?.content || '')
+    const hasContent = displayContent.length > 0
+
+    return (
+        <div className="space-y-4">
+            <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                    <Sparkles className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">ディスカッション</h2>
+                </div>
+                {hasContent && (
+                    <CopyButton text={displayContent} />
+                )}
+            </div>
+
+            {!hasContent && !isLoading ? (
+                /* Empty State */
+                <Card className="border-dashed">
+                    <CardContent className="flex flex-col items-center justify-center py-16 text-center space-y-4">
+                        <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-full">
+                            <Sparkles className="w-8 h-8 text-gray-400" />
+                        </div>
+                        <div className="space-y-1">
+                            <h3 className="font-semibold text-lg">ディスカッションを開始</h3>
+                            <p className="text-sm text-gray-500 max-w-sm">
+                                議題と参加者を設定して、AIによる議論シミュレーションを開始しましょう。
+                            </p>
+                        </div>
+                        <Button
+                            size="lg"
+                            className="mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md"
+                            onClick={handleStart}
+                        >
+                            <Sparkles className="w-4 h-4 mr-2" />
+                            議論を開始する
+                        </Button>
+                    </CardContent>
+                </Card>
+            ) : (
+                /* Content State (Streaming or Static) */
+                <div className="space-y-6">
+                    <DiscussionViewer
+                        content={displayContent}
+                        verification={!isStreaming && initialResult ? initialResult.verification : null}
+                    />
+
+                    {/* Action Buttons (Only show when NOT streaming and we have result) */}
+                    {!isStreaming && initialResult && (
+                        <div className="flex justify-center pt-4 gap-4 flex-wrap">
+                            <form action={async () => { await handleStart() }}>
+                                <Button variant="outline" size="lg" className="gap-2">
+                                    <Sparkles className="w-4 h-4" />
+                                    再生成する
+                                </Button>
+                            </form>
+                            <form action={generateVisualsAction}>
+                                <Button variant="default" size="lg" className="gap-2 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white">
+                                    <LayoutTemplate className="w-4 h-4" />
+                                    資料・図解を生成
+                                </Button>
+                            </form>
+                            <form action={generatePresentationAction}>
+                                <Button variant="outline" size="lg" className="gap-2 border-indigo-200 hover:bg-indigo-50 dark:border-indigo-800 dark:hover:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300">
+                                    <Presentation className="w-4 h-4" />
+                                    スライド生成
+                                </Button>
+                            </form>
+                            <form action={generateConsensusAction}>
+                                <Button variant="outline" size="lg" className="gap-2 border-purple-200 hover:bg-purple-50 dark:border-purple-800 dark:hover:bg-purple-900/20 text-purple-700 dark:text-purple-300">
+                                    <Sparkles className="w-4 h-4" />
+                                    他モデルと合意形成
+                                </Button>
+                            </form>
+                        </div>
+                    )}
+
+                    {/* Show visual/presentation/consensus results only if static and present */}
+                    {!isStreaming && initialResult && initialResult.presentation && (
+                        <div className="mt-8 mb-4">
+                            <Dialog>
+                                <DialogTrigger asChild>
+                                    <div className="bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 p-8 rounded-xl cursor-pointer hover:shadow-xl transition-all group relative overflow-hidden">
+                                        <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
+                                        <div className="relative z-10 flex flex-col items-center justify-center text-white space-y-3">
+                                            <Presentation className="w-12 h-12 text-white/80 group-hover:scale-110 transition-transform duration-300" />
+                                            <div className="text-xl font-bold">プレゼンテーションを表示</div>
+                                            <p className="text-white/60 text-sm">クリックしてフルスクリーンで表示</p>
+                                        </div>
+                                    </div>
+                                </DialogTrigger>
+                                <DialogContent className="max-w-5xl w-full bg-transparent border-none p-0 shadow-none">
+                                    <div className="w-full">
+                                        <SlideViewer slides={initialResult.presentation.slides} />
+                                    </div>
+                                </DialogContent>
+                            </Dialog>
+                        </div>
+                    )}
+
+                    {!isStreaming && initialResult && initialResult.visuals && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                            {initialResult.visuals.mermaidCode && (
+                                <Card>
+                                    <CardHeader>
+                                        <CardTitle className="flex items-center gap-2 text-lg">
+                                            <LayoutTemplate className="w-5 h-5 text-indigo-500" />
+                                            構造図解
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <MermaidDiagram code={initialResult.visuals.mermaidCode} />
+                                    </CardContent>
+                                </Card>
+                            )}
+                            {initialResult.visuals.imageUrl && (
+                                <Card>
+                                    <CardHeader>
+                                        <CardTitle className="flex items-center gap-2 text-lg">
+                                            <ImageIcon className="w-5 h-5 text-pink-500" />
+                                            コンセプトイメージ
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="relative aspect-square rounded-lg overflow-hidden border border-gray-100">
+                                            <img src={initialResult.visuals.imageUrl} alt="Meeting Concept" className="object-cover w-full h-full" />
+                                        </div>
+                                        <p className="text-xs text-gray-400 mt-2 italic">{initialResult.visuals.imagePrompt}</p>
+                                    </CardContent>
+                                </Card>
+                            )}
+                        </div>
+                    )}
+
+                    {!isStreaming && initialResult && initialResult.multiModelResults && (
+                        <ConsensusViewer results={initialResult.multiModelResults.results || []} />
+                    )}
+                </div>
+            )}
+        </div>
+    )
+}

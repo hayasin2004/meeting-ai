@@ -1,19 +1,12 @@
-import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, startDiscussion, generateVisuals, generatePresentation, generateConsensus } from '@/app/meetings/actions'
-import { CopyButton } from '@/components/copy-button'
-import { DiscussionViewer, VerificationResult } from '@/components/discussion-viewer'
-import { MermaidDiagram } from '@/components/mermaid-diagram'
-import { MermaidDiagram } from '@/components/mermaid-diagram'
-import { SlideViewer } from '@/components/slide-viewer'
-import { ConsensusViewer } from '@/components/consensus-viewer'
-import { Image, ImageIcon, LayoutTemplate, Presentation } from 'lucide-react'
-import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, generateVisuals, generatePresentation, generateConsensus } from '@/app/meetings/actions'
+import { StreamingDiscussionView } from '@/components/streaming-discussion-view'
+import { VerificationResult } from '@/components/discussion-viewer'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { notFound } from 'next/navigation'
-import { Calendar, Clock, MapPin, Users, List, Trash2, Plus, Sparkles } from 'lucide-react'
+import { Calendar, MapPin, Users, List, Trash2, Plus } from 'lucide-react'
 
 export default async function MeetingDetailsPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params
@@ -27,7 +20,6 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
     const addAgendaItemWithId = addAgendaItem.bind(null, meeting.id)
 
     const addParticipantWithId = addParticipant.bind(null, meeting.id)
-    const startDiscussionWithId = startDiscussion.bind(null, meeting.id)
 
     const latestResult = meeting.results.length > 0 ? meeting.results[meeting.results.length - 1] : null
     const generateVisualsWithId = latestResult ? generateVisuals.bind(null, meeting.id, latestResult.id) : async () => { }
@@ -186,129 +178,25 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
             </div>
 
             {/* Discussion Section */}
-            <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                        <Sparkles className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-                        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">ディスカッション</h2>
-                    </div>
-                    {meeting.results.length > 0 && (
-                        <CopyButton text={meeting.results[meeting.results.length - 1].content} />
-                    )}
-                </div>
-
-                {meeting.results.length === 0 ? (
-                    <Card className="border-dashed">
-                        <CardContent className="flex flex-col items-center justify-center py-16 text-center space-y-4">
-                            <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-full">
-                                <Sparkles className="w-8 h-8 text-gray-400" />
-                            </div>
-                            <div className="space-y-1">
-                                <h3 className="font-semibold text-lg">ディスカッションを開始</h3>
-                                <p className="text-sm text-gray-500 max-w-sm">
-                                    議題と参加者を設定して、AIによる議論シミュレーションを開始しましょう。
-                                </p>
-                            </div>
-                            <form action={startDiscussionWithId}>
-                                <Button size="lg" className="mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md">
-                                    <Sparkles className="w-4 h-4 mr-2" />
-                                    議論を開始する
-                                </Button>
-                            </form>
-                        </CardContent>
-                    </Card>
-                ) : (
-                    <div className="space-y-6">
-                        <DiscussionViewer
-                            content={meeting.results[meeting.results.length - 1].content}
-                            verification={meeting.results[meeting.results.length - 1].verification as unknown as VerificationResult}
-                        />
-
-                        <div className="flex justify-center pt-4 gap-4">
-                            <form action={startDiscussionWithId}>
-                                <Button variant="outline" size="lg" className="gap-2">
-                                    <Sparkles className="w-4 h-4" />
-                                    再生成する
-                                </Button>
-                            </form>
-                            <form action={generateVisualsWithId}>
-                                <Button variant="default" size="lg" className="gap-2 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white">
-                                    <LayoutTemplate className="w-4 h-4" />
-                                    資料・図解を生成
-                                </Button>
-                            </form>
-                            <form action={generatePresentationWithId}>
-                                <Button variant="outline" size="lg" className="gap-2 border-indigo-200 hover:bg-indigo-50 dark:border-indigo-800 dark:hover:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300">
-                                    <Presentation className="w-4 h-4" />
-                                    スライド生成
-                                </Button>
-                            </form>
-                            <form action={generateConsensusWithId}>
-                                <Button variant="outline" size="lg" className="gap-2 border-purple-200 hover:bg-purple-50 dark:border-purple-800 dark:hover:bg-purple-900/20 text-purple-700 dark:text-purple-300">
-                                    <Sparkles className="w-4 h-4" />
-                                    他モデルと合意形成
-                                </Button>
-                            </form>
-                        </div>
-
-                        {presentation && (
-                            <div className="mt-8 mb-4">
-                                <Dialog>
-                                    <DialogTrigger asChild>
-                                        <div className="bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 p-8 rounded-xl cursor-pointer hover:shadow-xl transition-all group relative overflow-hidden">
-                                            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
-                                            <div className="relative z-10 flex flex-col items-center justify-center text-white space-y-3">
-                                                <Presentation className="w-12 h-12 text-white/80 group-hover:scale-110 transition-transform duration-300" />
-                                                <div className="text-xl font-bold">プレゼンテーションを表示</div>
-                                                <p className="text-white/60 text-sm">クリックしてフルスクリーンで表示</p>
-                                            </div>
-                                        </div>
-                                    </DialogTrigger>
-                                    <DialogContent className="max-w-5xl w-full bg-transparent border-none p-0 shadow-none">
-                                        <div className="w-full">
-                                            <SlideViewer slides={presentation.slides} />
-                                        </div>
-                                    </DialogContent>
-                                </Dialog>
-                            </div>
-                        )}
-
-                        {visuals && (
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                                {visuals.mermaidCode && (
-                                    <Card>
-                                        <CardHeader>
-                                            <CardTitle className="flex items-center gap-2 text-lg">
-                                                <LayoutTemplate className="w-5 h-5 text-indigo-500" />
-                                                構造図解
-                                            </CardTitle>
-                                        </CardHeader>
-                                        <CardContent>
-                                            <MermaidDiagram code={visuals.mermaidCode} />
-                                        </CardContent>
-                                    </Card>
-                                )}
-                                {visuals.imageUrl && (
-                                    <Card>
-                                        <CardHeader>
-                                            <CardTitle className="flex items-center gap-2 text-lg">
-                                                <ImageIcon className="w-5 h-5 text-pink-500" />
-                                                コンセプトイメージ
-                                            </CardTitle>
-                                        </CardHeader>
-                                        <CardContent>
-                                            <div className="relative aspect-square rounded-lg overflow-hidden border border-gray-100">
-                                                <img src={visuals.imageUrl} alt="Meeting Concept" className="object-cover w-full h-full" />
-                                            </div>
-                                            <p className="text-xs text-gray-400 mt-2 italic">{visuals.imagePrompt}</p>
-                                        </CardContent>
-                                    </Card>
-                                )}
-                            </div>
-                        )}
-                    </div>
-                )}
-            </div>
+            <StreamingDiscussionView
+                meetingId={meeting.id}
+                initialResult={latestResult ? {
+                    content: latestResult.content,
+                    verification: latestResult.verification as unknown as VerificationResult,
+                    visuals: visuals,
+                    presentation: presentation,
+                    multiModelResults: latestResult.multiModelResults
+                } : null}
+                context={{
+                    title: meeting.title,
+                    format: meeting.format,
+                    agendaItems: meeting.agendaItems,
+                    participants: meeting.participants
+                }}
+                generateVisualsAction={generateVisualsWithId}
+                generatePresentationAction={generatePresentationWithId}
+                generateConsensusAction={generateConsensusWithId}
+            />
         </div>
     )
 }
