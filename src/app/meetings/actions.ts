@@ -253,6 +253,9 @@ export async function startDiscussion(meetingId: string) {
         revalidatePath(`/meetings/${meetingId}`)
     } catch (error) {
         console.error('Error generating discussion:', error)
-        throw new Error('Failed to generate discussion')
+        if (error instanceof Error) {
+            throw new Error(`Failed to generate discussion: ${error.message}`)
+        }
+        throw new Error('Failed to generate discussion: Unknown error')
     }
 }

@@ -1,14 +1,18 @@
 import { GoogleGenerativeAI } from '@google/generative-ai'
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!)
-
 export async function generateDiscussion(
     title: string,
     format: string,
     agendaItems: { content: string }[],
     participants: { name: string; role: string; personality: string | null }[]
 ) {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' })
+    const apiKey = process.env.GEMINI_API_KEY
+    if (!apiKey) {
+        throw new Error('GEMINI_API_KEY is not set in environment variables')
+    }
+
+    const genAI = new GoogleGenerativeAI(apiKey)
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-pro' })
 
     const agendaText = agendaItems.map((item, index) => `${index + 1}. ${item.content}`).join('\n')
     const participantsText = participants

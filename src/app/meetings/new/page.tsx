@@ -12,41 +12,41 @@ export default function NewMeetingPage() {
         <div className="container mx-auto py-10 max-w-2xl">
             <Card>
                 <CardHeader>
-                    <CardTitle>Create New Meeting</CardTitle>
-                    <CardDescription>Configure the basic settings for your AI-driven meeting.</CardDescription>
+                    <CardTitle>新規ミーティング作成</CardTitle>
+                    <CardDescription>AI駆動ミーティングの基本設定を行います。</CardDescription>
                 </CardHeader>
                 <form action={createMeeting}>
                     <CardContent className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="title">Meeting Title</Label>
-                            <Input id="title" name="title" placeholder="e.g. Q4 Marketing Strategy" required />
+                            <Label htmlFor="title">ミーティングタイトル</Label>
+                            <Input id="title" name="title" placeholder="例: 第4四半期マーケティング戦略" required />
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="description">Description</Label>
-                            <Textarea id="description" name="description" placeholder="Briefly describe the goal of this meeting..." />
+                            <Label htmlFor="description">説明</Label>
+                            <Textarea id="description" name="description" placeholder="このミーティングの目的を簡単に記述してください..." />
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="format">Meeting Format</Label>
+                            <Label htmlFor="format">ミーティング形式</Label>
                             <Select name="format" required defaultValue="brainstorming">
                                 <SelectTrigger>
-                                    <SelectValue placeholder="Select a format" />
+                                    <SelectValue placeholder="形式を選択" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="brainstorming">Brainstorming</SelectItem>
-                                    <SelectItem value="debate">Debate</SelectItem>
-                                    <SelectItem value="interview">Interview</SelectItem>
-                                    <SelectItem value="feedback">Feedback Session</SelectItem>
+                                    <SelectItem value="brainstorming">ブレインストーミング</SelectItem>
+                                    <SelectItem value="debate">ディベート</SelectItem>
+                                    <SelectItem value="interview">インタビュー</SelectItem>
+                                    <SelectItem value="feedback">フィードバックセッション</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>
                     </CardContent>
                     <CardFooter className="flex justify-between">
                         <Link href="/dashboard">
-                            <Button variant="ghost">Cancel</Button>
+                            <Button variant="ghost">キャンセル</Button>
                         </Link>
-                        <Button type="submit">Create Meeting</Button>
+                        <Button type="submit">作成</Button>
                     </CardFooter>
                 </form>
             </Card>

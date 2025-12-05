@@ -33,26 +33,26 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                     </div>
                 </div>
                 <form action={deleteMeetingWithId}>
-                    <Button variant="destructive">Delete Meeting</Button>
+                    <Button variant="destructive">ミーティングを削除</Button>
                 </form>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Agenda Items</CardTitle>
-                        <CardDescription>Topics to be discussed</CardDescription>
+                        <CardTitle>議題アイテム</CardTitle>
+                        <CardDescription>議論するトピック</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {meeting.agendaItems.length === 0 ? (
-                            <p className="text-sm text-gray-500">No agenda items yet.</p>
+                            <p className="text-sm text-gray-500">議題アイテムはまだありません。</p>
                         ) : (
                             <ul className="space-y-2">
                                 {meeting.agendaItems.map((item: { id: string; content: string }) => (
                                     <li key={item.id} className="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-800 rounded">
                                         <span>{item.content}</span>
                                         <form action={deleteAgendaItem.bind(null, item.id, meeting.id)}>
-                                            <Button variant="ghost" size="sm" className="text-red-500 hover:text-red-700">Delete</Button>
+                                            <Button variant="ghost" size="sm" className="text-red-500 hover:text-red-700">削除</Button>
                                         </form>
                                     </li>
                                 ))}
@@ -60,20 +60,20 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                         )}
 
                         <form action={addAgendaItemWithId} className="flex gap-2">
-                            <Input name="content" placeholder="Add new agenda item..." required />
-                            <Button type="submit" size="sm">Add</Button>
+                            <Input name="content" placeholder="新しい議題を追加..." required />
+                            <Button type="submit" size="sm">追加</Button>
                         </form>
                     </CardContent>
                 </Card>
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>AI Participants</CardTitle>
-                        <CardDescription>Virtual attendees</CardDescription>
+                        <CardTitle>AI参加者</CardTitle>
+                        <CardDescription>バーチャル参加者</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         {meeting.participants.length === 0 ? (
-                            <p className="text-sm text-gray-500">No participants configured.</p>
+                            <p className="text-sm text-gray-500">参加者が設定されていません。</p>
                         ) : (
                             <ul className="space-y-2">
                                 {meeting.participants.map((participant: { id: string; name: string; role: string }) => (
@@ -83,7 +83,7 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                                             <div className="text-xs text-gray-500">{participant.role}</div>
                                         </div>
                                         <form action={deleteParticipant.bind(null, participant.id, meeting.id)}>
-                                            <Button variant="ghost" size="sm" className="text-red-500 hover:text-red-700">Delete</Button>
+                                            <Button variant="ghost" size="sm" className="text-red-500 hover:text-red-700">削除</Button>
                                         </form>
                                     </li>
                                 ))}
@@ -93,19 +93,19 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                         <form action={addParticipantWithId} className="space-y-2 border-t pt-4">
                             <div className="grid grid-cols-2 gap-2">
                                 <div className="space-y-1">
-                                    <Label htmlFor="name" className="text-xs">Name</Label>
-                                    <Input id="name" name="name" placeholder="Name" required className="h-8" />
+                                    <Label htmlFor="name" className="text-xs">名前</Label>
+                                    <Input id="name" name="name" placeholder="名前" required className="h-8" />
                                 </div>
                                 <div className="space-y-1">
-                                    <Label htmlFor="role" className="text-xs">Role</Label>
-                                    <Input id="role" name="role" placeholder="Role" required className="h-8" />
+                                    <Label htmlFor="role" className="text-xs">役割</Label>
+                                    <Input id="role" name="role" placeholder="役割" required className="h-8" />
                                 </div>
                             </div>
                             <div className="space-y-1">
-                                <Label htmlFor="personality" className="text-xs">Personality (Optional)</Label>
-                                <Input id="personality" name="personality" placeholder="e.g. Critical, Optimistic" className="h-8" />
+                                <Label htmlFor="personality" className="text-xs">性格 (任意)</Label>
+                                <Input id="personality" name="personality" placeholder="例: 批判的、楽観的" className="h-8" />
                             </div>
-                            <Button type="submit" size="sm" className="w-full">Add Participant</Button>
+                            <Button type="submit" size="sm" className="w-full">参加者を追加</Button>
                         </form>
                     </CardContent>
                 </Card>
@@ -114,8 +114,8 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Discussion</CardTitle>
-                    <CardDescription>AI-generated discussion based on agenda and participants</CardDescription>
+                    <CardTitle>ディスカッション</CardTitle>
+                    <CardDescription>議題と参加者に基づくAI生成の議論</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     {meeting.results.length > 0 ? (
@@ -135,7 +135,7 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                             ))}
                         </div>
                     ) : (
-                        <p className="text-sm text-gray-500">No discussion generated yet.</p>
+                        <p className="text-sm text-gray-500">ディスカッションはまだ生成されていません。</p>
                     )}
 
                     <form action={startDiscussionWithId}>
@@ -143,11 +143,11 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                             type="submit"
                             disabled={meeting.agendaItems.length === 0 || meeting.participants.length === 0}
                         >
-                            Start Discussion
+                            ディスカッションを開始
                         </Button>
                         {(meeting.agendaItems.length === 0 || meeting.participants.length === 0) && (
                             <p className="text-xs text-red-500 mt-2">
-                                Add at least one agenda item and one participant to start a discussion.
+                                ディスカッションを開始するには、少なくとも1つの議題アイテムと1人の参加者を追加してください。
                             </p>
                         )}
                     </form>

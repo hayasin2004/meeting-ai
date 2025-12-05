@@ -25,7 +25,7 @@ export function CopyButton({ text }: { text: string }) {
             onClick={copyToClipboard}
         >
             {isCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            <span className="sr-only">Copy</span>
+            <span className="sr-only">コピー</span>
         </Button>
     )
 }

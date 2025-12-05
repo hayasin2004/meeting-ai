@@ -5,8 +5,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Meeting AI",
-  description: "Automate your meetings with AI participants",
+  title: "Meeting AI - AI参加者と会議を自動化",
+  description: "AI参加者と会議を自動化し、議論のシミュレーションやアイデア生成を高速化します。",
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="ja" className="dark" suppressHydrationWarning>
       <body className={inter.className}>{children}</body>
     </html>
   );

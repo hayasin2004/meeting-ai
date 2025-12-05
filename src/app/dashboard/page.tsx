@@ -9,18 +9,18 @@ export default async function DashboardPage() {
     return (
         <div className="container mx-auto py-10">
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-3xl font-bold">My Meetings</h1>
+                <h1 className="text-3xl font-bold">マイミーティング</h1>
                 <Link href="/meetings/new">
-                    <Button>Create New Meeting</Button>
+                    <Button>新規ミーティング作成</Button>
                 </Link>
             </div>
 
             {meetings.length === 0 ? (
                 <div className="text-center py-20 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                    <h2 className="text-xl font-semibold mb-2">No meetings found</h2>
-                    <p className="text-gray-500 mb-4">Get started by creating your first meeting.</p>
+                    <h2 className="text-xl font-semibold mb-2">ミーティングが見つかりません</h2>
+                    <p className="text-gray-500 mb-4">最初のミーティングを作成して始めましょう。</p>
                     <Link href="/meetings/new">
-                        <Button variant="outline">Create Meeting</Button>
+                        <Button variant="outline">ミーティングを作成</Button>
                     </Link>
                 </div>
             ) : (
@@ -32,14 +32,14 @@ export default async function DashboardPage() {
                                 <CardDescription>{new Date(meeting.createdAt).toLocaleDateString()}</CardDescription>
                             </CardHeader>
                             <CardContent>
-                                <p className="text-sm text-gray-500 line-clamp-2">{meeting.description || 'No description'}</p>
+                                <p className="text-sm text-gray-500 line-clamp-2">{meeting.description || '説明なし'}</p>
                                 <div className="mt-2 inline-block px-2 py-1 text-xs rounded bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
                                     {meeting.format}
                                 </div>
                             </CardContent>
                             <CardFooter>
                                 <Link href={`/meetings/${meeting.id}`} className="w-full">
-                                    <Button variant="secondary" className="w-full">View Details</Button>
+                                    <Button variant="secondary" className="w-full">詳細を見る</Button>
                                 </Link>
                             </CardFooter>
                         </Card>
