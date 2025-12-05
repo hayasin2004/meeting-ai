@@ -31,8 +31,20 @@ ${participantsText}
 
 Please simulate a discussion among the participants based on the agenda.
 Each participant should speak according to their role and personality.
-The output should be a transcript of the discussion.
-At the end, provide a summary of the decisions made or conclusions reached.
+
+IMPORTANT: Output the result strictly as a JSON array of objects.
+Do not include any markdown formatting (like \`\`\`json) or explanation around the JSON.
+The output must be parseable by JSON.parse().
+Each object should have:
+- "speaker": The name of the speaker.
+- "content": The content of their speech.
+- "type": "speech" for normal discussion, "summary" for the final summary.
+
+Example format:
+[
+  { "speaker": "Participant A", "content": "I think...", "type": "speech" },
+  { "speaker": "Summary", "content": "In conclusion...", "type": "summary" }
+]
 `
 
     const result = await model.generateContent(prompt)
