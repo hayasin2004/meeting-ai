@@ -1,5 +1,6 @@
 import { getMeetings } from '@/app/meetings/actions'
 import { Button } from '@/components/ui/button'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import Link from 'next/link'
 
@@ -10,9 +11,12 @@ export default async function DashboardPage() {
         <div className="container mx-auto py-10">
             <div className="flex justify-between items-center mb-8">
                 <h1 className="text-3xl font-bold">マイミーティング</h1>
-                <Link href="/meetings/new">
-                    <Button>新規ミーティング作成</Button>
-                </Link>
+                <div className="flex gap-4 items-center">
+                    <ThemeToggle />
+                    <Link href="/meetings/new">
+                        <Button>新規ミーティング作成</Button>
+                    </Link>
+                </div>
             </div>
 
             {meetings.length === 0 ? (
