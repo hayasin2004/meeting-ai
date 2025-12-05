@@ -1,4 +1,6 @@
 import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, generateVisuals, generatePresentation, generateConsensus } from '@/app/meetings/actions'
+import { getCurrentUserForPresence } from '@/app/meetings/user-actions'
+import { PresenceIndicator } from '@/components/presence-indicator'
 import { StreamingDiscussionView } from '@/components/streaming-discussion-view'
 import { VerificationResult } from '@/components/discussion-viewer'
 import { Button } from '@/components/ui/button'
@@ -32,6 +34,8 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
     // Meeting createdAt is available from schema
     const meetingDate = meeting.createdAt ? new Date(meeting.createdAt).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '日付不明'
 
+    const currentUser = await getCurrentUserForPresence()
+
     return (
         <div className="container mx-auto py-10 space-y-8 max-w-5xl">
             {/* Meeting Header */}
@@ -51,6 +55,12 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                         <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl">{meeting.description || '説明なし'}</p>
                     </div>
                     <div className="flex items-center gap-2">
+                        {currentUser && (
+                            <PresenceIndicator
+                                meetingId={meeting.id}
+                                currentUser={currentUser}
+                            />
+                        )}
                         <ThemeToggle />
                         <form action={deleteMeetingWithId}>
                             <Button variant="ghost" size="icon" className="text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20">
