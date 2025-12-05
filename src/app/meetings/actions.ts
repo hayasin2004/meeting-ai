@@ -4,7 +4,8 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import prisma from '@/lib/prisma'
-import { generateDiscussion } from '@/lib/gemini'
+import { generateDiscussion, verifyDiscussion, generateDiagramCode, generateImagePrompt } from '@/lib/gemini'
+import { generateImage } from '@/lib/openai'
 
 async function getProfileId() {
     const supabase = await createClient()
@@ -243,10 +244,25 @@ export async function startDiscussion(meetingId: string) {
             meeting.participants
         )
 
+        const verificationRaw = await verifyDiscussion(
+            meeting.agendaItems,
+            meeting.participants,
+            result
+        )
+
+        let verificationJson
+        try {
+            verificationJson = JSON.parse(verificationRaw)
+        } catch (e) {
+            console.error('Failed to parse verification JSON', e)
+            verificationJson = { score: 'Unknown', issues: [] }
+        }
+
         await prisma.discussionResult.create({
             data: {
                 content: result,
                 meetingId: meeting.id,
+                verification: verificationJson,
             },
         })
 
@@ -257,5 +273,57 @@ export async function startDiscussion(meetingId: string) {
             throw new Error(`Failed to generate discussion: ${error.message}`)
         }
         throw new Error('Failed to generate discussion: Unknown error')
+    }
+}
+
+export async function generateVisuals(meetingId: string, resultId: string) {
+    const profileId = await getProfileId()
+
+    const meeting = await prisma.meeting.findUnique({
+        where: { id: meetingId },
+        include: { results: true },
+    })
+
+    if (!meeting || meeting.profileId !== profileId) {
+        throw new Error('Unauthorized')
+    }
+
+    const result = await prisma.discussionResult.findUnique({
+        where: { id: resultId },
+    })
+
+    if (!result) {
+        throw new Error('Result not found')
+    }
+
+    try {
+        // 1. Generate Mermaid Code (using Gemini)
+        const mermaidCode = await generateDiagramCode(result.content)
+
+        // 2. Generate Image Prompt (using Gemini)
+        const imagePrompt = await generateImagePrompt(result.content)
+
+        // 3. Generate Image (using OpenAI DALL-E) - Optional if API key missing
+        let imageUrl = null
+        if (process.env.OPENAI_API_KEY) {
+            imageUrl = await generateImage(imagePrompt)
+        }
+
+        // 4. Save to DB
+        await prisma.discussionResult.update({
+            where: { id: resultId },
+            data: {
+                visuals: {
+                    mermaidCode,
+                    imagePrompt,
+                    imageUrl: imageUrl || '',
+                },
+            },
+        })
+
+        revalidatePath(`/meetings/${meetingId}`)
+    } catch (error) {
+        console.error('Error generating visuals:', error)
+        throw new Error('Failed to generate visuals')
     }
 }

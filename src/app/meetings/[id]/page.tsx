@@ -1,6 +1,8 @@
-import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, startDiscussion } from '@/app/meetings/actions'
+import { addAgendaItem, addParticipant, deleteAgendaItem, deleteMeeting, deleteParticipant, getMeeting, startDiscussion, generateVisuals } from '@/app/meetings/actions'
 import { CopyButton } from '@/components/copy-button'
-import { DiscussionViewer } from '@/components/discussion-viewer'
+import { DiscussionViewer, VerificationResult } from '@/components/discussion-viewer'
+import { MermaidDiagram } from '@/components/mermaid-diagram'
+import { Image, ImageIcon, LayoutTemplate } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -21,6 +23,10 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
 
     const addParticipantWithId = addParticipant.bind(null, meeting.id)
     const startDiscussionWithId = startDiscussion.bind(null, meeting.id)
+
+    const latestResult = meeting.results.length > 0 ? meeting.results[meeting.results.length - 1] : null
+    const generateVisualsWithId = latestResult ? generateVisuals.bind(null, meeting.id, latestResult.id) : async () => { }
+    const visuals = latestResult?.visuals as { mermaidCode?: string, imageUrl?: string, imagePrompt?: string } | null
 
     // Meeting createdAt is available from schema
     const meetingDate = meeting.createdAt ? new Date(meeting.createdAt).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '日付不明'
@@ -201,16 +207,59 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                     </Card>
                 ) : (
                     <div className="space-y-6">
-                        <DiscussionViewer content={meeting.results[meeting.results.length - 1].content} />
+                        <DiscussionViewer
+                            content={meeting.results[meeting.results.length - 1].content}
+                            verification={meeting.results[meeting.results.length - 1].verification as unknown as VerificationResult}
+                        />
 
-                        <div className="flex justify-center pt-4">
+                        <div className="flex justify-center pt-4 gap-4">
                             <form action={startDiscussionWithId}>
                                 <Button variant="outline" size="lg" className="gap-2">
                                     <Sparkles className="w-4 h-4" />
                                     再生成する
                                 </Button>
                             </form>
+                            <form action={generateVisualsWithId}>
+                                <Button variant="default" size="lg" className="gap-2 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white">
+                                    <LayoutTemplate className="w-4 h-4" />
+                                    資料・図解を生成
+                                </Button>
+                            </form>
                         </div>
+
+                        {visuals && (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                                {visuals.mermaidCode && (
+                                    <Card>
+                                        <CardHeader>
+                                            <CardTitle className="flex items-center gap-2 text-lg">
+                                                <LayoutTemplate className="w-5 h-5 text-indigo-500" />
+                                                構造図解
+                                            </CardTitle>
+                                        </CardHeader>
+                                        <CardContent>
+                                            <MermaidDiagram code={visuals.mermaidCode} />
+                                        </CardContent>
+                                    </Card>
+                                )}
+                                {visuals.imageUrl && (
+                                    <Card>
+                                        <CardHeader>
+                                            <CardTitle className="flex items-center gap-2 text-lg">
+                                                <ImageIcon className="w-5 h-5 text-pink-500" />
+                                                コンセプトイメージ
+                                            </CardTitle>
+                                        </CardHeader>
+                                        <CardContent>
+                                            <div className="relative aspect-square rounded-lg overflow-hidden border border-gray-100">
+                                                <img src={visuals.imageUrl} alt="Meeting Concept" className="object-cover w-full h-full" />
+                                            </div>
+                                            <p className="text-xs text-gray-400 mt-2 italic">{visuals.imagePrompt}</p>
+                                        </CardContent>
+                                    </Card>
+                                )}
+                            </div>
+                        )}
                     </div>
                 )}
             </div>

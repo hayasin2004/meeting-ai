@@ -55,5 +55,7 @@ model DiscussionResult {
   content   String   // JSON or text content of the result
   meetingId String
   meeting   Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+  verification Json?    // Stores { score: "High"|"Medium"|"Low", issues: [] }
+  visuals      Json?    // Stores { mermaidCode: string, imageUrl: string, imagePrompt: string }
 }

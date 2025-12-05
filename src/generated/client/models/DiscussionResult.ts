@@ -43,6 +43,8 @@ export type DiscussionResultCountAggregateOutputType = {
   content: number
   meetingId: number
   createdAt: number
+  verification: number
+  visuals: number
   _all: number
 }
 
@@ -66,6 +68,8 @@ export type DiscussionResultCountAggregateInputType = {
   content?: true
   meetingId?: true
   createdAt?: true
+  verification?: true
+  visuals?: true
   _all?: true
 }
 
@@ -146,6 +150,8 @@ export type DiscussionResultGroupByOutputType = {
   content: string
   meetingId: string
   createdAt: Date
+  verification: runtime.JsonValue | null
+  visuals: runtime.JsonValue | null
   _count: DiscussionResultCountAggregateOutputType | null
   _min: DiscussionResultMinAggregateOutputType | null
   _max: DiscussionResultMaxAggregateOutputType | null
@@ -174,6 +180,8 @@ export type DiscussionResultWhereInput = {
   content?: Prisma.StringFilter<"DiscussionResult"> | string
   meetingId?: Prisma.StringFilter<"DiscussionResult"> | string
   createdAt?: Prisma.DateTimeFilter<"DiscussionResult"> | Date | string
+  verification?: Prisma.JsonNullableFilter<"DiscussionResult">
+  visuals?: Prisma.JsonNullableFilter<"DiscussionResult">
   meeting?: Prisma.XOR<Prisma.MeetingScalarRelationFilter, Prisma.MeetingWhereInput>
 }
 
@@ -182,6 +190,8 @@ export type DiscussionResultOrderByWithRelationInput = {
   content?: Prisma.SortOrder
   meetingId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  verification?: Prisma.SortOrderInput | Prisma.SortOrder
+  visuals?: Prisma.SortOrderInput | Prisma.SortOrder
   meeting?: Prisma.MeetingOrderByWithRelationInput
 }
 
@@ -193,6 +203,8 @@ export type DiscussionResultWhereUniqueInput = Prisma.AtLeast<{
   content?: Prisma.StringFilter<"DiscussionResult"> | string
   meetingId?: Prisma.StringFilter<"DiscussionResult"> | string
   createdAt?: Prisma.DateTimeFilter<"DiscussionResult"> | Date | string
+  verification?: Prisma.JsonNullableFilter<"DiscussionResult">
+  visuals?: Prisma.JsonNullableFilter<"DiscussionResult">
   meeting?: Prisma.XOR<Prisma.MeetingScalarRelationFilter, Prisma.MeetingWhereInput>
 }, "id">
 
@@ -201,6 +213,8 @@ export type DiscussionResultOrderByWithAggregationInput = {
   content?: Prisma.SortOrder
   meetingId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  verification?: Prisma.SortOrderInput | Prisma.SortOrder
+  visuals?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DiscussionResultCountOrderByAggregateInput
   _max?: Prisma.DiscussionResultMaxOrderByAggregateInput
   _min?: Prisma.DiscussionResultMinOrderByAggregateInput
@@ -214,12 +228,16 @@ export type DiscussionResultScalarWhereWithAggregatesInput = {
   content?: Prisma.StringWithAggregatesFilter<"DiscussionResult"> | string
   meetingId?: Prisma.StringWithAggregatesFilter<"DiscussionResult"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DiscussionResult"> | Date | string
+  verification?: Prisma.JsonNullableWithAggregatesFilter<"DiscussionResult">
+  visuals?: Prisma.JsonNullableWithAggregatesFilter<"DiscussionResult">
 }
 
 export type DiscussionResultCreateInput = {
   id?: string
   content: string
   createdAt?: Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   meeting: Prisma.MeetingCreateNestedOneWithoutResultsInput
 }
 
@@ -228,12 +246,16 @@ export type DiscussionResultUncheckedCreateInput = {
   content: string
   meetingId: string
   createdAt?: Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type DiscussionResultUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   meeting?: Prisma.MeetingUpdateOneRequiredWithoutResultsNestedInput
 }
 
@@ -242,6 +264,8 @@ export type DiscussionResultUncheckedUpdateInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   meetingId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type DiscussionResultCreateManyInput = {
@@ -249,12 +273,16 @@ export type DiscussionResultCreateManyInput = {
   content: string
   meetingId: string
   createdAt?: Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type DiscussionResultUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type DiscussionResultUncheckedUpdateManyInput = {
@@ -262,6 +290,8 @@ export type DiscussionResultUncheckedUpdateManyInput = {
   content?: Prisma.StringFieldUpdateOperationsInput | string
   meetingId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type DiscussionResultListRelationFilter = {
@@ -279,6 +309,8 @@ export type DiscussionResultCountOrderByAggregateInput = {
   content?: Prisma.SortOrder
   meetingId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  verification?: Prisma.SortOrder
+  visuals?: Prisma.SortOrder
 }
 
 export type DiscussionResultMaxOrderByAggregateInput = {
@@ -341,12 +373,16 @@ export type DiscussionResultCreateWithoutMeetingInput = {
   id?: string
   content: string
   createdAt?: Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type DiscussionResultUncheckedCreateWithoutMeetingInput = {
   id?: string
   content: string
   createdAt?: Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type DiscussionResultCreateOrConnectWithoutMeetingInput = {
@@ -383,30 +419,40 @@ export type DiscussionResultScalarWhereInput = {
   content?: Prisma.StringFilter<"DiscussionResult"> | string
   meetingId?: Prisma.StringFilter<"DiscussionResult"> | string
   createdAt?: Prisma.DateTimeFilter<"DiscussionResult"> | Date | string
+  verification?: Prisma.JsonNullableFilter<"DiscussionResult">
+  visuals?: Prisma.JsonNullableFilter<"DiscussionResult">
 }
 
 export type DiscussionResultCreateManyMeetingInput = {
   id?: string
   content: string
   createdAt?: Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type DiscussionResultUpdateWithoutMeetingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type DiscussionResultUncheckedUpdateWithoutMeetingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type DiscussionResultUncheckedUpdateManyWithoutMeetingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verification?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  visuals?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 
@@ -416,6 +462,8 @@ export type DiscussionResultSelect<ExtArgs extends runtime.Types.Extensions.Inte
   content?: boolean
   meetingId?: boolean
   createdAt?: boolean
+  verification?: boolean
+  visuals?: boolean
   meeting?: boolean | Prisma.MeetingDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["discussionResult"]>
 
@@ -424,6 +472,8 @@ export type DiscussionResultSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   content?: boolean
   meetingId?: boolean
   createdAt?: boolean
+  verification?: boolean
+  visuals?: boolean
   meeting?: boolean | Prisma.MeetingDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["discussionResult"]>
 
@@ -432,6 +482,8 @@ export type DiscussionResultSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   content?: boolean
   meetingId?: boolean
   createdAt?: boolean
+  verification?: boolean
+  visuals?: boolean
   meeting?: boolean | Prisma.MeetingDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["discussionResult"]>
 
@@ -440,9 +492,11 @@ export type DiscussionResultSelectScalar = {
   content?: boolean
   meetingId?: boolean
   createdAt?: boolean
+  verification?: boolean
+  visuals?: boolean
 }
 
-export type DiscussionResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "content" | "meetingId" | "createdAt", ExtArgs["result"]["discussionResult"]>
+export type DiscussionResultOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "content" | "meetingId" | "createdAt" | "verification" | "visuals", ExtArgs["result"]["discussionResult"]>
 export type DiscussionResultInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   meeting?: boolean | Prisma.MeetingDefaultArgs<ExtArgs>
 }
@@ -463,6 +517,8 @@ export type $DiscussionResultPayload<ExtArgs extends runtime.Types.Extensions.In
     content: string
     meetingId: string
     createdAt: Date
+    verification: runtime.JsonValue | null
+    visuals: runtime.JsonValue | null
   }, ExtArgs["result"]["discussionResult"]>
   composites: {}
 }
@@ -891,6 +947,8 @@ export interface DiscussionResultFieldRefs {
   readonly content: Prisma.FieldRef<"DiscussionResult", 'String'>
   readonly meetingId: Prisma.FieldRef<"DiscussionResult", 'String'>
   readonly createdAt: Prisma.FieldRef<"DiscussionResult", 'DateTime'>
+  readonly verification: Prisma.FieldRef<"DiscussionResult", 'Json'>
+  readonly visuals: Prisma.FieldRef<"DiscussionResult", 'Json'>
 }
     
 

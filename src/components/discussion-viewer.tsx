@@ -1,12 +1,25 @@
 'use client'
 
 import { cn } from '@/lib/utils'
-import { Bot, Sparkles, User } from 'lucide-react'
+import { Bot, Sparkles, User, AlertTriangle, CheckCircle, Info } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import { useState, useEffect } from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+
+export type VerificationIssue = {
+    index: number
+    reason: string
+}
+
+export type VerificationResult = {
+    score: 'High' | 'Medium' | 'Low'
+    issues: VerificationIssue[]
+}
 
 interface DiscussionViewerProps {
     content: string
+    verification?: VerificationResult | null
 }
 
 type Message = {
@@ -15,7 +28,7 @@ type Message = {
     type?: 'speech' | 'summary'
 }
 
-export function DiscussionViewer({ content }: DiscussionViewerProps) {
+export function DiscussionViewer({ content, verification }: DiscussionViewerProps) {
     const [messages, setMessages] = useState<Message[]>([])
     const [isParsed, setIsParsed] = useState(false)
 
@@ -109,6 +122,30 @@ export function DiscussionViewer({ content }: DiscussionViewerProps) {
 
     return (
         <div className="space-y-6">
+            {verification && (
+                <div className="flex items-center gap-4 p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+                    <div className="flex items-center gap-2">
+                        <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">信頼性スコア:</span>
+                        <Badge variant={verification.score === 'High' ? 'default' : verification.score === 'Medium' ? 'secondary' : 'destructive'}
+                            className={cn(
+                                verification.score === 'High' ? 'bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-900/30 dark:text-green-400' :
+                                    verification.score === 'Medium' ? 'bg-yellow-100 text-yellow-800 hover:bg-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-400' :
+                                        'bg-red-100 text-red-800 hover:bg-red-200 dark:bg-red-900/30 dark:text-red-400'
+                            )}
+                        >
+                            {verification.score === 'High' ? <CheckCircle className="w-3 h-3 mr-1" /> : <AlertTriangle className="w-3 h-3 mr-1" />}
+                            {verification.score}
+                        </Badge>
+                    </div>
+                    {verification.issues.length > 0 && (
+                        <div className="text-xs text-gray-500 flex items-center gap-1">
+                            <Info className="w-4 h-4" />
+                            {verification.issues.length} 件の懸念点が検出されました
+                        </div>
+                    )}
+                </div>
+            )}
+
             {messages.map((msg, index) => {
                 const isSummary = msg.speaker === 'Summary' || msg.speaker === 'System' || msg.type === 'summary' || msg.speaker === 'まとめ'
 
@@ -138,6 +175,15 @@ export function DiscussionViewer({ content }: DiscussionViewerProps) {
                                     <ReactMarkdown>{msg.content}</ReactMarkdown>
                                 </div>
                             </div>
+                            {verification?.issues.find(i => i.index === index) && (
+                                <Alert variant="destructive" className="mt-2 py-2">
+                                    <AlertTriangle className="h-4 w-4" />
+                                    <AlertTitle className="text-xs font-semibold">Verification Alert</AlertTitle>
+                                    <AlertDescription className="text-xs">
+                                        {verification.issues.find(i => i.index === index)?.reason}
+                                    </AlertDescription>
+                                </Alert>
+                            )}
                         </div>
                     </div>
                 )

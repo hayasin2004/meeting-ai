@@ -122,7 +122,9 @@ export const DiscussionResultScalarFieldEnum = {
   id: 'id',
   content: 'content',
   meetingId: 'meetingId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  verification: 'verification',
+  visuals: 'visuals'
 } as const
 
 export type DiscussionResultScalarFieldEnum = (typeof DiscussionResultScalarFieldEnum)[keyof typeof DiscussionResultScalarFieldEnum]
@@ -134,6 +136,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -150,4 +160,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
