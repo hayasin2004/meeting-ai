@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import React from 'react'
+
 import useEmblaCarousel from 'embla-carousel-react'
 import { ChevronLeft, ChevronRight, Presentation, Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'

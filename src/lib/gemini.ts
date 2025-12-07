@@ -1,5 +1,9 @@
 import { GoogleGenerativeAI } from '@google/generative-ai'
 
+function cleanJson(text: string): string {
+    return text.replace(/```json/gi, '').replace(/```/g, '').trim();
+}
+
 export async function generateDiscussion(
     title: string,
     format: string,
@@ -49,7 +53,7 @@ Example format:
 
     const result = await model.generateContent(prompt)
     const response = await result.response
-    return response.text()
+    return cleanJson(response.text())
 }
 
 export async function verifyDiscussion(
@@ -63,7 +67,7 @@ export async function verifyDiscussion(
     }
 
     const genAI = new GoogleGenerativeAI(apiKey)
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' })
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-pro' })
 
     const agendaText = agendaItems.map((item, index) => `${index + 1}. ${item.content}`).join('\n')
     const participantsText = participants
@@ -107,7 +111,7 @@ If everything looks good, "issues" should be an empty array and "score" should b
 
     const result = await model.generateContent(prompt)
     const response = await result.response
-    return response.text()
+    return cleanJson(response.text())
 }
 
 export async function generateDiagramCode(discussionContent: string) {
@@ -117,7 +121,7 @@ export async function generateDiagramCode(discussionContent: string) {
     }
 
     const genAI = new GoogleGenerativeAI(apiKey)
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' })
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-pro' })
 
     const prompt = `
 Based on the following meeting discussion, create a Mermaid.js diagram that summarizes the key flow or structure of the decisions/discussion.
@@ -145,7 +149,7 @@ export async function generateImagePrompt(discussionContent: string) {
     }
 
     const genAI = new GoogleGenerativeAI(apiKey)
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' })
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-pro' })
 
     const prompt = `
 Based on the following meeting discussion, create a creative and descriptive prompt for an AI image generator (like DALL-E) to create a cover image or conceptual illustration for this meeting.
@@ -170,7 +174,7 @@ export async function generateSlides(discussionContent: string) {
     }
 
     const genAI = new GoogleGenerativeAI(apiKey)
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' })
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-pro' })
 
     const prompt = `
 Based on the following meeting discussion, generate a slide deck summary.
@@ -196,5 +200,5 @@ Format:
 
     const result = await model.generateContent(prompt)
     const response = await result.response
-    return response.text()
+    return cleanJson(response.text())
 }

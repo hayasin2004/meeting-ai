@@ -24,9 +24,9 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
     const addParticipantWithId = addParticipant.bind(null, meeting.id)
 
     const latestResult = meeting.results.length > 0 ? meeting.results[meeting.results.length - 1] : null
-    const generateVisualsWithId = latestResult ? generateVisuals.bind(null, meeting.id, latestResult.id) : async () => { }
-    const generatePresentationWithId = latestResult ? generatePresentation.bind(null, meeting.id, latestResult.id) : async () => { }
-    const generateConsensusWithId = latestResult ? generateConsensus.bind(null, meeting.id, latestResult.id) : async () => { }
+    const generateVisualsWithId = latestResult ? generateVisuals.bind(null, meeting.id, latestResult.id) : undefined
+    const generatePresentationWithId = latestResult ? generatePresentation.bind(null, meeting.id, latestResult.id) : undefined
+    const generateConsensusWithId = latestResult ? generateConsensus.bind(null, meeting.id, latestResult.id) : undefined
 
     const visuals = latestResult?.visuals as { mermaidCode?: string, imageUrl?: string, imagePrompt?: string } | null
     const presentation = latestResult?.presentation as { slides: [] } | null

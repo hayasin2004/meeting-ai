@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import prisma from '@/lib/prisma'
 import { generateDiscussion, verifyDiscussion, generateDiagramCode, generateImagePrompt, generateSlides } from '@/lib/gemini'
 import { runMultiModelDiscussion } from '@/lib/multi-model'
-import { runMultiModelDiscussion } from '@/lib/multi-model'
+
 import { generateImage } from '@/lib/openai'
 
 async function getProfileId() {
@@ -436,12 +436,15 @@ export async function saveDiscussionResult(meetingId: string, content: string) {
     }
 
     try {
+        console.log('saveDiscussionResult called. MeetingId:', meetingId, 'Content length:', content?.length);
         // Run verification on the full content
         const verificationRaw = await verifyDiscussion(
             meeting.agendaItems,
             meeting.participants,
             content
         )
+
+        console.log('Verification Raw:', verificationRaw);
 
         let verificationJson
         try {

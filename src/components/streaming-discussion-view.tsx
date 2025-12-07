@@ -13,7 +13,7 @@ import { SlideViewer } from '@/components/slide-viewer'
 import { ConsensusViewer } from '@/components/consensus-viewer'
 import { MermaidDiagram } from '@/components/mermaid-diagram'
 import { CopyButton } from '@/components/copy-button'
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog"
 import { Image, ImageIcon } from 'lucide-react'
 
 // types
@@ -254,6 +254,7 @@ export function StreamingDiscussionView({
                                     </div>
                                 </DialogTrigger>
                                 <DialogContent className="max-w-5xl w-full bg-transparent border-none p-0 shadow-none">
+                                    <DialogTitle className="sr-only">プレゼンテーションスライド</DialogTitle>
                                     <div className="w-full">
                                         <SlideViewer slides={initialResult.presentation.slides} />
                                     </div>
