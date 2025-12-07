@@ -74,7 +74,8 @@ export function StreamingDiscussionView({
         1. Simulate a realistic conversation between the participants based on the agenda.
         2. Format the output STRICTLY as a JSON array of objects.
         3. Do NOT include any markdown formatting (like \`\`\`json or \`\`\`).
-        4. Each object must have:
+        4. STAY IN CHARACTER. Do NOT refer to this as a "test", "simulation", or "AI generation". Treat it as a real meeting.
+        5. Each object must have:
            - "speaker": Name of the participant.
            - "content": Their speech text.
         
