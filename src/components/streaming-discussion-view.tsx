@@ -1,9 +1,9 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { useCompletion } from 'ai/react'
+
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Sparkles, Loader2, LayoutTemplate, Presentation } from 'lucide-react'
 import { DiscussionViewer, VerificationResult } from '@/components/discussion-viewer'
 import { saveDiscussionResult } from '@/app/meetings/actions'
@@ -35,9 +35,9 @@ interface StreamingViewProps {
     } | null
     context: MeetingContext
     // Server Actions passed as props
-    generateVisualsAction: () => Promise<void>
-    generatePresentationAction: () => Promise<void>
-    generateConsensusAction: () => Promise<void>
+    generateVisualsAction?: () => Promise<void>
+    generatePresentationAction?: () => Promise<void>
+    generateConsensusAction?: () => Promise<void>
 }
 
 export function StreamingDiscussionView({
@@ -50,37 +50,104 @@ export function StreamingDiscussionView({
 }: StreamingViewProps) {
     const router = useRouter()
     const [isStreaming, setIsStreaming] = useState(false)
+    const [error, setError] = useState<string | null>(null)
+    const [completion, setCompletion] = useState("")
+    const [isLoading, setIsLoading] = useState(false)
 
-    const { complete, completion, isLoading } = useCompletion({
-        api: '/api/discussion',
-        onFinish: async (prompt, result) => {
-            try {
-                await saveDiscussionResult(meetingId, result)
-                toast.success('議論が完了し保存されました')
-                setIsStreaming(false)
-                router.refresh()
-            } catch (e) {
-                toast.error('保存に失敗しました')
-                setIsStreaming(false)
-            }
-        },
-        onError: (err) => {
-            toast.error('エラーが発生しました')
-            setIsStreaming(false)
-        }
-    })
-
+    // Manual streaming implementation
     const handleStart = async () => {
         setIsStreaming(true)
-        const prompt = `Simulate a meeting discussion based on the following context.
+        setIsLoading(true)
+        setCompletion("")
+        setError(null)
+
+        const prompt = `
+        You are an AI simulating a meeting discussion.
+        
+        Meeting Context:
         Title: ${context.title}
         Format: ${context.format}
         Agenda: ${context.agendaItems.map((i) => i.content).join(', ')}
         Participants: ${context.participants.map((p) => `${p.name} (${p.role})`).join(', ')}
-        
-        Provide a realistic dialogue script.`
 
-        await complete(prompt)
+        Instructions:
+        1. Simulate a realistic conversation between the participants based on the agenda.
+        2. Format the output STRICTLY as a JSON array of objects.
+        3. Do NOT include any markdown formatting (like \`\`\`json or \`\`\`).
+        4. Each object must have:
+           - "speaker": Name of the participant.
+           - "content": Their speech text.
+        
+        Example:
+        [
+          { "speaker": "Alice", "content": "Hello everyone." },
+          { "speaker": "Bob", "content": "Hi Alice." }
+        ]
+        `
+
+        try {
+            const response = await fetch('/api/discussion', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ prompt })
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            if (!response.body) {
+                throw new Error('Response body is null');
+            }
+
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let done = false;
+            let currentText = "";
+
+            while (!done) {
+                const { value, done: doneReading } = await reader.read();
+                done = doneReading;
+                if (value) {
+                    const chunk = decoder.decode(value, { stream: true });
+                    currentText += chunk;
+                    setCompletion(prev => prev + chunk);
+                }
+            }
+
+            // Finalize
+            setIsLoading(false);
+
+            // Save logic
+            if (currentText.trim().length === 0) {
+                const msg = "AIからの応答が空でした。";
+                console.warn(msg);
+                setError(msg);
+                toast.error(msg);
+                return;
+            }
+
+            try {
+                await saveDiscussionResult(meetingId, currentText)
+                toast.success('議論が完了し保存されました')
+                setIsStreaming(false)
+                router.refresh()
+            } catch (e: any) {
+                console.error('saveDiscussionResult failed', e);
+                const msg = `保存に失敗しました: ${e.message}`;
+                setError(msg);
+                toast.error(msg);
+                setIsStreaming(false)
+            }
+
+        } catch (e: any) {
+            console.error('Streaming error:', e);
+            const msg = `エラーが発生しました: ${e.message || 'Unknown error'}`;
+            setError(msg);
+            toast.error(msg);
+            setIsStreaming(false)
+            setIsLoading(false)
+        }
     }
 
     // Determine what content to show
@@ -105,6 +172,8 @@ export function StreamingDiscussionView({
                     <Sparkles className="w-6 h-6 text-purple-600 dark:text-purple-400" />
                     <h2 className="text-2xl font-bold text-gray-900 dark:text-white">ディスカッション</h2>
                 </div>
+                {/* DEBUG SECTION */}
+
                 {hasContent && (
                     <CopyButton text={displayContent} />
                 )}
@@ -144,12 +213,10 @@ export function StreamingDiscussionView({
                     {/* Action Buttons (Only show when NOT streaming and we have result) */}
                     {!isStreaming && initialResult && (
                         <div className="flex justify-center pt-4 gap-4 flex-wrap">
-                            <form action={async () => { await handleStart() }}>
-                                <Button variant="outline" size="lg" className="gap-2">
-                                    <Sparkles className="w-4 h-4" />
-                                    再生成する
-                                </Button>
-                            </form>
+                            <Button variant="outline" size="lg" className="gap-2" onClick={handleStart}>
+                                <Sparkles className="w-4 h-4" />
+                                再生成する
+                            </Button>
                             <form action={generateVisualsAction}>
                                 <Button variant="default" size="lg" className="gap-2 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white">
                                     <LayoutTemplate className="w-4 h-4" />
@@ -233,6 +300,7 @@ export function StreamingDiscussionView({
                     )}
                 </div>
             )}
+
         </div>
     )
 }
