@@ -72,7 +72,7 @@ async function main() {
             JSON.parse(fullText);
             console.log("Valid JSON received.");
         } catch (e) {
-            console.error("Invalid JSON:", e.message);
+            console.error("Invalid JSON:", (e as any).message);
         }
 
     } catch (error: any) {

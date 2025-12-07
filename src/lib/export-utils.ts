@@ -30,7 +30,7 @@ export const exportToPPTX = async (slides: Slide[], meetingTitle: string) => {
         pptSlide.addText(slide.title, {
             x: '5%', y: '5%', w: '90%', h: 0.8,
             fontSize: 32, bold: true, color: '363636', border: { b: { pt: 1, color: 'D9D9D9' } }
-        })
+        } as any)
 
         // Bullets
         if (slide.bullets && slide.bullets.length > 0) {

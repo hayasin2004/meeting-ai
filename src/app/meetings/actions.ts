@@ -412,7 +412,7 @@ export async function generateConsensus(meetingId: string, resultId: string) {
         await prisma.discussionResult.update({
             where: { id: resultId },
             data: {
-                multiModelResults: { results: modelsResults },
+                multiModelResults: { results: modelsResults } as any,
             },
         })
 
