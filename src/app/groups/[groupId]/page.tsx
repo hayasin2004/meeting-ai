@@ -1,4 +1,5 @@
 import { getGroupDetails } from '@/actions/groups';
+import { GroupChat } from '@/components/group-chat';
 import { InviteMemberDialog } from '@/components/invite-member-dialog';
 import { Button } from '@/components/ui/button';
 import {
@@ -8,14 +9,17 @@ import {
     CardTitle,
 } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { createClient } from '@/lib/supabase/server';
 import { Mail, Settings, Users } from 'lucide-react';
 import { notFound } from 'next/navigation';
 
 export default async function GroupDetailPage(props: { params: Promise<{ groupId: string }> }) {
     const params = await props.params;
     const group = await getGroupDetails(params.groupId);
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
 
-    if (!group) {
+    if (!group || !user) {
         notFound();
     }
 
@@ -99,9 +103,7 @@ export default async function GroupDetailPage(props: { params: Promise<{ groupId
                 </TabsContent>
 
                 <TabsContent value="chat">
-                    <Card className="h-[600px] flex items-center justify-center text-muted-foreground">
-                        Chat feature coming soon...
-                    </Card>
+                    <GroupChat groupId={group.id} currentUserId={user.id} />
                 </TabsContent>
 
                 <TabsContent value="meetings">
