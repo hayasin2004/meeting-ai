@@ -64,7 +64,7 @@ export function DMChatView({ myProfileId, otherProfile }: DMChatViewProps) {
             setMessages(msgs)
         } catch (error) {
             console.error(error)
-            alert('Failed to send message')
+            alert('メッセージの送信に失敗しました')
         } finally {
             setLoading(false)
         }
@@ -102,7 +102,7 @@ export function DMChatView({ myProfileId, otherProfile }: DMChatViewProps) {
                         )
                     })}
                     {messages.length === 0 && (
-                        <p className="text-center text-muted-foreground mt-10">No messages yet. Say hi!</p>
+                        <p className="text-center text-muted-foreground mt-10">まだメッセージはありません。挨拶してみましょう！</p>
                     )}
                 </div>
             </CardContent>
@@ -111,11 +111,11 @@ export function DMChatView({ myProfileId, otherProfile }: DMChatViewProps) {
                     <Input
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
-                        placeholder="Type a message..."
+                        placeholder="メッセージを入力..."
                         disabled={loading}
                     />
                     <Button type="submit" disabled={loading || !newMessage.trim()}>
-                        {loading ? 'Sending...' : 'Send'}
+                        {loading ? '送信中...' : '送信'}
                     </Button>
                 </form>
             </CardFooter>

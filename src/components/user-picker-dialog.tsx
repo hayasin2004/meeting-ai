@@ -24,11 +24,11 @@ export function UserPickerDialog({ users, onSelect }: UserPickerDialogProps) {
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <Button variant="secondary" size="sm">New Message</Button>
+                <Button variant="secondary" size="sm">新規メッセージ</Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                    <DialogTitle>New Message</DialogTitle>
+                    <DialogTitle>新規メッセージ</DialogTitle>
                 </DialogHeader>
                 <div className="h-[300px] overflow-auto border rounded-md p-2">
                     <div className="space-y-2">
@@ -51,7 +51,7 @@ export function UserPickerDialog({ users, onSelect }: UserPickerDialogProps) {
                                     )}
                                 </div>
                                 <div className="flex-1">
-                                    <p className="font-medium text-sm">{user.name || 'Unknown User'}</p>
+                                    <p className="font-medium text-sm">{user.name || '不明なユーザー'}</p>
                                     <p className="text-xs text-muted-foreground">{user.role}</p>
                                 </div>
                             </div>

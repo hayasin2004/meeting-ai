@@ -76,6 +76,7 @@ export async function updateProfile(formData: FormData) {
     const statusMessage = formData.get('statusMessage') as string
     const avatarUrl = formData.get('avatarUrl') as string
     const name = formData.get('name') as string
+    const role = formData.get('role') as string
 
     // Update using userId
     await prisma.profile.update({
@@ -85,6 +86,7 @@ export async function updateProfile(formData: FormData) {
             statusMessage,
             avatarUrl,
             name,
+            role,
         },
     })
 

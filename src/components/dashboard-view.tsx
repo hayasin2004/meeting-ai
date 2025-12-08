@@ -39,7 +39,7 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
             <div className="flex justify-between items-start">
                 <div>
                     <h1 className="text-3xl font-bold tracking-tight">Meeting AI</h1>
-                    <p className="text-muted-foreground mt-1">Manage your meetings and communications.</p>
+                    <p className="text-muted-foreground mt-1">会議とコミュニケーションを一元管理します。</p>
                 </div>
                 <div className="flex gap-4 items-center">
                     <ThemeToggle />
@@ -48,8 +48,8 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                             <Button>新規ミーティング作成</Button>
                         </Link>
                     ) : (
-                        <Button disabled variant="secondary" title="Only Managers can create meetings">
-                            新規ミーティング作成 (Restricted)
+                        <Button disabled variant="secondary" title="管理者のみ作成可能です">
+                            新規ミーティング作成（権限が必要です）
                         </Button>
                     )}
                 </div>
@@ -58,9 +58,9 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
             {/* Main Content Tabs */}
             <Tabs defaultValue="overview" className="space-y-4">
                 <TabsList>
-                    <TabsTrigger value="overview">Overview</TabsTrigger>
-                    <TabsTrigger value="messages">Messages</TabsTrigger>
-                    <TabsTrigger value="profile">Profile</TabsTrigger>
+                    <TabsTrigger value="overview">概要</TabsTrigger>
+                    <TabsTrigger value="messages">メッセージ</TabsTrigger>
+                    <TabsTrigger value="profile">プロフィール</TabsTrigger>
                 </TabsList>
 
                 {/* Overview Tab (Meetings) */}
@@ -69,7 +69,7 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                         {/* Stats Cards could go here */}
                         <Card>
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-sm font-medium">Total Meetings</CardTitle>
+                                <CardTitle className="text-sm font-medium">総ミーティング数</CardTitle>
                             </CardHeader>
                             <CardContent>
                                 <div className="text-2xl font-bold">{meetings.length}</div>
@@ -77,19 +77,19 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                         </Card>
                         <Card>
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-sm font-medium">Your Role</CardTitle>
+                                <CardTitle className="text-sm font-medium">あなたの権限</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <div className="text-2xl font-bold capitalize">{currentProfile.role.toLowerCase()}</div>
+                                <div className="text-2xl font-bold capitalize">{currentProfile.role}</div>
                             </CardContent>
                         </Card>
                     </div>
 
-                    <h2 className="text-xl font-semibold mt-6 mb-4">Recent Meetings</h2>
+                    <h2 className="text-xl font-semibold mt-6 mb-4">最近のミーティング</h2>
                     {meetings.length === 0 ? (
                         <Card className="bg-muted/50 border-dashed">
                             <CardContent className="py-10 text-center">
-                                <p className="text-muted-foreground">No meetings found.</p>
+                                <p className="text-muted-foreground">ミーティングが見つかりません。</p>
                             </CardContent>
                         </Card>
                     ) : (
@@ -121,13 +121,13 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                 <TabsContent value="messages" className="space-y-4">
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between">
-                            <CardTitle>Direct Messages</CardTitle>
+                            <CardTitle>ダイレクトメッセージ</CardTitle>
                             <UserPickerDialog users={otherUsers} onSelect={openChat} />
                         </CardHeader>
                         <CardContent>
                             <div className="grid gap-2">
                                 {recentConversations.length === 0 && (
-                                    <p className="text-center text-muted-foreground py-10">No recent conversations.</p>
+                                    <p className="text-center text-muted-foreground py-10">最近の会話はありません。</p>
                                 )}
                                 {recentConversations.map((convo: any) => {
                                     // convo contains { profile, lastMessage }
@@ -150,7 +150,7 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex justify-between items-start">
-                                                    <h4 className="font-semibold truncate">{partner.name || 'Unknown User'}</h4>
+                                                    <h4 className="font-semibold truncate">{partner.name || '不明なユーザー'}</h4>
                                                     <span className="text-xs text-muted-foreground whitespace-nowrap">
                                                         {new Date(convo.lastMessage.createdAt).toLocaleDateString()}
                                                     </span>
@@ -169,8 +169,8 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                 <TabsContent value="profile" className="space-y-4">
                     <Card>
                         <CardHeader>
-                            <CardTitle>My Profile</CardTitle>
-                            <CardDescription>Manage your public profile information.</CardDescription>
+                            <CardTitle>マイプロフィール</CardTitle>
+                            <CardDescription>公開プロフィール情報を管理します。</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div className="flex items-center gap-6">
@@ -199,7 +199,7 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
 
                             {currentProfile.bio && (
                                 <div className="bg-muted p-4 rounded-lg">
-                                    <h4 className="font-semibold mb-2 text-sm">Bio</h4>
+                                    <h4 className="font-semibold mb-2 text-sm">紹介</h4>
                                     <p className="text-sm">{currentProfile.bio}</p>
                                 </div>
                             )}
