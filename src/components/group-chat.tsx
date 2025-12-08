@@ -26,6 +26,7 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
     const [inputValue, setInputValue] = useState('');
     const [isPending, startTransition] = useTransition();
     const scrollRef = useRef<HTMLDivElement>(null);
+    const channelRef = useRef<any>(null); // Store channel ref
     const supabase = createClient();
 
     useEffect(() => {
@@ -35,48 +36,24 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
             scrollToBottom();
         });
 
-        // Realtime subscription
-        // Note: Prisma doesn't natively support Realtime via Postgres triggers unless Pulse is used or Supabase Realtime is configured on the table.
-        // If using Supabase as the DB, we can listen to the 'Message' table changes.
-        // BUT: Prisma table names are often capitalized or mapped.
-        // Assuming table name is "Message" (or "Message" in quotes) in Postgres.
+        // Realtime subscription using Broadcast
+        // This is more reliable for client-to-client updates without complex DB replication setup
+        const channel = supabase.channel(`group-chat:${groupId}`);
+        channelRef.current = channel;
 
-        // However, since we are using Prisma for writes, Supabase Realtime won't automatically trigger 
-        // unless Replica Identity is set and we listen to Postgres changes directly.
-        // Alternatively, we can use Supabase client for insert in the server action if we want easier setup,
-        // OR just rely on standard Postgres CDC.
-
-        // For this implementation, we assume Supabase Realtime is enabled for the "Message" table.
-        // You might need to enable Replication on the "Message" table in Supabase Dashboard -> Database -> Replication.
-
-        const channel = supabase
-            .channel(`group-chat:${groupId}`)
+        channel
             .on(
-                'postgres_changes',
-                {
-                    event: 'INSERT',
-                    schema: 'public',
-                    table: 'Message',
-                    filter: `groupId=eq.${groupId}`,
-                },
-                async (payload) => {
-                    // Payload new record doesn't have sender details, so we might append blindly or fetch
-                    // For simplicity, we can fetch the sender details, OR if we just want content, use it.
-                    // Or optimistically update our own messages.
-                    // Let's refetch the latest message or handle it carefully.
-                    // Actually, sender info is missing in standard payload.
-
-                    // Workaround: We will just refetch all (or latest) for simplicity in this MVP
-                    // Or better: Server action returns the message with sender, we add it optimistically.
-                    // But for *other* users, we need to know who sent it.
-                    // We'll refetch just the one message via an action or simpler: 
-                    // Re-fetch all or just live with "Unknown" for a second.
-
-                    const newMsg = payload.new as any;
-                    // Ideally fetch the single message with sender from server
-                    // For now, let's just refresh the list (a bit heavy but safe)
-                    const updated = await getGroupMessages(groupId);
-                    setMessages(updated as any);
+                'broadcast',
+                { event: 'new-message' },
+                (payload) => {
+                    const newMessage = payload.payload;
+                    setMessages((prev) => {
+                        // Prevent duplicates
+                        if (prev.some(msg => msg.id === newMessage.id)) {
+                            return prev;
+                        }
+                        return [...prev, newMessage];
+                    });
                     scrollToBottom();
                 }
             )
@@ -84,6 +61,7 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
 
         return () => {
             supabase.removeChannel(channel);
+            channelRef.current = null;
         };
     }, [groupId, supabase]);
 
@@ -107,16 +85,24 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
         formData.append('content', content);
         formData.append('groupId', groupId);
 
-        // Optimistic update could go here
-
         startTransition(async () => {
             const result = await sendMessage(formData);
             if (result.success && result.message) {
-                // We rely on subscription for updates, but for our own message,
-                // we might want to add it immediately if subscription is slow?
-                // Duplication risk if subscription also fires.
-                // Let's just wait for subscription/refetch.
+                // 1. Update own UI locally (optimistic-like)
+                setMessages((prev) => {
+                    if (prev.some(msg => msg.id === result.message.id)) return prev;
+                    return [...prev, result.message as any];
+                });
                 scrollToBottom();
+
+                // 2. Broadcast to others
+                if (channelRef.current) {
+                    await channelRef.current.send({
+                        type: 'broadcast',
+                        event: 'new-message',
+                        payload: result.message,
+                    });
+                }
             } else if (!result.success) {
                 alert('Failed: ' + result.error);
             }
@@ -147,8 +133,8 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
                             </div>
                             <div
                                 className={`rounded-lg p-3 max-w-[80%] text-sm ${msg.userId === currentUserId
-                                        ? 'bg-primary text-primary-foreground'
-                                        : 'bg-muted'
+                                    ? 'bg-primary text-primary-foreground'
+                                    : 'bg-muted'
                                     }`}
                             >
                                 {msg.content}
