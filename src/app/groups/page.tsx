@@ -1,5 +1,5 @@
-import { getUserGroups, createGroup } from '@/actions/groups';
-import { Button } from '@/components/ui/button';
+import { getUserGroups } from '@/actions/groups';
+import { CreateGroupDialog } from '@/components/create-group-dialog';
 import {
     Card,
     CardDescription,
@@ -7,19 +7,7 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Plus, Users } from 'lucide-react';
+import { Users } from 'lucide-react';
 import Link from 'next/link';
 
 export default async function GroupsPage() {
@@ -35,41 +23,7 @@ export default async function GroupsPage() {
                     </p>
                 </div>
 
-                <Dialog>
-                    <DialogTrigger asChild>
-                        <Button>
-                            <Plus className="mr-2 h-4 w-4" />
-                            Create Group
-                        </Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                        <form action={createGroup}>
-                            <DialogHeader>
-                                <DialogTitle>Create a New Group</DialogTitle>
-                                <DialogDescription>
-                                    Create a group to collaborate with your team members.
-                                </DialogDescription>
-                            </DialogHeader>
-                            <div className="grid gap-4 py-4">
-                                <div className="grid gap-2">
-                                    <Label htmlFor="name">Group Name</Label>
-                                    <Input id="name" name="name" placeholder="e.g. Design Team" required />
-                                </div>
-                                <div className="grid gap-2">
-                                    <Label htmlFor="description">Description</Label>
-                                    <Textarea
-                                        id="description"
-                                        name="description"
-                                        placeholder="Brief description of the group..."
-                                    />
-                                </div>
-                            </div>
-                            <DialogFooter>
-                                <Button type="submit">Create Group</Button>
-                            </DialogFooter>
-                        </form>
-                    </DialogContent>
-                </Dialog>
+                <CreateGroupDialog />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
