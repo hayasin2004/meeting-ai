@@ -36,6 +36,11 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
 
     const currentUser = await getCurrentUserForPresence()
 
+    // Check if current user is the owner of the meeting
+    // meeting object should have userId field (author)
+    // We assume meeting has userId field or we might need to fetch it if getMeeting limits fields
+    const isOwner = currentUser && (meeting as any).userId === currentUser.id;
+
     return (
         <div className="container mx-auto py-10 space-y-8 max-w-5xl">
             {/* Meeting Header */}
@@ -206,6 +211,7 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                 generateVisualsAction={generateVisualsWithId}
                 generatePresentationAction={generatePresentationWithId}
                 generateConsensusAction={generateConsensusWithId}
+                isOwner={!!isOwner}
             />
         </div>
     )

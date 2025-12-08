@@ -50,6 +50,7 @@ export const AnyNull = runtime.objectEnumValues.instances.AnyNull
 
 export const ModelName = {
   Profile: 'Profile',
+  DirectMessage: 'DirectMessage',
   Meeting: 'Meeting',
   AgendaItem: 'AgendaItem',
   AIParticipant: 'AIParticipant',
@@ -81,11 +82,26 @@ export const ProfileScalarFieldEnum = {
   userId: 'userId',
   email: 'email',
   name: 'name',
+  bio: 'bio',
+  statusMessage: 'statusMessage',
+  role: 'role',
+  avatarUrl: 'avatarUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ProfileScalarFieldEnum = (typeof ProfileScalarFieldEnum)[keyof typeof ProfileScalarFieldEnum]
+
+
+export const DirectMessageScalarFieldEnum = {
+  id: 'id',
+  content: 'content',
+  createdAt: 'createdAt',
+  senderId: 'senderId',
+  receiverId: 'receiverId'
+} as const
+
+export type DirectMessageScalarFieldEnum = (typeof DirectMessageScalarFieldEnum)[keyof typeof DirectMessageScalarFieldEnum]
 
 
 export const MeetingScalarFieldEnum = {

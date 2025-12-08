@@ -37,6 +37,16 @@ async function getProfileId() {
 export async function createMeeting(formData: FormData) {
     const profileId = await getProfileId()
 
+    // Check Role
+    const profile = await prisma.profile.findUnique({
+        where: { id: profileId },
+        select: { role: true }
+    })
+
+    if (!profile || !['PRESIDENT', 'MANAGER'].includes(profile.role)) {
+        throw new Error('Unauthorized: Only PRESIDENT or MANAGER can create meetings.')
+    }
+
     const title = formData.get('title') as string
     const description = formData.get('description') as string
     const format = formData.get('format') as string

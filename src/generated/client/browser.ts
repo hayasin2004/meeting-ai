@@ -23,6 +23,11 @@ export * from './enums';
  */
 export type Profile = Prisma.ProfileModel
 /**
+ * Model DirectMessage
+ * 
+ */
+export type DirectMessage = Prisma.DirectMessageModel
+/**
  * Model Meeting
  * 
  */

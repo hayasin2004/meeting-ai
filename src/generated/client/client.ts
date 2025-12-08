@@ -50,6 +50,11 @@ path.join(process.cwd(), "src/generated/client/query_engine-windows.dll.node")
  */
 export type Profile = Prisma.ProfileModel
 /**
+ * Model DirectMessage
+ * 
+ */
+export type DirectMessage = Prisma.DirectMessageModel
+/**
  * Model Meeting
  * 
  */

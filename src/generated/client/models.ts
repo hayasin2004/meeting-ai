@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Profile'
+export type * from './models/DirectMessage'
 export type * from './models/Meeting'
 export type * from './models/AgendaItem'
 export type * from './models/AIParticipant'

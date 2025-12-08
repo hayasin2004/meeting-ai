@@ -9,16 +9,37 @@ datasource db {
 }
 
 model Profile {
-  id        String   @id @default(uuid())
-  userId    String   @unique // Supabase Auth User ID
-  email     String
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  meetings  Meeting[]
-  groupMembers GroupMember[]
+  id            String   @id @default(uuid())
+  userId        String   @unique // Supabase Auth User ID
+  email         String
+  name          String?
+  bio           String?
+  statusMessage String?
+  role          String   @default("USER") // PRESIDENT, MANAGER, EMPLOYEE, USER, GUEST
+  avatarUrl     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  meetings      Meeting[]
+  groupMembers  GroupMember[]
   sentInvitations Invitation[]
-  messages     Message[]
+  
+  sentMessages     Message[]    @relation("GroupMessages") // Relations for Group Chat
+  
+  sentDirectMessages     DirectMessage[] @relation("SentDirectMessages")
+  receivedDirectMessages DirectMessage[] @relation("ReceivedDirectMessages")
+}
+
+model DirectMessage {
+  id        String   @id @default(uuid())
+  content   String
+  createdAt DateTime @default(now())
+  
+  senderId  String
+  sender    Profile  @relation("SentDirectMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  
+  receiverId String
+  receiver   Profile  @relation("ReceivedDirectMessages", fields: [receiverId], references: [id], onDelete: Cascade)
 }
 
 model Meeting {
@@ -117,7 +138,7 @@ model Message {
   createdAt DateTime @default(now())
   
   userId    String
-  sender    Profile  @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  sender    Profile  @relation("GroupMessages", fields: [userId], references: [userId], onDelete: Cascade)
   
   groupId   String
   group     Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)

@@ -29,6 +29,10 @@ export type ProfileMinAggregateOutputType = {
   userId: string | null
   email: string | null
   name: string | null
+  bio: string | null
+  statusMessage: string | null
+  role: string | null
+  avatarUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +42,10 @@ export type ProfileMaxAggregateOutputType = {
   userId: string | null
   email: string | null
   name: string | null
+  bio: string | null
+  statusMessage: string | null
+  role: string | null
+  avatarUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +55,10 @@ export type ProfileCountAggregateOutputType = {
   userId: number
   email: number
   name: number
+  bio: number
+  statusMessage: number
+  role: number
+  avatarUrl: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +70,10 @@ export type ProfileMinAggregateInputType = {
   userId?: true
   email?: true
   name?: true
+  bio?: true
+  statusMessage?: true
+  role?: true
+  avatarUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +83,10 @@ export type ProfileMaxAggregateInputType = {
   userId?: true
   email?: true
   name?: true
+  bio?: true
+  statusMessage?: true
+  role?: true
+  avatarUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +96,10 @@ export type ProfileCountAggregateInputType = {
   userId?: true
   email?: true
   name?: true
+  bio?: true
+  statusMessage?: true
+  role?: true
+  avatarUrl?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +182,10 @@ export type ProfileGroupByOutputType = {
   userId: string
   email: string
   name: string | null
+  bio: string | null
+  statusMessage: string | null
+  role: string
+  avatarUrl: string | null
   createdAt: Date
   updatedAt: Date
   _count: ProfileCountAggregateOutputType | null
@@ -188,12 +216,18 @@ export type ProfileWhereInput = {
   userId?: Prisma.StringFilter<"Profile"> | string
   email?: Prisma.StringFilter<"Profile"> | string
   name?: Prisma.StringNullableFilter<"Profile"> | string | null
+  bio?: Prisma.StringNullableFilter<"Profile"> | string | null
+  statusMessage?: Prisma.StringNullableFilter<"Profile"> | string | null
+  role?: Prisma.StringFilter<"Profile"> | string
+  avatarUrl?: Prisma.StringNullableFilter<"Profile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   meetings?: Prisma.MeetingListRelationFilter
   groupMembers?: Prisma.GroupMemberListRelationFilter
   sentInvitations?: Prisma.InvitationListRelationFilter
-  messages?: Prisma.MessageListRelationFilter
+  sentMessages?: Prisma.MessageListRelationFilter
+  sentDirectMessages?: Prisma.DirectMessageListRelationFilter
+  receivedDirectMessages?: Prisma.DirectMessageListRelationFilter
 }
 
 export type ProfileOrderByWithRelationInput = {
@@ -201,12 +235,18 @@ export type ProfileOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   name?: Prisma.SortOrderInput | Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  statusMessage?: Prisma.SortOrderInput | Prisma.SortOrder
+  role?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   meetings?: Prisma.MeetingOrderByRelationAggregateInput
   groupMembers?: Prisma.GroupMemberOrderByRelationAggregateInput
   sentInvitations?: Prisma.InvitationOrderByRelationAggregateInput
-  messages?: Prisma.MessageOrderByRelationAggregateInput
+  sentMessages?: Prisma.MessageOrderByRelationAggregateInput
+  sentDirectMessages?: Prisma.DirectMessageOrderByRelationAggregateInput
+  receivedDirectMessages?: Prisma.DirectMessageOrderByRelationAggregateInput
 }
 
 export type ProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -217,12 +257,18 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProfileWhereInput | Prisma.ProfileWhereInput[]
   email?: Prisma.StringFilter<"Profile"> | string
   name?: Prisma.StringNullableFilter<"Profile"> | string | null
+  bio?: Prisma.StringNullableFilter<"Profile"> | string | null
+  statusMessage?: Prisma.StringNullableFilter<"Profile"> | string | null
+  role?: Prisma.StringFilter<"Profile"> | string
+  avatarUrl?: Prisma.StringNullableFilter<"Profile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   meetings?: Prisma.MeetingListRelationFilter
   groupMembers?: Prisma.GroupMemberListRelationFilter
   sentInvitations?: Prisma.InvitationListRelationFilter
-  messages?: Prisma.MessageListRelationFilter
+  sentMessages?: Prisma.MessageListRelationFilter
+  sentDirectMessages?: Prisma.DirectMessageListRelationFilter
+  receivedDirectMessages?: Prisma.DirectMessageListRelationFilter
 }, "id" | "userId">
 
 export type ProfileOrderByWithAggregationInput = {
@@ -230,6 +276,10 @@ export type ProfileOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   name?: Prisma.SortOrderInput | Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  statusMessage?: Prisma.SortOrderInput | Prisma.SortOrder
+  role?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProfileCountOrderByAggregateInput
@@ -245,6 +295,10 @@ export type ProfileScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"Profile"> | string
   email?: Prisma.StringWithAggregatesFilter<"Profile"> | string
   name?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
+  bio?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
+  statusMessage?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
+  role?: Prisma.StringWithAggregatesFilter<"Profile"> | string
+  avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Profile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Profile"> | Date | string
 }
@@ -254,12 +308,18 @@ export type ProfileCreateInput = {
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   meetings?: Prisma.MeetingCreateNestedManyWithoutProfileInput
   groupMembers?: Prisma.GroupMemberCreateNestedManyWithoutProfileInput
   sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInviterInput
-  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  sentDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutReceiverInput
 }
 
 export type ProfileUncheckedCreateInput = {
@@ -267,12 +327,18 @@ export type ProfileUncheckedCreateInput = {
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutProfileInput
   groupMembers?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutProfileInput
   sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInviterInput
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutReceiverInput
 }
 
 export type ProfileUpdateInput = {
@@ -280,12 +346,18 @@ export type ProfileUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meetings?: Prisma.MeetingUpdateManyWithoutProfileNestedInput
   groupMembers?: Prisma.GroupMemberUpdateManyWithoutProfileNestedInput
   sentInvitations?: Prisma.InvitationUpdateManyWithoutInviterNestedInput
-  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUpdateManyWithoutReceiverNestedInput
 }
 
 export type ProfileUncheckedUpdateInput = {
@@ -293,12 +365,18 @@ export type ProfileUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutProfileNestedInput
   groupMembers?: Prisma.GroupMemberUncheckedUpdateManyWithoutProfileNestedInput
   sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInviterNestedInput
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutReceiverNestedInput
 }
 
 export type ProfileCreateManyInput = {
@@ -306,6 +384,10 @@ export type ProfileCreateManyInput = {
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -315,6 +397,10 @@ export type ProfileUpdateManyMutationInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -324,6 +410,10 @@ export type ProfileUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -333,6 +423,10 @@ export type ProfileCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
+  statusMessage?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -342,6 +436,10 @@ export type ProfileMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
+  statusMessage?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -351,6 +449,10 @@ export type ProfileMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
+  statusMessage?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -370,6 +472,34 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type ProfileCreateNestedOneWithoutSentDirectMessagesInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutSentDirectMessagesInput, Prisma.ProfileUncheckedCreateWithoutSentDirectMessagesInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutSentDirectMessagesInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileCreateNestedOneWithoutReceivedDirectMessagesInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutReceivedDirectMessagesInput, Prisma.ProfileUncheckedCreateWithoutReceivedDirectMessagesInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutReceivedDirectMessagesInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileUpdateOneRequiredWithoutSentDirectMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutSentDirectMessagesInput, Prisma.ProfileUncheckedCreateWithoutSentDirectMessagesInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutSentDirectMessagesInput
+  upsert?: Prisma.ProfileUpsertWithoutSentDirectMessagesInput
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutSentDirectMessagesInput, Prisma.ProfileUpdateWithoutSentDirectMessagesInput>, Prisma.ProfileUncheckedUpdateWithoutSentDirectMessagesInput>
+}
+
+export type ProfileUpdateOneRequiredWithoutReceivedDirectMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutReceivedDirectMessagesInput, Prisma.ProfileUncheckedCreateWithoutReceivedDirectMessagesInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutReceivedDirectMessagesInput
+  upsert?: Prisma.ProfileUpsertWithoutReceivedDirectMessagesInput
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutReceivedDirectMessagesInput, Prisma.ProfileUpdateWithoutReceivedDirectMessagesInput>, Prisma.ProfileUncheckedUpdateWithoutReceivedDirectMessagesInput>
 }
 
 export type ProfileCreateNestedOneWithoutMeetingsInput = {
@@ -414,18 +544,194 @@ export type ProfileUpdateOneRequiredWithoutSentInvitationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutSentInvitationsInput, Prisma.ProfileUpdateWithoutSentInvitationsInput>, Prisma.ProfileUncheckedUpdateWithoutSentInvitationsInput>
 }
 
-export type ProfileCreateNestedOneWithoutMessagesInput = {
-  create?: Prisma.XOR<Prisma.ProfileCreateWithoutMessagesInput, Prisma.ProfileUncheckedCreateWithoutMessagesInput>
-  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutMessagesInput
+export type ProfileCreateNestedOneWithoutSentMessagesInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutSentMessagesInput, Prisma.ProfileUncheckedCreateWithoutSentMessagesInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutSentMessagesInput
   connect?: Prisma.ProfileWhereUniqueInput
 }
 
-export type ProfileUpdateOneRequiredWithoutMessagesNestedInput = {
-  create?: Prisma.XOR<Prisma.ProfileCreateWithoutMessagesInput, Prisma.ProfileUncheckedCreateWithoutMessagesInput>
-  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutMessagesInput
-  upsert?: Prisma.ProfileUpsertWithoutMessagesInput
+export type ProfileUpdateOneRequiredWithoutSentMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutSentMessagesInput, Prisma.ProfileUncheckedCreateWithoutSentMessagesInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutSentMessagesInput
+  upsert?: Prisma.ProfileUpsertWithoutSentMessagesInput
   connect?: Prisma.ProfileWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutMessagesInput, Prisma.ProfileUpdateWithoutMessagesInput>, Prisma.ProfileUncheckedUpdateWithoutMessagesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutSentMessagesInput, Prisma.ProfileUpdateWithoutSentMessagesInput>, Prisma.ProfileUncheckedUpdateWithoutSentMessagesInput>
+}
+
+export type ProfileCreateWithoutSentDirectMessagesInput = {
+  id?: string
+  userId: string
+  email: string
+  name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  meetings?: Prisma.MeetingCreateNestedManyWithoutProfileInput
+  groupMembers?: Prisma.GroupMemberCreateNestedManyWithoutProfileInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInviterInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutReceiverInput
+}
+
+export type ProfileUncheckedCreateWithoutSentDirectMessagesInput = {
+  id?: string
+  userId: string
+  email: string
+  name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutProfileInput
+  groupMembers?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutProfileInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInviterInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutReceiverInput
+}
+
+export type ProfileCreateOrConnectWithoutSentDirectMessagesInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutSentDirectMessagesInput, Prisma.ProfileUncheckedCreateWithoutSentDirectMessagesInput>
+}
+
+export type ProfileCreateWithoutReceivedDirectMessagesInput = {
+  id?: string
+  userId: string
+  email: string
+  name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  meetings?: Prisma.MeetingCreateNestedManyWithoutProfileInput
+  groupMembers?: Prisma.GroupMemberCreateNestedManyWithoutProfileInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInviterInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  sentDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutSenderInput
+}
+
+export type ProfileUncheckedCreateWithoutReceivedDirectMessagesInput = {
+  id?: string
+  userId: string
+  email: string
+  name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutProfileInput
+  groupMembers?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutProfileInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInviterInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type ProfileCreateOrConnectWithoutReceivedDirectMessagesInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutReceivedDirectMessagesInput, Prisma.ProfileUncheckedCreateWithoutReceivedDirectMessagesInput>
+}
+
+export type ProfileUpsertWithoutSentDirectMessagesInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutSentDirectMessagesInput, Prisma.ProfileUncheckedUpdateWithoutSentDirectMessagesInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutSentDirectMessagesInput, Prisma.ProfileUncheckedCreateWithoutSentDirectMessagesInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutSentDirectMessagesInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutSentDirectMessagesInput, Prisma.ProfileUncheckedUpdateWithoutSentDirectMessagesInput>
+}
+
+export type ProfileUpdateWithoutSentDirectMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  meetings?: Prisma.MeetingUpdateManyWithoutProfileNestedInput
+  groupMembers?: Prisma.GroupMemberUpdateManyWithoutProfileNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInviterNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUpdateManyWithoutReceiverNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutSentDirectMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  meetings?: Prisma.MeetingUncheckedUpdateManyWithoutProfileNestedInput
+  groupMembers?: Prisma.GroupMemberUncheckedUpdateManyWithoutProfileNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInviterNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutReceiverNestedInput
+}
+
+export type ProfileUpsertWithoutReceivedDirectMessagesInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutReceivedDirectMessagesInput, Prisma.ProfileUncheckedUpdateWithoutReceivedDirectMessagesInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutReceivedDirectMessagesInput, Prisma.ProfileUncheckedCreateWithoutReceivedDirectMessagesInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutReceivedDirectMessagesInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutReceivedDirectMessagesInput, Prisma.ProfileUncheckedUpdateWithoutReceivedDirectMessagesInput>
+}
+
+export type ProfileUpdateWithoutReceivedDirectMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  meetings?: Prisma.MeetingUpdateManyWithoutProfileNestedInput
+  groupMembers?: Prisma.GroupMemberUpdateManyWithoutProfileNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInviterNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutReceivedDirectMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  meetings?: Prisma.MeetingUncheckedUpdateManyWithoutProfileNestedInput
+  groupMembers?: Prisma.GroupMemberUncheckedUpdateManyWithoutProfileNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInviterNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
 
 export type ProfileCreateWithoutMeetingsInput = {
@@ -433,11 +739,17 @@ export type ProfileCreateWithoutMeetingsInput = {
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   groupMembers?: Prisma.GroupMemberCreateNestedManyWithoutProfileInput
   sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInviterInput
-  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  sentDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutReceiverInput
 }
 
 export type ProfileUncheckedCreateWithoutMeetingsInput = {
@@ -445,11 +757,17 @@ export type ProfileUncheckedCreateWithoutMeetingsInput = {
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   groupMembers?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutProfileInput
   sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInviterInput
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutReceiverInput
 }
 
 export type ProfileCreateOrConnectWithoutMeetingsInput = {
@@ -473,11 +791,17 @@ export type ProfileUpdateWithoutMeetingsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   groupMembers?: Prisma.GroupMemberUpdateManyWithoutProfileNestedInput
   sentInvitations?: Prisma.InvitationUpdateManyWithoutInviterNestedInput
-  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUpdateManyWithoutReceiverNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutMeetingsInput = {
@@ -485,11 +809,17 @@ export type ProfileUncheckedUpdateWithoutMeetingsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   groupMembers?: Prisma.GroupMemberUncheckedUpdateManyWithoutProfileNestedInput
   sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInviterNestedInput
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutReceiverNestedInput
 }
 
 export type ProfileCreateWithoutGroupMembersInput = {
@@ -497,11 +827,17 @@ export type ProfileCreateWithoutGroupMembersInput = {
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   meetings?: Prisma.MeetingCreateNestedManyWithoutProfileInput
   sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInviterInput
-  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  sentDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutReceiverInput
 }
 
 export type ProfileUncheckedCreateWithoutGroupMembersInput = {
@@ -509,11 +845,17 @@ export type ProfileUncheckedCreateWithoutGroupMembersInput = {
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutProfileInput
   sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInviterInput
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutReceiverInput
 }
 
 export type ProfileCreateOrConnectWithoutGroupMembersInput = {
@@ -537,11 +879,17 @@ export type ProfileUpdateWithoutGroupMembersInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meetings?: Prisma.MeetingUpdateManyWithoutProfileNestedInput
   sentInvitations?: Prisma.InvitationUpdateManyWithoutInviterNestedInput
-  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUpdateManyWithoutReceiverNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutGroupMembersInput = {
@@ -549,11 +897,17 @@ export type ProfileUncheckedUpdateWithoutGroupMembersInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutProfileNestedInput
   sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInviterNestedInput
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutReceiverNestedInput
 }
 
 export type ProfileCreateWithoutSentInvitationsInput = {
@@ -561,11 +915,17 @@ export type ProfileCreateWithoutSentInvitationsInput = {
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   meetings?: Prisma.MeetingCreateNestedManyWithoutProfileInput
   groupMembers?: Prisma.GroupMemberCreateNestedManyWithoutProfileInput
-  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  sentMessages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  sentDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutReceiverInput
 }
 
 export type ProfileUncheckedCreateWithoutSentInvitationsInput = {
@@ -573,11 +933,17 @@ export type ProfileUncheckedCreateWithoutSentInvitationsInput = {
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutProfileInput
   groupMembers?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutProfileInput
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  sentMessages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutReceiverInput
 }
 
 export type ProfileCreateOrConnectWithoutSentInvitationsInput = {
@@ -601,11 +967,17 @@ export type ProfileUpdateWithoutSentInvitationsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meetings?: Prisma.MeetingUpdateManyWithoutProfileNestedInput
   groupMembers?: Prisma.GroupMemberUpdateManyWithoutProfileNestedInput
-  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  sentMessages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUpdateManyWithoutReceiverNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutSentInvitationsInput = {
@@ -613,75 +985,105 @@ export type ProfileUncheckedUpdateWithoutSentInvitationsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutProfileNestedInput
   groupMembers?: Prisma.GroupMemberUncheckedUpdateManyWithoutProfileNestedInput
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  sentMessages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutReceiverNestedInput
 }
 
-export type ProfileCreateWithoutMessagesInput = {
+export type ProfileCreateWithoutSentMessagesInput = {
   id?: string
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   meetings?: Prisma.MeetingCreateNestedManyWithoutProfileInput
   groupMembers?: Prisma.GroupMemberCreateNestedManyWithoutProfileInput
   sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInviterInput
+  sentDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageCreateNestedManyWithoutReceiverInput
 }
 
-export type ProfileUncheckedCreateWithoutMessagesInput = {
+export type ProfileUncheckedCreateWithoutSentMessagesInput = {
   id?: string
   userId: string
   email: string
   name?: string | null
+  bio?: string | null
+  statusMessage?: string | null
+  role?: string
+  avatarUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutProfileInput
   groupMembers?: Prisma.GroupMemberUncheckedCreateNestedManyWithoutProfileInput
   sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInviterInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutSenderInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedCreateNestedManyWithoutReceiverInput
 }
 
-export type ProfileCreateOrConnectWithoutMessagesInput = {
+export type ProfileCreateOrConnectWithoutSentMessagesInput = {
   where: Prisma.ProfileWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProfileCreateWithoutMessagesInput, Prisma.ProfileUncheckedCreateWithoutMessagesInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutSentMessagesInput, Prisma.ProfileUncheckedCreateWithoutSentMessagesInput>
 }
 
-export type ProfileUpsertWithoutMessagesInput = {
-  update: Prisma.XOR<Prisma.ProfileUpdateWithoutMessagesInput, Prisma.ProfileUncheckedUpdateWithoutMessagesInput>
-  create: Prisma.XOR<Prisma.ProfileCreateWithoutMessagesInput, Prisma.ProfileUncheckedCreateWithoutMessagesInput>
+export type ProfileUpsertWithoutSentMessagesInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutSentMessagesInput, Prisma.ProfileUncheckedUpdateWithoutSentMessagesInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutSentMessagesInput, Prisma.ProfileUncheckedCreateWithoutSentMessagesInput>
   where?: Prisma.ProfileWhereInput
 }
 
-export type ProfileUpdateToOneWithWhereWithoutMessagesInput = {
+export type ProfileUpdateToOneWithWhereWithoutSentMessagesInput = {
   where?: Prisma.ProfileWhereInput
-  data: Prisma.XOR<Prisma.ProfileUpdateWithoutMessagesInput, Prisma.ProfileUncheckedUpdateWithoutMessagesInput>
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutSentMessagesInput, Prisma.ProfileUncheckedUpdateWithoutSentMessagesInput>
 }
 
-export type ProfileUpdateWithoutMessagesInput = {
+export type ProfileUpdateWithoutSentMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meetings?: Prisma.MeetingUpdateManyWithoutProfileNestedInput
   groupMembers?: Prisma.GroupMemberUpdateManyWithoutProfileNestedInput
   sentInvitations?: Prisma.InvitationUpdateManyWithoutInviterNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUpdateManyWithoutReceiverNestedInput
 }
 
-export type ProfileUncheckedUpdateWithoutMessagesInput = {
+export type ProfileUncheckedUpdateWithoutSentMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statusMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutProfileNestedInput
   groupMembers?: Prisma.GroupMemberUncheckedUpdateManyWithoutProfileNestedInput
   sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInviterNestedInput
+  sentDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutSenderNestedInput
+  receivedDirectMessages?: Prisma.DirectMessageUncheckedUpdateManyWithoutReceiverNestedInput
 }
 
 
@@ -693,14 +1095,18 @@ export type ProfileCountOutputType = {
   meetings: number
   groupMembers: number
   sentInvitations: number
-  messages: number
+  sentMessages: number
+  sentDirectMessages: number
+  receivedDirectMessages: number
 }
 
 export type ProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   meetings?: boolean | ProfileCountOutputTypeCountMeetingsArgs
   groupMembers?: boolean | ProfileCountOutputTypeCountGroupMembersArgs
   sentInvitations?: boolean | ProfileCountOutputTypeCountSentInvitationsArgs
-  messages?: boolean | ProfileCountOutputTypeCountMessagesArgs
+  sentMessages?: boolean | ProfileCountOutputTypeCountSentMessagesArgs
+  sentDirectMessages?: boolean | ProfileCountOutputTypeCountSentDirectMessagesArgs
+  receivedDirectMessages?: boolean | ProfileCountOutputTypeCountReceivedDirectMessagesArgs
 }
 
 /**
@@ -737,8 +1143,22 @@ export type ProfileCountOutputTypeCountSentInvitationsArgs<ExtArgs extends runti
 /**
  * ProfileCountOutputType without action
  */
-export type ProfileCountOutputTypeCountMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ProfileCountOutputTypeCountSentMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MessageWhereInput
+}
+
+/**
+ * ProfileCountOutputType without action
+ */
+export type ProfileCountOutputTypeCountSentDirectMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DirectMessageWhereInput
+}
+
+/**
+ * ProfileCountOutputType without action
+ */
+export type ProfileCountOutputTypeCountReceivedDirectMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DirectMessageWhereInput
 }
 
 
@@ -747,12 +1167,18 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   userId?: boolean
   email?: boolean
   name?: boolean
+  bio?: boolean
+  statusMessage?: boolean
+  role?: boolean
+  avatarUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   meetings?: boolean | Prisma.Profile$meetingsArgs<ExtArgs>
   groupMembers?: boolean | Prisma.Profile$groupMembersArgs<ExtArgs>
   sentInvitations?: boolean | Prisma.Profile$sentInvitationsArgs<ExtArgs>
-  messages?: boolean | Prisma.Profile$messagesArgs<ExtArgs>
+  sentMessages?: boolean | Prisma.Profile$sentMessagesArgs<ExtArgs>
+  sentDirectMessages?: boolean | Prisma.Profile$sentDirectMessagesArgs<ExtArgs>
+  receivedDirectMessages?: boolean | Prisma.Profile$receivedDirectMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.ProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
@@ -761,6 +1187,10 @@ export type ProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   userId?: boolean
   email?: boolean
   name?: boolean
+  bio?: boolean
+  statusMessage?: boolean
+  role?: boolean
+  avatarUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["profile"]>
@@ -770,6 +1200,10 @@ export type ProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   userId?: boolean
   email?: boolean
   name?: boolean
+  bio?: boolean
+  statusMessage?: boolean
+  role?: boolean
+  avatarUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["profile"]>
@@ -779,16 +1213,22 @@ export type ProfileSelectScalar = {
   userId?: boolean
   email?: boolean
   name?: boolean
+  bio?: boolean
+  statusMessage?: boolean
+  role?: boolean
+  avatarUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "email" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["profile"]>
+export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "email" | "name" | "bio" | "statusMessage" | "role" | "avatarUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["profile"]>
 export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   meetings?: boolean | Prisma.Profile$meetingsArgs<ExtArgs>
   groupMembers?: boolean | Prisma.Profile$groupMembersArgs<ExtArgs>
   sentInvitations?: boolean | Prisma.Profile$sentInvitationsArgs<ExtArgs>
-  messages?: boolean | Prisma.Profile$messagesArgs<ExtArgs>
+  sentMessages?: boolean | Prisma.Profile$sentMessagesArgs<ExtArgs>
+  sentDirectMessages?: boolean | Prisma.Profile$sentDirectMessagesArgs<ExtArgs>
+  receivedDirectMessages?: boolean | Prisma.Profile$receivedDirectMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.ProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -800,13 +1240,19 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     meetings: Prisma.$MeetingPayload<ExtArgs>[]
     groupMembers: Prisma.$GroupMemberPayload<ExtArgs>[]
     sentInvitations: Prisma.$InvitationPayload<ExtArgs>[]
-    messages: Prisma.$MessagePayload<ExtArgs>[]
+    sentMessages: Prisma.$MessagePayload<ExtArgs>[]
+    sentDirectMessages: Prisma.$DirectMessagePayload<ExtArgs>[]
+    receivedDirectMessages: Prisma.$DirectMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
     email: string
     name: string | null
+    bio: string | null
+    statusMessage: string | null
+    role: string
+    avatarUrl: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["profile"]>
@@ -1206,7 +1652,9 @@ export interface Prisma__ProfileClient<T, Null = never, ExtArgs extends runtime.
   meetings<T extends Prisma.Profile$meetingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$meetingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   groupMembers<T extends Prisma.Profile$groupMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$groupMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sentInvitations<T extends Prisma.Profile$sentInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$sentInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  messages<T extends Prisma.Profile$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentMessages<T extends Prisma.Profile$sentMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$sentMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentDirectMessages<T extends Prisma.Profile$sentDirectMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$sentDirectMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DirectMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedDirectMessages<T extends Prisma.Profile$receivedDirectMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$receivedDirectMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DirectMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1240,6 +1688,10 @@ export interface ProfileFieldRefs {
   readonly userId: Prisma.FieldRef<"Profile", 'String'>
   readonly email: Prisma.FieldRef<"Profile", 'String'>
   readonly name: Prisma.FieldRef<"Profile", 'String'>
+  readonly bio: Prisma.FieldRef<"Profile", 'String'>
+  readonly statusMessage: Prisma.FieldRef<"Profile", 'String'>
+  readonly role: Prisma.FieldRef<"Profile", 'String'>
+  readonly avatarUrl: Prisma.FieldRef<"Profile", 'String'>
   readonly createdAt: Prisma.FieldRef<"Profile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Profile", 'DateTime'>
 }
@@ -1702,9 +2154,9 @@ export type Profile$sentInvitationsArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * Profile.messages
+ * Profile.sentMessages
  */
-export type Profile$messagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Profile$sentMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Message
    */
@@ -1723,6 +2175,54 @@ export type Profile$messagesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.MessageScalarFieldEnum | Prisma.MessageScalarFieldEnum[]
+}
+
+/**
+ * Profile.sentDirectMessages
+ */
+export type Profile$sentDirectMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DirectMessage
+   */
+  select?: Prisma.DirectMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DirectMessage
+   */
+  omit?: Prisma.DirectMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DirectMessageInclude<ExtArgs> | null
+  where?: Prisma.DirectMessageWhereInput
+  orderBy?: Prisma.DirectMessageOrderByWithRelationInput | Prisma.DirectMessageOrderByWithRelationInput[]
+  cursor?: Prisma.DirectMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DirectMessageScalarFieldEnum | Prisma.DirectMessageScalarFieldEnum[]
+}
+
+/**
+ * Profile.receivedDirectMessages
+ */
+export type Profile$receivedDirectMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DirectMessage
+   */
+  select?: Prisma.DirectMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DirectMessage
+   */
+  omit?: Prisma.DirectMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DirectMessageInclude<ExtArgs> | null
+  where?: Prisma.DirectMessageWhereInput
+  orderBy?: Prisma.DirectMessageOrderByWithRelationInput | Prisma.DirectMessageOrderByWithRelationInput[]
+  cursor?: Prisma.DirectMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DirectMessageScalarFieldEnum | Prisma.DirectMessageScalarFieldEnum[]
 }
 
 /**

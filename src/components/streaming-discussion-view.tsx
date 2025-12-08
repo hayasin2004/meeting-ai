@@ -15,6 +15,7 @@ import { MermaidDiagram } from '@/components/mermaid-diagram'
 import { CopyButton } from '@/components/copy-button'
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog"
 import { Image, ImageIcon } from 'lucide-react'
+import { createClient } from '@/lib/supabase/client'
 
 // types
 interface MeetingContext {
@@ -34,6 +35,7 @@ interface StreamingViewProps {
         multiModelResults: any
     } | null
     context: MeetingContext
+    isOwner: boolean
     // Server Actions passed as props
     generateVisualsAction?: () => Promise<void>
     generatePresentationAction?: () => Promise<void>
@@ -44,6 +46,7 @@ export function StreamingDiscussionView({
     meetingId,
     initialResult,
     context,
+    isOwner,
     generateVisualsAction,
     generatePresentationAction,
     generateConsensusAction
@@ -53,13 +56,46 @@ export function StreamingDiscussionView({
     const [error, setError] = useState<string | null>(null)
     const [completion, setCompletion] = useState("")
     const [isLoading, setIsLoading] = useState(false)
+    const supabase = createClient()
+
+    useEffect(() => {
+        // If I am the owner, I broadcast, I don't need to listen to myself (unless for debug)
+        // If I am NOT the owner, I listen.
+
+        // However, if the owner refreshes the page during streaming, they lose state.
+        // Persistence of streaming state is complex, so we assume single session for now.
+
+        if (isOwner) return;
+
+        const channel = supabase.channel(`meeting-stream:${meetingId}`)
+
+        const subscription = channel
+            .on(
+                'broadcast',
+                { event: 'chunk' },
+                (payload) => {
+                    if (!isStreaming) setIsStreaming(true)
+                    setCompletion(prev => prev + payload.payload.chunk)
+                }
+            )
+            .subscribe()
+
+        return () => {
+            supabase.removeChannel(channel)
+        }
+    }, [meetingId, supabase, isStreaming, isOwner])
 
     // Manual streaming implementation
     const handleStart = async () => {
+        if (!isOwner) return;
+
         setIsStreaming(true)
         setIsLoading(true)
         setCompletion("")
         setError(null)
+
+        const channel = supabase.channel(`meeting-stream:${meetingId}`)
+        channel.subscribe()
 
         const prompt = `
         You are an AI simulating a meeting discussion.
@@ -113,6 +149,13 @@ export function StreamingDiscussionView({
                     const chunk = decoder.decode(value, { stream: true });
                     currentText += chunk;
                     setCompletion(prev => prev + chunk);
+
+                    // Broadcast chunk
+                    channel.send({
+                        type: 'broadcast',
+                        event: 'chunk',
+                        payload: { chunk }
+                    })
                 }
             }
 
@@ -151,18 +194,6 @@ export function StreamingDiscussionView({
         }
     }
 
-    // Determine what content to show
-    // If streaming, show completion
-    // If initialResult exists (and not streaming), show that
-    // Else show empty state
-
-    // Note: If we just finished streaming, we might want to rely on the fresh server data (router.refresh),
-    // but React state might still hold 'completion'.
-    // We should prefer 'initialResult' if available and not streaming?
-
-    // Strategy:
-    // Display content = isStreaming ? completion : (initialResult?.content || '')
-
     const displayContent = isStreaming ? completion : (initialResult?.content || '')
     const hasContent = displayContent.length > 0
 
@@ -193,14 +224,21 @@ export function StreamingDiscussionView({
                                 議題と参加者を設定して、AIによる議論シミュレーションを開始しましょう。
                             </p>
                         </div>
-                        <Button
-                            size="lg"
-                            className="mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md"
-                            onClick={handleStart}
-                        >
-                            <Sparkles className="w-4 h-4 mr-2" />
-                            議論を開始する
-                        </Button>
+                        {isOwner ? (
+                            <Button
+                                size="lg"
+                                className="mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md"
+                                onClick={handleStart}
+                            >
+                                <Sparkles className="w-4 h-4 mr-2" />
+                                議論を開始する
+                            </Button>
+                        ) : (
+                            <div className="text-sm text-muted-foreground mt-4 p-2 bg-muted rounded">
+                                主催者が開始するのを待っています...
+                            </div>
+                        )}
+
                     </CardContent>
                 </Card>
             ) : (
@@ -212,30 +250,42 @@ export function StreamingDiscussionView({
                     />
 
                     {/* Action Buttons (Only show when NOT streaming and we have result) */}
-                    {!isStreaming && initialResult && (
+                    {!isStreaming && initialResult && isOwner && (
                         <div className="flex justify-center pt-4 gap-4 flex-wrap">
                             <Button variant="outline" size="lg" className="gap-2" onClick={handleStart}>
                                 <Sparkles className="w-4 h-4" />
                                 再生成する
                             </Button>
-                            <form action={generateVisualsAction}>
-                                <Button variant="default" size="lg" className="gap-2 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white">
-                                    <LayoutTemplate className="w-4 h-4" />
-                                    資料・図解を生成
-                                </Button>
-                            </form>
-                            <form action={generatePresentationAction}>
-                                <Button variant="outline" size="lg" className="gap-2 border-indigo-200 hover:bg-indigo-50 dark:border-indigo-800 dark:hover:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300">
-                                    <Presentation className="w-4 h-4" />
-                                    スライド生成
-                                </Button>
-                            </form>
-                            <form action={generateConsensusAction}>
-                                <Button variant="outline" size="lg" className="gap-2 border-purple-200 hover:bg-purple-50 dark:border-purple-800 dark:hover:bg-purple-900/20 text-purple-700 dark:text-purple-300">
-                                    <Sparkles className="w-4 h-4" />
-                                    他モデルと合意形成
-                                </Button>
-                            </form>
+                            {generateVisualsAction && (
+                                <form action={generateVisualsAction}>
+                                    <Button variant="default" size="lg" className="gap-2 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white">
+                                        <LayoutTemplate className="w-4 h-4" />
+                                        資料・図解を生成
+                                    </Button>
+                                </form>
+                            )}
+                            {generatePresentationAction && (
+                                <form action={generatePresentationAction}>
+                                    <Button variant="outline" size="lg" className="gap-2 border-indigo-200 hover:bg-indigo-50 dark:border-indigo-800 dark:hover:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300">
+                                        <Presentation className="w-4 h-4" />
+                                        スライド生成
+                                    </Button>
+                                </form>
+                            )}
+                            {generateConsensusAction && (
+                                <form action={generateConsensusAction}>
+                                    <Button variant="outline" size="lg" className="gap-2 border-purple-200 hover:bg-purple-50 dark:border-purple-800 dark:hover:bg-purple-900/20 text-purple-700 dark:text-purple-300">
+                                        <Sparkles className="w-4 h-4" />
+                                        他モデルと合意形成
+                                    </Button>
+                                </form>
+                            )}
+                        </div>
+                    )}
+
+                    {!isStreaming && initialResult && !isOwner && (
+                        <div className="text-center text-sm text-muted-foreground">
+                            管理者のみが操作を行えます
                         </div>
                     )}
 

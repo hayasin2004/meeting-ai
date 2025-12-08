@@ -235,7 +235,7 @@ export type MessageCreateInput = {
   id?: string
   content: string
   createdAt?: Date | string
-  sender: Prisma.ProfileCreateNestedOneWithoutMessagesInput
+  sender: Prisma.ProfileCreateNestedOneWithoutSentMessagesInput
   group: Prisma.GroupCreateNestedOneWithoutMessagesInput
 }
 
@@ -251,7 +251,7 @@ export type MessageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sender?: Prisma.ProfileUpdateOneRequiredWithoutMessagesNestedInput
+  sender?: Prisma.ProfileUpdateOneRequiredWithoutSentMessagesNestedInput
   group?: Prisma.GroupUpdateOneRequiredWithoutMessagesNestedInput
 }
 
@@ -458,7 +458,7 @@ export type MessageCreateWithoutGroupInput = {
   id?: string
   content: string
   createdAt?: Date | string
-  sender: Prisma.ProfileCreateNestedOneWithoutMessagesInput
+  sender: Prisma.ProfileCreateNestedOneWithoutSentMessagesInput
 }
 
 export type MessageUncheckedCreateWithoutGroupInput = {
@@ -533,7 +533,7 @@ export type MessageUpdateWithoutGroupInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sender?: Prisma.ProfileUpdateOneRequiredWithoutMessagesNestedInput
+  sender?: Prisma.ProfileUpdateOneRequiredWithoutSentMessagesNestedInput
 }
 
 export type MessageUncheckedUpdateWithoutGroupInput = {

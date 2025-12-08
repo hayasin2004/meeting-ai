@@ -1,5 +1,6 @@
 import { getGroupDetails } from '@/actions/groups';
 import { GroupChat } from '@/components/group-chat';
+import { DevTools } from '@/components/debug-user-tools';
 import { InviteMemberDialog } from '@/components/invite-member-dialog';
 import { Button } from '@/components/ui/button';
 import {
@@ -63,11 +64,11 @@ export default async function GroupDetailPage(props: { params: Promise<{ groupId
                                         <div key={member.id} className="flex items-center justify-between p-2 rounded-lg hover:bg-muted/50">
                                             <div className="flex items-center gap-3">
                                                 <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
-                                                    {member.profile.name?.[0] || '?'}
+                                                    {member.profile?.name?.[0] || '?'}
                                                 </div>
                                                 <div>
-                                                    <p className="font-medium">{member.profile.name || 'Unknown User'}</p>
-                                                    <p className="text-sm text-muted-foreground">{member.profile.email}</p>
+                                                    <p className="font-medium">{member.profile?.name || 'Unknown User'}</p>
+                                                    <p className="text-sm text-muted-foreground">{member.profile?.email || 'No Email'}</p>
                                                 </div>
                                             </div>
                                             <div className="text-sm capitalize px-2 py-1 bg-muted rounded">
@@ -112,6 +113,8 @@ export default async function GroupDetailPage(props: { params: Promise<{ groupId
                     </Card>
                 </TabsContent>
             </Tabs>
+
+            <DevTools groupId={group.id} currentUserId={user.id} currentUserEmail={user.email!} />
         </div>
     );
 }
