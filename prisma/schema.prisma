@@ -16,6 +16,9 @@ model Profile {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   meetings  Meeting[]
+  groupMembers GroupMember[]
+  sentInvitations Invitation[]
+  messages     Message[]
 }
 
 model Meeting {
@@ -28,6 +31,8 @@ model Meeting {
   updatedAt   DateTime @updatedAt
   profileId   String
   profile     Profile  @relation(fields: [profileId], references: [id])
+  groupId     String?
+  group       Group?   @relation(fields: [groupId], references: [id])
   
   agendaItems AgendaItem[]
   participants AIParticipant[]
@@ -60,4 +65,60 @@ model DiscussionResult {
   visuals      Json?    // Stores { mermaidCode: string, imageUrl: string, imagePrompt: string }
   presentation Json?    // Stores { slides: [{ title, bullets: [], content: string }] }
   multiModelResults Json?    // Stores { results: [{ modelName: string, content: string, status: "success"|"skipped"|"error" }] }
+}
+
+model Group {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  members     GroupMember[]
+  meetings    Meeting[]
+  invitations Invitation[]
+  messages    Message[]
+}
+
+model GroupMember {
+  id        String   @id @default(uuid())
+  role      String   @default("member") // admin, member
+  joinedAt  DateTime @default(now())
+  
+  userId    String
+  profile   Profile  @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  
+  groupId   String
+  group     Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groupId])
+}
+
+model Invitation {
+  id        String   @id @default(uuid())
+  email     String
+  token     String   @unique
+  role      String   @default("member")
+  status    String   @default("pending") // pending, accepted, expired
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  
+  groupId   String
+  group     Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  
+  inviterId String
+  inviter   Profile  @relation(fields: [inviterId], references: [userId], onDelete: Cascade)
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  content   String
+  createdAt DateTime @default(now())
+  
+  userId    String
+  sender    Profile  @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  
+  groupId   String
+  group     Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
 }

@@ -69,3 +69,23 @@ export type AIParticipant = Prisma.AIParticipantModel
  * 
  */
 export type DiscussionResult = Prisma.DiscussionResultModel
+/**
+ * Model Group
+ * 
+ */
+export type Group = Prisma.GroupModel
+/**
+ * Model GroupMember
+ * 
+ */
+export type GroupMember = Prisma.GroupMemberModel
+/**
+ * Model Invitation
+ * 
+ */
+export type Invitation = Prisma.InvitationModel
+/**
+ * Model Message
+ * 
+ */
+export type Message = Prisma.MessageModel
