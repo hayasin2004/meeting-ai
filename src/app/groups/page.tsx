@@ -1,5 +1,6 @@
-import { getUserGroups } from '@/actions/groups';
+import { getUserGroups, getUserInvitations } from '@/actions/groups';
 import { CreateGroupDialog } from '@/components/create-group-dialog';
+import { PendingInvitations } from '@/components/pending-invitations';
 import {
     Card,
     CardDescription,
@@ -11,7 +12,10 @@ import { Users } from 'lucide-react';
 import Link from 'next/link';
 
 export default async function GroupsPage() {
-    const groups = await getUserGroups();
+    const [groups, invitations] = await Promise.all([
+        getUserGroups(),
+        getUserInvitations(),
+    ]);
 
     return (
         <div className="container mx-auto py-8">
@@ -25,6 +29,8 @@ export default async function GroupsPage() {
 
                 <CreateGroupDialog />
             </div>
+
+            <PendingInvitations invitations={invitations} />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {groups.map((group) => (

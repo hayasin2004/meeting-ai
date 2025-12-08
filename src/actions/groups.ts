@@ -125,7 +125,6 @@ export async function inviteUser(formData: FormData) {
         // ... logic or skip for mvp
 
         // Create invitation
-        // Generate a simple token (mock)
         const token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
         const expiresAt = new Date();
         expiresAt.setDate(expiresAt.getDate() + 7); // 7 days expiry
@@ -140,10 +139,102 @@ export async function inviteUser(formData: FormData) {
             },
         });
 
+        // In a real app, send email here.
+        // For now, return the link so the inviter can share it manually.
+        const inviteUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/invite/${token}`;
+
         revalidatePath(`/groups/${groupId}`);
-        return { success: true };
+        return { success: true, inviteUrl };
     } catch (error) {
         console.error('Failed to invite user:', error);
         return { success: false, error: 'Failed to invite user' };
     }
+}
+
+export async function getInvitationDetails(token: string) {
+    const invitation = await prisma.invitation.findUnique({
+        where: { token },
+        include: {
+            group: true,
+            inviter: true,
+        },
+    });
+
+    if (!invitation) return null;
+    if (invitation.expiresAt < new Date()) return null; // Expired
+    if (invitation.status !== 'pending') return null; // Already used
+
+    return invitation;
+}
+
+export async function acceptInvitation(token: string) {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+        redirect(`/login?next=/invite/${token}`);
+    }
+
+    const invitation = await prisma.invitation.findUnique({
+        where: { token },
+    });
+
+    if (!invitation || invitation.status !== 'pending' || invitation.expiresAt < new Date()) {
+        return { success: false, error: 'Invalid or expired invitation' };
+    }
+
+    try {
+        // Add user to group
+        await prisma.groupMember.create({
+            data: {
+                userId: user.id,
+                groupId: invitation.groupId,
+                role: invitation.role,
+            },
+        });
+
+        // Update invitation status
+        await prisma.invitation.update({
+            where: { id: invitation.id },
+            data: { status: 'accepted' },
+        });
+
+        revalidatePath('/groups');
+        return { success: true, groupId: invitation.groupId };
+    } catch (error) {
+        console.error('Failed to accept invitation:', error);
+        // Check if already a member
+        if ((error as any).code === 'P2002') {
+            return { success: false, error: 'You are already a member of this group' };
+        }
+        return { success: false, error: 'Failed to join group' };
+    }
+}
+
+export async function getUserInvitations() {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user || !user.email) {
+        return [];
+    }
+
+    const invitations = await prisma.invitation.findMany({
+        where: {
+            email: user.email,
+            status: 'pending',
+            expiresAt: {
+                gt: new Date(),
+            },
+        },
+        include: {
+            group: true,
+            inviter: true,
+        },
+        orderBy: {
+            createdAt: 'desc',
+        },
+    });
+
+    return invitations;
 }
