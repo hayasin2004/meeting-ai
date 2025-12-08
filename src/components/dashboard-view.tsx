@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogTrigger, DialogTitle } from '@/components/ui/dialog'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { ProfileEditDialog } from '@/components/profile-edit-dialog'
@@ -213,6 +213,7 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
             {/* Chat Dialog */}
             <Dialog open={chatOpen} onOpenChange={setChatOpen}>
                 <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden">
+                    <DialogTitle className="sr-only">Direct Message Chat</DialogTitle>
                     {selectedChatUser && (
                         <DMChatView
                             myProfileId={currentProfile.id}

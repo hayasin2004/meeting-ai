@@ -40,7 +40,8 @@ export function DMChatView({ myProfileId, otherProfile }: DMChatViewProps) {
         }
 
         fetchMessages()
-        const interval = setInterval(fetchMessages, 5000)
+        fetchMessages()
+        const interval = setInterval(fetchMessages, 1000)
         return () => clearInterval(interval)
     }, [otherProfile.id])
 

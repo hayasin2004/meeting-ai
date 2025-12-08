@@ -57,6 +57,9 @@ export async function getCurrentUserProfile() {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
 
+    console.log('getCurrentUserProfile:')
+    console.log('- Supabase User:', user ? user.id : 'NULL')
+
     if (!user) return null
 
     return await prisma.profile.findUnique({

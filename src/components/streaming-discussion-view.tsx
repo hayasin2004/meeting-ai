@@ -65,7 +65,7 @@ export function StreamingDiscussionView({
         // However, if the owner refreshes the page during streaming, they lose state.
         // Persistence of streaming state is complex, so we assume single session for now.
 
-        if (isOwner) return;
+
 
         const channel = supabase.channel(`meeting-stream:${meetingId}`)
 
@@ -87,7 +87,7 @@ export function StreamingDiscussionView({
 
     // Manual streaming implementation
     const handleStart = async () => {
-        if (!isOwner) return;
+
 
         setIsStreaming(true)
         setIsLoading(true)
@@ -224,20 +224,14 @@ export function StreamingDiscussionView({
                                 議題と参加者を設定して、AIによる議論シミュレーションを開始しましょう。
                             </p>
                         </div>
-                        {isOwner ? (
-                            <Button
-                                size="lg"
-                                className="mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md"
-                                onClick={handleStart}
-                            >
-                                <Sparkles className="w-4 h-4 mr-2" />
-                                議論を開始する
-                            </Button>
-                        ) : (
-                            <div className="text-sm text-muted-foreground mt-4 p-2 bg-muted rounded">
-                                主催者が開始するのを待っています...
-                            </div>
-                        )}
+                        <Button
+                            size="lg"
+                            className="mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md"
+                            onClick={handleStart}
+                        >
+                            <Sparkles className="w-4 h-4 mr-2" />
+                            議論を開始する
+                        </Button>
 
                     </CardContent>
                 </Card>
@@ -250,7 +244,7 @@ export function StreamingDiscussionView({
                     />
 
                     {/* Action Buttons (Only show when NOT streaming and we have result) */}
-                    {!isStreaming && initialResult && isOwner && (
+                    {!isStreaming && initialResult && (
                         <div className="flex justify-center pt-4 gap-4 flex-wrap">
                             <Button variant="outline" size="lg" className="gap-2" onClick={handleStart}>
                                 <Sparkles className="w-4 h-4" />
@@ -283,11 +277,7 @@ export function StreamingDiscussionView({
                         </div>
                     )}
 
-                    {!isStreaming && initialResult && !isOwner && (
-                        <div className="text-center text-sm text-muted-foreground">
-                            管理者のみが操作を行えます
-                        </div>
-                    )}
+
 
                     {/* Show visual/presentation/consensus results only if static and present */}
                     {!isStreaming && initialResult && initialResult.presentation && (

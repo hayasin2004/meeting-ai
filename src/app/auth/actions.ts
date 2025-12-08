@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { createClient } from '@/lib/supabase/server'
+import { prisma } from '@/lib/prisma'
 
 export async function login(formData: FormData) {
     const supabase = await createClient()
@@ -19,6 +20,25 @@ export async function login(formData: FormData) {
     if (error) {
         console.error('Login error:', error)
         redirect(`/login?error=${encodeURIComponent(error.message)}`)
+    }
+
+    const { data: { user } } = await supabase.auth.getUser()
+    if (user) {
+        const profile = await prisma.profile.findUnique({
+            where: { userId: user.id },
+        })
+
+        if (!profile) {
+            console.log('Profile missing for logged in user, creating default profile...')
+            await prisma.profile.create({
+                data: {
+                    userId: user.id,
+                    email: email,
+                    name: email.split('@')[0], // Default name from email
+                    role: 'USER',
+                },
+            })
+        }
     }
 
     revalidatePath('/', 'layout')

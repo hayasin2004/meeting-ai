@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import Link from 'next/link'
+import { DismissibleError } from '@/components/auth/dismissible-error'
 
 export default async function LoginPage({
     searchParams,
@@ -23,11 +24,7 @@ export default async function LoginPage({
                 </CardHeader>
                 <form>
                     <CardContent className="space-y-4">
-                        {error && (
-                            <div className="p-3 text-sm text-red-500 bg-red-50 border border-red-200 rounded-md">
-                                {error}
-                            </div>
-                        )}
+                        {error && <DismissibleError error={Array.isArray(error) ? error[0] : error} />}
                         {message && (
                             <div className="p-3 text-sm text-green-500 bg-green-50 border border-green-200 rounded-md">
                                 {message}

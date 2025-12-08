@@ -37,15 +37,14 @@ async function getProfileId() {
 export async function createMeeting(formData: FormData) {
     const profileId = await getProfileId()
 
-    // Check Role
-    const profile = await prisma.profile.findUnique({
-        where: { id: profileId },
-        select: { role: true }
-    })
-
-    if (!profile || !['PRESIDENT', 'MANAGER'].includes(profile.role)) {
-        throw new Error('Unauthorized: Only PRESIDENT or MANAGER can create meetings.')
-    }
+    // Check Role - REMOVED to allow all users to create meetings
+    // const profile = await prisma.profile.findUnique({
+    //     where: { id: profileId },
+    //     select: { role: true }
+    // })
+    // if (!profile || !['PRESIDENT', 'MANAGER'].includes(profile.role)) {
+    //     throw new Error('Unauthorized: Only PRESIDENT or MANAGER can create meetings.')
+    // }
 
     const title = formData.get('title') as string
     const description = formData.get('description') as string
@@ -244,8 +243,8 @@ export async function startDiscussion(meetingId: string) {
         },
     })
 
-    if (!meeting || meeting.profileId !== profileId) {
-        throw new Error('Unauthorized')
+    if (!meeting) {
+        throw new Error('Meeting not found')
     }
 
     try {
@@ -296,8 +295,8 @@ export async function generateVisuals(meetingId: string, resultId: string) {
         include: { results: true },
     })
 
-    if (!meeting || meeting.profileId !== profileId) {
-        throw new Error('Unauthorized')
+    if (!meeting) {
+        throw new Error('Meeting not found')
     }
 
     const result = await prisma.discussionResult.findUnique({
@@ -348,8 +347,8 @@ export async function generatePresentation(meetingId: string, resultId: string) 
         include: { results: true },
     })
 
-    if (!meeting || meeting.profileId !== profileId) {
-        throw new Error('Unauthorized')
+    if (!meeting) {
+        throw new Error('Meeting not found')
     }
 
     const result = await prisma.discussionResult.findUnique({
@@ -398,8 +397,8 @@ export async function generateConsensus(meetingId: string, resultId: string) {
         },
     })
 
-    if (!meeting || meeting.profileId !== profileId) {
-        throw new Error('Unauthorized')
+    if (!meeting) {
+        throw new Error('Meeting not found')
     }
 
     // Verify result exists
@@ -441,8 +440,8 @@ export async function saveDiscussionResult(meetingId: string, content: string) {
         include: { agendaItems: true, participants: true }
     })
 
-    if (!meeting || meeting.profileId !== profileId) {
-        throw new Error('Unauthorized')
+    if (!meeting) {
+        throw new Error('Meeting not found')
     }
 
     try {
