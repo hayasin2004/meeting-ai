@@ -1,5 +1,6 @@
 'use client'
 
+import { signout } from '@/app/auth/actions'
 import { useState } from 'react'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
@@ -23,7 +24,8 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
     const [selectedChatUser, setSelectedChatUser] = useState<any | null>(null)
     const [chatOpen, setChatOpen] = useState(false)
 
-    const canCreateMeeting = ['PRESIDENT', 'MANAGER'].includes(currentProfile.role)
+    // Role check removed per requirements
+    const canCreateMeeting = true
 
     const openChat = (user: any) => {
         setSelectedChatUser(user)
@@ -42,16 +44,13 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                     <p className="text-muted-foreground mt-1">会議とコミュニケーションを一元管理します。</p>
                 </div>
                 <div className="flex gap-4 items-center">
+                    <form action={signout}>
+                        <Button variant="ghost" size="sm" type="submit">ログアウト</Button>
+                    </form>
                     <ThemeToggle />
-                    {canCreateMeeting ? (
-                        <Link href="/meetings/new">
-                            <Button>新規ミーティング作成</Button>
-                        </Link>
-                    ) : (
-                        <Button disabled variant="secondary" title="管理者のみ作成可能です">
-                            新規ミーティング作成（権限が必要です）
-                        </Button>
-                    )}
+                    <Link href="/meetings/new">
+                        <Button>新規ミーティング作成</Button>
+                    </Link>
                 </div>
             </div>
 
@@ -101,7 +100,7 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                                             <CardTitle className="line-clamp-1 text-lg">{meeting.title}</CardTitle>
                                             <Badge variant="outline">{meeting.format}</Badge>
                                         </div>
-                                        <CardDescription>{new Date(meeting.createdAt).toLocaleDateString()}</CardDescription>
+                                        <CardDescription suppressHydrationWarning>{new Date(meeting.createdAt).toLocaleDateString()}</CardDescription>
                                     </CardHeader>
                                     <CardContent>
                                         <p className="text-sm text-gray-500 line-clamp-2 min-h-[40px]">{meeting.description || '説明なし'}</p>
@@ -151,7 +150,7 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex justify-between items-start">
                                                     <h4 className="font-semibold truncate">{partner.name || '不明なユーザー'}</h4>
-                                                    <span className="text-xs text-muted-foreground whitespace-nowrap">
+                                                    <span className="text-xs text-muted-foreground whitespace-nowrap" suppressHydrationWarning>
                                                         {new Date(convo.lastMessage.createdAt).toLocaleDateString()}
                                                     </span>
                                                 </div>
