@@ -33,21 +33,25 @@ export function SlideViewer({ slides }: SlideViewerProps) {
             <div className="overflow-hidden flex-1" ref={emblaRef}>
                 <div className="flex h-full">
                     {slides.map((slide, index) => (
-                        <div className="flex-[0_0_100%] min-w-0 h-full p-12 flex flex-col justify-center items-center text-center text-white bg-gradient-to-br from-indigo-900 to-purple-900" key={index}>
-                            <div className="max-w-3xl space-y-8">
-                                <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">{slide.title}</h2>
+                        <div className="flex-[0_0_100%] min-w-0 h-full p-8 md:p-12 flex flex-col justify-center items-center text-center text-white bg-gradient-to-br from-indigo-900 to-purple-900 selection:bg-white/30" key={index}>
+                            <div className="max-w-4xl w-full space-y-6 flex flex-col items-center">
+                                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-2 leading-tight drop-shadow-lg">
+                                    {slide.title}
+                                </h2>
                                 {slide.bullets && slide.bullets.length > 0 && (
-                                    <ul className="text-left space-y-3 text-xl md:text-2xl list-disc pl-8 opacity-90">
+                                    <ul className="text-left space-y-3 text-lg md:text-xl list-disc pl-6 opacity-95 max-w-3xl w-full mx-auto">
                                         {slide.bullets.map((bullet, i) => (
-                                            <li key={i}>{bullet}</li>
+                                            <li key={i} className="leading-relaxed drop-shadow-md">{bullet}</li>
                                         ))}
                                     </ul>
                                 )}
                                 {slide.content && (
-                                    <p className="text-lg opacity-80 mt-6">{slide.content}</p>
+                                    <p className="text-base md:text-lg opacity-90 mt-4 leading-relaxed max-w-2xl mx-auto drop-shadow-md">
+                                        {slide.content}
+                                    </p>
                                 )}
                             </div>
-                            <div className="absolute bottom-6 right-6 text-sm opacity-50">
+                            <div className="absolute bottom-6 right-6 text-sm opacity-60 font-medium tracking-wider">
                                 {index + 1} / {slides.length}
                             </div>
                         </div>

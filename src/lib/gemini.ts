@@ -177,11 +177,21 @@ export async function generateSlides(discussionContent: string) {
     const model = genAI.getGenerativeModel({ model: 'gemini-2.5-pro' })
 
     const prompt = `
-Based on the following meeting discussion, generate a slide deck summary.
-Create 3 to 5 slides that capture the most important points, decisions, and action items.
+Based on the following meeting discussion, generate a high-quality slide deck summary.
+The goal is to create a professional presentation that synthesizes the key insights, decisions, and future actions.
 
-Discussion:
-${discussionContent.substring(0, 10000)}
+Discussion content:
+${discussionContent.substring(0, 15000)}
+
+Instructions:
+1. **Synthesize, Don't Transcribe**: Do NOT just list what people said (e.g., avoid "Mr. Tanaka said..."). Instead, state the distinct point, decision, or insight directly.
+2. **Structure**: Create 4 to 6 slides following a logical flow (e.g., Agenda -> Key Issues -> Decisions -> Next Steps).
+3. **Conciseness (CRITICAL)**:
+   - **Slide Titles**: Max 25 characters (Japanese) or 10 words (English).
+   - **Bullet Points**: Max 4 bullets per slide.
+   - **Bullet Content**: Max 60 characters (Japanese) or 15 words (English) per bullet. Keep it punchy.
+   - **Content Body**: If used, keep it under 100 characters.
+4. **Language**: Output in the same language as the discussion (likely Japanese).
 
 IMPORTANT: Output strictly as a JSON object with a "slides" array.
 Do not include \`\`\`json or markdown.
@@ -190,9 +200,9 @@ Format:
 {
   "slides": [
     {
-      "title": "Title of the slide",
-      "bullets": ["Point 1", "Point 2", "Point 3"],
-      "content": "Optional detailed text for speaker notes or body."
+      "title": "Short Impactful Title",
+      "bullets": ["Concise point 1", "Concise point 2"],
+      "content": "Optional short elaboration if absolutely necessary."
     }
   ]
 }
