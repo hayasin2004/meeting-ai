@@ -121,6 +121,55 @@
     padding-bottom: 5rem;
     padding-left: 1.5rem;
     padding-right: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    /* ドットパターン背景 */
+    background-image: radial-gradient(var(--ink) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-color: #fff;
+}
+
+/* 遊び心のある背景アクセント */
+.heroSection::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 600px;
+    height: 600px;
+    background: var(--accent-lime);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.1;
+    z-index: 0;
+    animation: pulse 10s infinite alternate;
+}
+
+.heroSection::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -5%;
+    width: 500px;
+    height: 500px;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.1;
+    z-index: 0;
+    animation: pulse 8s infinite alternate-reverse;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.1;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 0.15;
+    }
 }
 
 .heroContent {
@@ -128,6 +177,8 @@
     /* 4xl */
     margin: 0 auto;
     text-align: center;
+    position: relative;
+    z-index: 10;
 }
 
 .badge {
@@ -135,13 +186,27 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.25rem 0.75rem;
-    background-color: var(--bg-surface);
+    background: linear-gradient(135deg, var(--accent-lime) 0%, var(--accent-cyan) 100%);
     border: var(--border-w) solid var(--ink);
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
     font-size: 0.875rem;
     font-weight: 600;
     margin-bottom: 2rem;
     font-family: var(--font-head);
+    animation: float 3s ease-in-out infinite;
+    transform: rotate(-2deg);
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: rotate(-2deg) translateY(0px);
+    }
+
+    50% {
+        transform: rotate(-2deg) translateY(-10px);
+    }
 }
 
 .pingOrb {
@@ -181,18 +246,34 @@
 }
 
 .heroTitle {
-    font-size: 3rem;
+    font-size: 2.5rem;
     line-height: 1.1;
     font-weight: 700;
     letter-spacing: -0.025em;
     margin-bottom: 2rem;
     font-family: var(--font-head);
     color: var(--ink);
+    position: relative;
+    display: inline-block;
+}
+
+/* タイトルの装飾 */
+.heroTitle::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 8px;
+    background: linear-gradient(90deg, var(--accent-lime), var(--accent-cyan), var(--accent-magenta));
+    border-radius: 4px;
+    opacity: 0.3;
 }
 
 @media (min-width: 768px) {
     .heroTitle {
-        font-size: 4.5rem;
+        font-size: 3.5rem;
     }
 }
 
@@ -224,16 +305,40 @@
 /* Features Section */
 .featuresSection {
     padding: 6rem 0;
-    background-color: rgba(212, 255, 0, 0.1);
-    /* light accent-lime bg */
-    border-top: var(--border-w) solid var(--ink);
-    border-bottom: var(--border-w) solid var(--ink);
+    background-color: #fafafa;
+    border-top: 4px solid var(--ink);
+    border-bottom: 4px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+    /* 斜めストライプパターン */
+    background-image: repeating-linear-gradient(45deg,
+            rgba(0, 0, 0, 0.03) 0px,
+            rgba(0, 0, 0, 0.03) 2px,
+            transparent 2px,
+            transparent 12px);
+}
+
+/* グリッドパターンオーバーレイ */
+.featuresSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
 }
 
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
 }
 
 .grid {
@@ -251,13 +356,20 @@
 .featureIconBox {
     width: 3rem;
     height: 3rem;
-    background-color: var(--accent-cyan);
-    border: 2px solid var(--ink);
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-magenta) 100%);
+    border: 3px solid var(--ink);
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 1.5rem;
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: rotate(-5deg);
+    transition: all 0.3s ease;
+}
+
+.featureIconBox:hover {
+    transform: rotate(5deg) scale(1.1);
+    box-shadow: 8px 8px 0 var(--ink);
 }
 
 .featureTitle {
@@ -275,8 +387,26 @@
 /* Footer */
 .footer {
     padding: 3rem 0;
-    border-top: var(--border-w) solid var(--ink);
+    border-top: 4px solid var(--ink);
     background-color: var(--bg-surface);
+    position: relative;
+    overflow: hidden;
+}
+
+/* フッターの幾何学パターン */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.05;
+    background-image:
+        radial-gradient(var(--ink) 2px, transparent 2px),
+        radial-gradient(var(--ink) 2px, transparent 2px);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
 }
 
 .footerContent {

@@ -2,23 +2,34 @@
 
 :root {
   /* Colors */
-  --bg-canvas: #F4F4F0; /* Warm Grey/Cream */
-  --bg-surface: #FFFFFF; /* Pure White */
-  --ink: #121212; /* Almost Black (Borders/Text) */
-  
+  --bg-canvas: #F4F4F0;
+  /* Warm Grey/Cream */
+  --bg-surface: #FFFFFF;
+  /* Pure White */
+  --ink: #121212;
+  /* Almost Black (Borders/Text) */
+
   /* Accents */
-  --accent-lime: #D4FF00; /* Primary Action */
-  --accent-purple: #A855F7; /* Secondary / AI Logic */
-  --accent-cyan: #06B6D4; /* Information / Data */
-  
+  --accent-lime: #D4FF00;
+  /* Primary Action */
+  --accent-purple: #A855F7;
+  /* Secondary / AI Logic */
+  --accent-cyan: #06B6D4;
+  /* Information / Data */
+  --accent-magenta: #FF00FF;
+  /* Creative / Passion */
+
   /* Dimensions */
   --border-w: 2px;
   --shadow-offset: 4px;
-  --radius: 0px; /* Sharp corners preferred, max 4px if needed */
-  
+  --radius: 0px;
+  /* Sharp corners preferred, max 4px if needed */
+
   /* Fonts */
-  --font-head: 'Space Grotesk', sans-serif; /* Headers */
-  --font-body: 'Inter', sans-serif; /* UI Text */
+  --font-head: 'Space Grotesk', sans-serif;
+  /* Headers */
+  --font-body: 'Inter', sans-serif;
+  /* UI Text */
 }
 
 * {
@@ -31,14 +42,19 @@ body {
   background-color: var(--bg-canvas);
   color: var(--ink);
   font-family: var(--font-body);
-  
+
   /* Background Texture */
   background-image: radial-gradient(var(--ink) 1px, transparent 1px);
   background-size: 24px 24px;
   min-height: 100vh;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-head);
   font-weight: 700;
   line-height: 1.2;

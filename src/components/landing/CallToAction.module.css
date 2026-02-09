@@ -1,0 +1,217 @@
+.ctaSection {
+    padding: 8rem 0;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--paper) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.ctaCard {
+    background: var(--paper);
+    border: 5px solid var(--ink);
+    border-radius: 24px;
+    padding: 4rem 3rem;
+    box-shadow: 12px 12px 0 var(--ink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ctaCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg,
+            var(--accent-cyan) 0%,
+            var(--accent-magenta) 50%,
+            var(--accent-lime) 100%);
+}
+
+.sparkleIcon {
+    margin: 0 auto 2rem;
+    width: fit-content;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.ctaTitle {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.titleGradient {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+}
+
+.ctaSubtitle {
+    font-size: 1.25rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ctaButtons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+
+.primaryButton {
+    background: var(--accent-cyan) !important;
+    font-size: 1.125rem !important;
+    padding: 1rem 2rem !important;
+    height: auto !important;
+}
+
+.features {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    border-top: 2px dashed var(--ink-muted);
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.featureIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--accent-lime);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    font-size: 0.875rem;
+    font-weight: 900;
+}
+
+/* 背景装飾 */
+.bgDecoration1,
+.bgDecoration2,
+.bgDecoration3 {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.bgDecoration1 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-cyan);
+    top: -200px;
+    left: -200px;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.bgDecoration2 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent-magenta);
+    bottom: -150px;
+    right: -150px;
+    animation: pulse 5s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.bgDecoration3 {
+    width: 200px;
+    height: 200px;
+    background: var(--accent-lime);
+    top: 50%;
+    right: 10%;
+    animation: pulse 6s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.1;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.15;
+    }
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .ctaSection {
+        padding: 4rem 0;
+    }
+
+    .ctaCard {
+        padding: 2.5rem 1.5rem;
+        box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .ctaTitle {
+        margin-bottom: 1rem;
+    }
+
+    .ctaSubtitle {
+        font-size: 1.125rem;
+        margin-bottom: 2rem;
+    }
+
+    .ctaButtons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ctaButtons a {
+        width: 100%;
+    }
+
+    .features {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+    }
+}

@@ -3,12 +3,22 @@ import NeoButton from '@/components/neo/NeoButton'
 import NeoCard from '@/components/neo/NeoCard'
 import Link from 'next/link'
 import styles from '../auth/auth.module.css'
+import { createClient } from '@/lib/supabase/server'
+import { redirect } from 'next/navigation'
 
 export default async function LoginPage({
     searchParams,
 }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
+    // ログイン済みの場合はトップページにリダイレクト
+    const supabase = await createClient()
+    const { data: { session } } = await supabase.auth.getSession()
+
+    if (session) {
+        redirect('/')
+    }
+
     const { error, message } = await searchParams
 
     return (

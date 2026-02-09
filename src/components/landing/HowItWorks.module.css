@@ -1,0 +1,241 @@
+.howItWorksSection {
+    padding: 8rem 0;
+    background-color: var(--surface);
+    background-image:
+        radial-gradient(var(--ink-muted) 1.5px, transparent 1.5px),
+        radial-gradient(var(--ink-muted) 1.5px, transparent 1.5px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.howItWorksSection::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 80%);
+    pointer-events: none;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.sectionTitle {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    color: var(--ink);
+    line-height: 1.2;
+    text-shadow: 2px 2px 0 #fff;
+}
+
+.titleAccent {
+    color: var(--ink);
+    font-size: 1.2em;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, rgba(212, 255, 0, 0.3) 0%, rgba(0, 255, 255, 0.3) 100%);
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+    border-bottom: 3px solid var(--accent-lime);
+    box-shadow: 0 2px 8px rgba(212, 255, 0, 0.2);
+}
+
+.sectionSubtitle {
+    font-size: 1.125rem;
+    color: var(--ink);
+    font-weight: 500;
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 2px solid var(--ink);
+}
+
+.stepsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.stepWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.stepCard {
+    background: var(--paper);
+    border: 4px solid var(--step-color);
+    /* CSS変数を使用 */
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow:
+        8px 8px 0 var(--ink),
+        0 0 15px var(--step-color),
+        /* ネオン発光 */
+        inset 0 0 20px rgba(255, 255, 255, 0.5);
+    position: relative;
+    transition: all 0.3s ease;
+    width: 100%;
+
+    /* グリッド背景を少し濃く */
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: center center;
+}
+
+.stepCard:hover {
+    transform: translate(-4px, -4px);
+    box-shadow:
+        12px 12px 0 var(--ink),
+        0 0 25px var(--step-color);
+    /* ホバー時に発光強化 */
+}
+
+.stepHeader {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.stepNumber {
+    position: absolute;
+    top: -60px;
+    left: -20px;
+    width: 60px;
+    height: 60px;
+    background: var(--step-color);
+    /* CSS変数を使用 */
+    border: 4px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--ink);
+    box-shadow:
+        4px 4px 0 var(--ink),
+        0 0 10px var(--step-color);
+    /* ネオン発光 */
+    z-index: 2;
+}
+
+.stepIcon {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    background: #fff;
+    color: var(--step-color);
+    /* CSS変数を使用 */
+    border: 3px solid currentColor;
+    border-radius: 50%;
+    padding: 1rem;
+    box-shadow:
+        4px 4px 0 rgba(0, 0, 0, 0.1),
+        0 0 15px var(--step-color);
+    /* ネオン発光 */
+}
+
+.stepContent {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.stepTitle {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 0 #fff;
+}
+
+.stepDescription {
+    font-size: 1.125rem;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.arrowContainer {
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 0;
+}
+
+.arrowLine {
+    width: 4px;
+    height: 100%;
+    background: var(--ink);
+    box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.arrowHead {
+    position: absolute;
+    bottom: -5px;
+    font-size: 2rem;
+    color: var(--ink);
+    line-height: 1;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .howItWorksSection {
+        padding: 6rem 0;
+    }
+
+    .stepCard {
+        padding: 2rem 1.5rem;
+    }
+
+    .stepNumber {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        top: -45px;
+        left: -10px;
+    }
+
+    .stepTitle {
+        font-size: 1.5rem;
+    }
+
+    .stepDescription {
+        font-size: 1rem;
+    }
+
+    .arrowContainer {
+        height: 60px;
+    }
+}

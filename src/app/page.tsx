@@ -9,6 +9,13 @@ import { ArrowRight, Bot, Calendar, MessageSquare, Sparkles } from 'lucide-react
 import Link from 'next/link'
 import NeoButton from '@/components/neo/NeoButton'
 import NeoCard from '@/components/neo/NeoCard'
+import PersonalityMarquee from '@/components/landing/PersonalityMarquee'
+import MeetingTicker from '@/components/landing/MeetingTicker'
+import ProblemSolution from '@/components/landing/ProblemSolution'
+import HowItWorks from '@/components/landing/HowItWorks'
+import CallToAction from '@/components/landing/CallToAction'
+import { BackgroundMarquee } from '@/components/landing/BackgroundMarquee'
+import { PopDecorations } from '@/components/landing/PopDecorations'
 import styles from './page.module.css'
 
 gsap.registerPlugin(useGSAP)
@@ -116,32 +123,36 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section className={styles.heroSection}>
+        <BackgroundMarquee />
+        <PopDecorations />
         <div className={styles.heroContent}>
           <div className={styles.badge}>
             <span className={styles.pingOrb}>
               <span className={styles.pingAnimate}></span>
               <span className={styles.pingStatic}></span>
             </span>
-            Gemini 2.5 Flash 搭載
+            🚀 いま、会議が変わる
           </div>
 
           <h1 className={styles.heroTitle}>
-            AI参加者と会議を<br />自動化しよう
+            「会議、もっと面白くできないかな?」
+            <br />
+            は自動でよくね？
           </h1>
 
           <p className={styles.heroSubtitle}>
-            カスタマイズ可能なAIペルソナを使って、議論のシミュレーション、アイデア出し、意思決定を加速させましょう。
+            一人で悩んでいたアイデアも、AIチームと一緒なら無限に広がる。いつでも、どこでも、あなたの最高のブレストパートナーが待っています。
           </p>
 
           <div className={styles.heroButtons}>
             <Link href="/signup">
               <NeoButton size="lg" className="h-12 px-8 text-base">
-                無料で始める <ArrowRight size={16} className="ml-2" />
+                今すぐ試してみる <ArrowRight size={16} className="ml-2" />
               </NeoButton>
             </Link>
             <Link href="/login">
               <NeoButton variant="outline" size="lg" className="h-12 px-8 text-base">
-                デモを見る
+                どんな感じか見てみる
               </NeoButton>
             </Link>
           </div>
@@ -156,9 +167,9 @@ export default function LandingPage() {
               <div className={styles.featureIconBox}>
                 <Calendar size={24} color="var(--ink)" />
               </div>
-              <h3 className={styles.featureTitle}>スマートな議題設定</h3>
+              <h3 className={styles.featureTitle}>深夜でも朝でも、思いついたらすぐ会議</h3>
               <p className={styles.featureText}>
-                構造化された議題を作成し、AI参加者が会話をリードすることで、すべてのトピックを確実にカバーします。
+                「今、この企画について話したい!」そんな時、AIチームはいつでもスタンバイ。時間を気にせず、あなたのペースで議論を進められます。
               </p>
             </NeoCard>
 
@@ -166,9 +177,9 @@ export default function LandingPage() {
               <div className={styles.featureIconBox}>
                 <Bot size={24} color="var(--ink)" />
               </div>
-              <h3 className={styles.featureTitle}>カスタムペルソナ</h3>
+              <h3 className={styles.featureTitle}>あなただけのドリームチーム</h3>
               <p className={styles.featureText}>
-                独自の役割や性格を持つAI参加者を設定し、多様な視点からのシミュレーションを行えます。
+                楽観的な営業、慎重な経理、クリエイティブなデザイナー...必要な視点を持つメンバーを自由に集めて、多角的なアイデアを引き出せます。
               </p>
             </NeoCard>
 
@@ -176,20 +187,35 @@ export default function LandingPage() {
               <div className={styles.featureIconBox}>
                 <MessageSquare size={24} color="var(--ink)" />
               </div>
-              <h3 className={styles.featureTitle}>即座に結果を出力</h3>
+              <h3 className={styles.featureTitle}>会議が終わったら、すぐシェア</h3>
               <p className={styles.featureText}>
-                議論の議事録や要約を即座に生成し、チームとすぐに共有できます。
+                議論の内容は自動で整理。「あれ、何話したっけ?」がなくなります。チームメンバーにもサクッと共有できて、次のアクションへスムーズに。
               </p>
             </NeoCard>
           </div>
         </div>
       </section>
 
+      {/* 新規セクション1: AIの性格マーキー */}
+      <PersonalityMarquee />
+
+      {/* 新規セクション2: 過去のミーティングタイトル */}
+      <MeetingTicker />
+
+      {/* 新規セクション3: 問題と解決策 */}
+      <ProblemSolution />
+
+      {/* 新規セクション4: 使い方ガイド */}
+      <HowItWorks />
+
+      {/* 新規セクション5: CTA */}
+      <CallToAction />
+
       {/* Footer */}
       <footer className={styles.footer}>
         <div className={styles.container}>
           <div className={styles.footerContent}>
-            <p>© 2024 Meeting AI. All rights reserved.</p>
+            <p>© 2026 Meeting AI. All rights reserved.</p>
           </div>
         </div>
       </footer>

@@ -1,0 +1,170 @@
+.tickerSection {
+    padding: 6rem 0;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+}
+
+.tickerSection::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        repeating-linear-gradient(45deg,
+            transparent,
+            transparent 10px,
+            rgba(0, 0, 0, 0.02) 10px,
+            rgba(0, 0, 0, 0.02) 20px);
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.sectionTitle {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+.sectionSubtitle {
+    font-size: 1.125rem;
+    color: var(--ink-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.tickerGrid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 常に3列 */
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.tickerItem {
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 4px 4px 0 var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.tickerItem::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent-cyan), var(--accent-magenta));
+}
+
+.tickerItem:hover {
+    transform: translate(-2px, -2px) rotate(-1deg);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+.itemNumber {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--accent-lime);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.875rem;
+    color: var(--ink);
+}
+
+.itemTitle {
+    flex: 1;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    line-height: 1.4;
+}
+
+.itemIcon {
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    opacity: 0.7;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .tickerSection {
+        padding: 4rem 0;
+    }
+
+    .tickerGrid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .tickerItem {
+        padding: 1rem;
+    }
+
+    .itemNumber {
+        width: 32px;
+        height: 32px;
+        font-size: 0.75rem;
+    }
+
+    .itemTitle {
+        font-size: 0.9rem;
+    }
+
+    .itemIcon {
+        font-size: 1.25rem;
+    }
+}
