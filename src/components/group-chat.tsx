@@ -100,7 +100,7 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
                     });
                 }
             } else if (!result.success) {
-                alert('Failed: ' + result.error);
+                alert('失敗: ' + result.error);
             }
         });
     };

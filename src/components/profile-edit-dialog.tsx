@@ -103,7 +103,7 @@ export function ProfileEditDialog({ profile }: ProfileEditDialogProps) {
                             >
                                 {avatarPreview ? (
                                     <div className={styles.avatarPreview}>
-                                        <img src={avatarPreview} alt="Avatar" />
+                                        <img src={avatarPreview} alt="アバター" />
                                     </div>
                                 ) : (
                                     <div className={styles.avatarPlaceholder}>

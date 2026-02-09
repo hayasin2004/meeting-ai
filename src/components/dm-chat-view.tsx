@@ -77,14 +77,14 @@ export function DMChatView({ myProfileId, otherProfile }: DMChatViewProps) {
                 <CardTitle className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-full bg-gray-200 overflow-hidden">
                         {otherProfile.avatarUrl ? (
-                            <img src={otherProfile.avatarUrl} alt={otherProfile.name || 'User'} className="w-full h-full object-cover" />
+                            <img src={otherProfile.avatarUrl} alt={otherProfile.name || 'ユーザー'} className="w-full h-full object-cover" />
                         ) : (
                             <div className="flex items-center justify-center h-full text-gray-500 text-xs">
                                 {otherProfile.name?.[0] || 'U'}
                             </div>
                         )}
                     </div>
-                    <span>{otherProfile.name || 'User'}</span>
+                    <span>{otherProfile.name || 'ユーザー'}</span>
                 </CardTitle>
             </CardHeader>
             <CardContent className="flex-1 overflow-auto p-4" ref={scrollRef}>

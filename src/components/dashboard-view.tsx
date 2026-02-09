@@ -47,7 +47,7 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
             {/* Header Section */}
             <div className={styles.header}>
                 <div className={styles.titleSection}>
-                    <div className={styles.breadcrumb}>Workspace / <span style={{ textDecoration: 'underline', fontWeight: 'bold' }}>Dashboard</span></div>
+                    <div className={styles.breadcrumb}>ワークスペース / <span style={{ textDecoration: 'underline', fontWeight: 'bold' }}>ダッシュボード</span></div>
                 </div>
                 <div className={styles.actions}>
                     <div className={styles.adminUser}>
@@ -66,13 +66,13 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                         className={`${styles.tabButton} ${activeTab === 'overview' ? styles.tabButtonActive : ''}`}
                         onClick={() => setActiveTab('overview')}
                     >
-                        Dashboard
+                        ダッシュボード
                     </button>
                     <button
                         className={`${styles.tabButton} ${activeTab === 'profile' ? styles.tabButtonActive : ''}`}
                         onClick={() => setActiveTab('profile')}
                     >
-                        Profile
+                        プロフィール
                     </button>
                 </div>
 
@@ -82,27 +82,27 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                         {/* Stats Grid */}
                         <div className={styles.statsGrid}>
                             <NeoCard style={{ padding: '1.5rem' }}>
-                                <div className={styles.statLabel}>TOTAL MEETINGS</div>
+                                <div className={styles.statLabel}>総会議数</div>
                                 <div className={styles.statNumber}>{totalMeetings}</div>
                             </NeoCard>
                             <NeoCard style={{ padding: '1.5rem', backgroundColor: 'var(--accent-purple)', color: 'white', border: '2px solid black' }}>
-                                <div className={styles.statLabel} style={{ color: 'rgba(255,255,255,0.9)' }}>HOURS SAVED</div>
+                                <div className={styles.statLabel} style={{ color: 'rgba(255,255,255,0.9)' }}>節約時間</div>
                                 <div className={styles.statNumber} style={{ color: 'white' }}>{hoursSaved}</div>
                             </NeoCard>
                             <NeoCard style={{ padding: '1.5rem' }}>
-                                <div className={styles.statLabel}>ACTIVE AGENTS</div>
+                                <div className={styles.statLabel}>アクティブAI</div>
                                 <div className={styles.statNumber}>{activeAgents}</div>
                             </NeoCard>
                         </div>
 
                         {/* Recent Activity (Meeting List) */}
                         <div>
-                            <h2 className={styles.sectionTitle}>Recent Activity</h2>
+                            <h2 className={styles.sectionTitle}>最近のアクティビティ</h2>
                             {meetings.length === 0 ? (
                                 <div className={styles.emptyState}>
-                                    <p>No lectures or meetings found.</p>
+                                    <p>会議が見つかりません。</p>
                                     <Link href="/meetings/new">
-                                        <NeoButton>Create New</NeoButton>
+                                        <NeoButton>新規作成</NeoButton>
                                     </Link>
                                 </div>
                             ) : (
@@ -122,7 +122,7 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                 {activeTab === 'profile' && (
                     <NeoCard>
                         <div style={{ marginBottom: '2rem' }}>
-                            <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>My Profile</h2>
+                            <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>マイプロフィール</h2>
                         </div>
 
                         <div className={styles.profileContainer}>
@@ -145,7 +145,7 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                         <div style={{ marginTop: '2rem' }}>
                             <ProfileEditDialog profile={currentProfile} />
                             <form action={signout} style={{ marginTop: '1rem' }}>
-                                <NeoButton variant="ghost" type="submit" size="sm">Logout</NeoButton>
+                                <NeoButton variant="ghost" type="submit" size="sm">ログアウト</NeoButton>
                             </form>
                         </div>
                     </NeoCard>
@@ -153,12 +153,12 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
             </div>
 
             <Link href="/meetings/new" style={{ position: 'fixed', bottom: '2rem', right: '2rem' }}>
-                <NeoButton size="lg" style={{ borderRadius: '9999px', boxShadow: '4px 4px 0px black' }}>+ New Meeting</NeoButton>
+                <NeoButton size="lg" style={{ borderRadius: '9999px', boxShadow: '4px 4px 0px black' }}>+ 新規会議</NeoButton>
             </Link>
 
             {/* Chat Dialog */}
             <NeoDialog open={chatOpen} onOpenChange={setChatOpen}>
-                <NeoDialogContent title="Direct Messages" style={{ maxWidth: '600px', padding: 0 }}>
+                <NeoDialogContent title="ダイレクトメッセージ" style={{ maxWidth: '600px', padding: 0 }}>
                     {selectedChatUser && (
                         <div style={{ height: '600px', display: 'flex', flexDirection: 'column' }}>
                             <DMChatView

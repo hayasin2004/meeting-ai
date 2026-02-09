@@ -18,10 +18,10 @@ export function Sidebar() {
 
     return (
         <aside className={styles.sidebar}>
-            <div className={styles.logo}>
+            <Link href="/" className={styles.logo}>
                 <div className={styles.logoIcon}>M</div>
                 MEETING.AI
-            </div>
+            </Link>
 
             <nav className={styles.nav}>
                 {links.map((link) => {

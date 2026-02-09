@@ -62,7 +62,7 @@ export function SlideViewer({ slides }: SlideViewerProps) {
             <button
                 className={`${styles.navButton} ${styles.prevButton}`}
                 onClick={scrollPrev}
-                aria-label="Previous slide"
+                aria-label="前のスライド"
             >
                 <ChevronLeft size={32} />
             </button>
@@ -70,7 +70,7 @@ export function SlideViewer({ slides }: SlideViewerProps) {
             <button
                 className={`${styles.navButton} ${styles.nextButton}`}
                 onClick={scrollNext}
-                aria-label="Next slide"
+                aria-label="次のスライド"
             >
                 <ChevronRight size={32} />
             </button>

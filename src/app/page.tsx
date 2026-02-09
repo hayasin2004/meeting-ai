@@ -32,15 +32,19 @@ export default function LandingPage() {
     { scope: container }
   )
 
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
     <div ref={container}>
       {/* Navigation */}
       <nav className={styles.nav}>
         <div className={styles.navContainer}>
-          <div className={styles.logo}>
+          <Link href="/" className={styles.logo}>
             <Sparkles size={24} color="var(--accent-lime)" fill="var(--ink)" />
             Meeting AI
-          </div>
+          </Link>
+
+          {/* Desktop Navigation */}
           <div className={styles.navLinks}>
             {user ? (
               <>
@@ -62,7 +66,52 @@ export default function LandingPage() {
               </>
             )}
           </div>
+
+          {/* Hamburger Menu Button */}
+          <button
+            className={styles.hamburger}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="メニュー"
+          >
+            <div className={`${styles.hamburgerLine} ${menuOpen ? styles.hamburgerLineOpen1 : ''}`}></div>
+            <div className={`${styles.hamburgerLine} ${menuOpen ? styles.hamburgerLineOpen2 : ''}`}></div>
+            <div className={`${styles.hamburgerLine} ${menuOpen ? styles.hamburgerLineOpen3 : ''}`}></div>
+          </button>
         </div>
+
+        {/* Mobile Menu */}
+        {menuOpen && (
+          <div className={styles.mobileMenu}>
+            <Link href="/" className={styles.mobileMenuItem} onClick={() => setMenuOpen(false)}>
+              トップページ
+            </Link>
+            {user ? (
+              <>
+                <Link href="/dashboard" className={styles.mobileMenuItem} onClick={() => setMenuOpen(false)}>
+                  ダッシュボード
+                </Link>
+                <Link href="/meetings/new" className={styles.mobileMenuItem} onClick={() => setMenuOpen(false)}>
+                  ミーティング
+                </Link>
+                <Link href="/groups" className={styles.mobileMenuItem} onClick={() => setMenuOpen(false)}>
+                  グループ
+                </Link>
+                <Link href="/dashboard?tab=profile" className={styles.mobileMenuItem} onClick={() => setMenuOpen(false)}>
+                  プロフィール
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link href="/login" className={styles.mobileMenuItem} onClick={() => setMenuOpen(false)}>
+                  ログイン
+                </Link>
+                <Link href="/signup" className={styles.mobileMenuItem} onClick={() => setMenuOpen(false)}>
+                  新規登録
+                </Link>
+              </>
+            )}
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
