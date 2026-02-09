@@ -41,13 +41,13 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
             <div className={styles.sidebar}>
                 <div className={styles.sidebarHeader}>
                     <div className={styles.meetingMeta}>
-                        <Link href="/" style={{ fontSize: '0.75rem', color: '#666', display: 'flex', alignItems: 'center', marginBottom: '1rem' }}>
-                            <ArrowLeft size={12} style={{ marginRight: '4px' }} /> Dashboard
+                        <Link href="/" className={styles.backLink}>
+                            <ArrowLeft size={12} style={{ marginRight: '4px' }} /> ダッシュボードへ
                         </Link>
                         {isLive && (
                             <div className={styles.statusLive}>
                                 <div className={styles.statusLiveDot} />
-                                LIVE ROOM
+                                開催中
                             </div>
                         )}
                         <h1 className={styles.meetingTitle}>{meeting.title}</h1>
@@ -60,11 +60,11 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                 {/* Agents Section */}
                 <div>
                     <div className={styles.sectionTitle}>
-                        <span>Agents</span>
+                        <span>参加AI</span>
                         <span className={styles.count}>{meeting.participants.length}</span>
                     </div>
                     {meeting.participants.length === 0 ? (
-                        <p style={{ color: '#888', fontStyle: 'italic', fontSize: '0.875rem' }}>No agents added.</p>
+                        <p className={styles.emptyStateText}>参加しているAIはいません。</p>
                     ) : (
                         <ul className={styles.list}>
                             {meeting.participants.map((participant: { id: string; name: string; role: string }) => (
@@ -92,11 +92,11 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                     {isOwner && (
                         <form action={addParticipantWithId} style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                             <div style={{ display: 'flex', gap: '0.5rem' }}>
-                                <input name="name" placeholder="Name" required className={styles.input} style={{ width: '40%', fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
-                                <input name="role" placeholder="Role (e.g. Critical)" required className={styles.input} style={{ flex: 1, fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
+                                <input name="name" placeholder="名前" required className={styles.input} style={{ width: '40%', fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
+                                <input name="role" placeholder="役割 (例: 批判的)" required className={styles.input} style={{ flex: 1, fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
                             </div>
                             <NeoButton type="submit" size="md" variant="primary" style={{ width: '100%', justifyContent: 'center' }}>
-                                <Plus size={16} style={{ marginRight: '8px' }} /> Add Agent
+                                <Plus size={16} style={{ marginRight: '8px' }} /> AIを追加
                             </NeoButton>
                         </form>
                     )}
@@ -105,7 +105,7 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                 {/* Agenda Section */}
                 <div>
                     <div className={styles.sectionTitle}>
-                        <span>Topic / Agenda</span>
+                        <span>議題</span>
                     </div>
                     {/* Floating List Items instead of Card for Pop Look? Or NeoCard? Let's use NeoCard but transparent or white */}
                     <NeoCard style={{ padding: '1rem', border: '2px solid black', boxShadow: '4px 4px 0 black' }}>
@@ -125,7 +125,7 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                         </ul>
                         {isOwner && (
                             <form action={addAgendaItemWithId} style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem' }}>
-                                <input name="content" placeholder="Add topic..." required className={styles.input} style={{ flex: 1, fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
+                                <input name="content" placeholder="議題を追加..." required className={styles.input} style={{ flex: 1, fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
                                 <NeoButton type="submit" size="sm" style={{ padding: '0 0.75rem' }}><Plus size={16} /></NeoButton>
                             </form>
                         )}
@@ -137,7 +137,7 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
             <div className={styles.mainContent}>
                 <div className={styles.chatHeader}>
                     <div className={styles.chatTitle}>
-                        TOPIC: {meeting.agendaItems[0]?.content || 'General Discussion'}
+                        議題: {meeting.agendaItems[0]?.content || '全体討議'}
                     </div>
                     <div className={styles.headerActions}>
                         {currentUser && (

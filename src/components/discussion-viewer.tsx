@@ -129,7 +129,7 @@ export function DiscussionViewer({ content, verification }: DiscussionViewerProp
                         <span className={styles.verificationLabel}>信頼性スコア:</span>
                         <span className={`${styles.badge} ${styles[verification.score]}`}>
                             {verification.score === 'High' ? <CheckCircle size={14} style={{ marginRight: '4px' }} /> : <AlertTriangle size={14} style={{ marginRight: '4px' }} />}
-                            {verification.score}
+                            {verification.score === 'High' ? '高' : verification.score === 'Medium' ? '中' : '低'}
                         </span>
                     </div>
                     {verification.issues.length > 0 && (

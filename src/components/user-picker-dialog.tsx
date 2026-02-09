@@ -40,7 +40,7 @@ export function UserPickerDialog({ users, onSelect }: UserPickerDialogProps) {
                             >
                                 <div className={styles.userAvatar}>
                                     {user.avatarUrl ? (
-                                        <img src={user.avatarUrl} alt={user.name || 'User'} />
+                                        <img src={user.avatarUrl} alt={user.name || 'ユーザー'} />
                                     ) : (
                                         <span>{user.name?.[0] || 'U'}</span>
                                     )}

@@ -33,7 +33,7 @@ export function MeetingListRow({ meeting }: MeetingListRowProps) {
                 {/* Date Column */}
                 <div className={styles.dateCol}>
                     <div className={styles.dateBox}>
-                        <span className={styles.month}>{new Date(meeting.createdAt).toLocaleString('en-US', { month: 'short' }).toUpperCase()}</span>
+                        <span className={styles.month}>{new Date(meeting.createdAt).getMonth() + 1}月</span>
                         <span className={styles.day}>{new Date(meeting.createdAt).getDate()}</span>
                     </div>
                 </div>
@@ -45,7 +45,7 @@ export function MeetingListRow({ meeting }: MeetingListRowProps) {
                     </div>
                     <div className={styles.metaRow}>
                         <span className={styles.participants}>
-                            Participants: {meeting.participants?.map(p => p.name).join(', ') || 'AI Models'}
+                            参加者: {meeting.participants?.map(p => p.name).join(', ') || 'AIモデル'}
                         </span>
                     </div>
                 </div>
@@ -55,11 +55,11 @@ export function MeetingListRow({ meeting }: MeetingListRowProps) {
                     {isLive ? (
                         <div className={styles.liveBadge}>
                             <div className={styles.liveDot}></div>
-                            LIVE
+                            開催中
                         </div>
                     ) : (
                         <div className={styles.doneBadge}>
-                            DONE
+                            完了
                         </div>
                     )}
                 </div>

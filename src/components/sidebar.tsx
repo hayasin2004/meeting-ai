@@ -3,17 +3,17 @@
 import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutDashboard, Mic, FolderArchive, Settings, Sparkles } from 'lucide-react'
+import { LayoutDashboard, MessageSquarePlus, FolderArchive, Settings, Sparkles } from 'lucide-react'
 import styles from './sidebar.module.css'
 
 export function Sidebar() {
     const pathname = usePathname()
 
     const links = [
-        { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-        { href: '/meetings/new', label: 'New Meeting', icon: Mic },
-        { href: '/groups', label: 'Archives', icon: FolderArchive }, // Mapping Groups/Archives to existing route for now
-        { href: '/settings', label: 'Settings', icon: Settings },
+        { href: '/dashboard', label: 'ダッシュボード', icon: LayoutDashboard },
+        { href: '/meetings/new', label: '新規会議', icon: MessageSquarePlus },
+        { href: '/groups', label: 'アーカイブ', icon: FolderArchive }, // Mapping Groups/Archives to existing route for now
+        { href: '/settings', label: '設定', icon: Settings },
     ]
 
     return (
@@ -55,8 +55,8 @@ export function Sidebar() {
             </nav>
 
             <div className={styles.planCard}>
-                <div className={styles.planTitle}>PLAN: PRO</div>
-                <div className={styles.planSubtitle}>20hrs saved this week</div>
+                <div className={styles.planTitle}>プラン: プロ</div>
+                <div className={styles.planSubtitle}>今週20時間の節約</div>
             </div>
         </aside>
     )
