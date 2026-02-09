@@ -1,0 +1,36 @@
+.card {
+    position: relative;
+    background-color: var(--bg-surface);
+    border: var(--border-w) solid var(--ink);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
+    padding: 2rem;
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.node {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: var(--ink);
+    z-index: 10;
+}
+
+.nodeTL {
+    top: -4px;
+    left: -4px;
+}
+
+.nodeTR {
+    top: -4px;
+    right: -4px;
+}
+
+.nodeBL {
+    bottom: -4px;
+    left: -4px;
+}
+
+.nodeBR {
+    bottom: -4px;
+    right: -4px;
+}

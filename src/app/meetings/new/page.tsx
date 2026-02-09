@@ -1,55 +1,46 @@
 import { createMeeting } from '@/app/meetings/actions'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Textarea } from '@/components/ui/textarea'
+import NeoButton from '@/components/neo/NeoButton'
+import NeoCard from '@/components/neo/NeoCard'
 import Link from 'next/link'
+import styles from '../meetings.module.css'
 
 export default function NewMeetingPage() {
     return (
-        <div className="container mx-auto py-10 max-w-2xl">
-            <Card>
-                <CardHeader>
-                    <CardTitle>新規ミーティング作成</CardTitle>
-                    <CardDescription>AI駆動ミーティングの基本設定を行います。</CardDescription>
-                </CardHeader>
+        <div className={styles.createContainer}>
+            <NeoCard>
+                <div style={{ marginBottom: '1.5rem' }}>
+                    <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>新規ミーティング作成</h1>
+                    <p style={{ color: '#666' }}>AI駆動ミーティングの基本設定を行います。</p>
+                </div>
                 <form action={createMeeting}>
-                    <CardContent className="space-y-4">
-                        <div className="space-y-2">
-                            <Label htmlFor="title">ミーティングタイトル</Label>
-                            <Input id="title" name="title" placeholder="例: 第4四半期マーケティング戦略" required />
-                        </div>
+                    <div className={styles.formGroup}>
+                        <label htmlFor="title" className={styles.label}>ミーティングタイトル</label>
+                        <input id="title" name="title" placeholder="例: 第4四半期マーケティング戦略" required className={styles.input} />
+                    </div>
 
-                        <div className="space-y-2">
-                            <Label htmlFor="description">説明</Label>
-                            <Textarea id="description" name="description" placeholder="このミーティングの目的を簡単に記述してください..." />
-                        </div>
+                    <div className={styles.formGroup}>
+                        <label htmlFor="description" className={styles.label}>説明</label>
+                        <textarea id="description" name="description" placeholder="このミーティングの目的を簡単に記述してください..." className={styles.textarea} />
+                    </div>
 
-                        <div className="space-y-2">
-                            <Label htmlFor="format">ミーティング形式</Label>
-                            <Select name="format" required defaultValue="brainstorming">
-                                <SelectTrigger>
-                                    <SelectValue placeholder="形式を選択" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="brainstorming">ブレインストーミング</SelectItem>
-                                    <SelectItem value="debate">ディベート</SelectItem>
-                                    <SelectItem value="interview">インタビュー</SelectItem>
-                                    <SelectItem value="feedback">フィードバックセッション</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                    </CardContent>
-                    <CardFooter className="flex justify-between">
+                    <div className={styles.formGroup}>
+                        <label htmlFor="format" className={styles.label}>ミーティング形式</label>
+                        <select name="format" required defaultValue="brainstorming" className={styles.select}>
+                            <option value="brainstorming">ブレインストーミング</option>
+                            <option value="debate">ディベート</option>
+                            <option value="interview">インタビュー</option>
+                            <option value="feedback">フィードバックセッション</option>
+                        </select>
+                    </div>
+
+                    <div className={styles.formFooter}>
                         <Link href="/dashboard">
-                            <Button variant="ghost">キャンセル</Button>
+                            <NeoButton variant="ghost">キャンセル</NeoButton>
                         </Link>
-                        <Button type="submit">作成</Button>
-                    </CardFooter>
+                        <NeoButton type="submit">作成</NeoButton>
+                    </div>
                 </form>
-            </Card>
+            </NeoCard>
         </div>
     )
 }

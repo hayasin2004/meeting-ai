@@ -2,12 +2,10 @@
 
 import { getGroupMessages, sendMessage } from '@/actions/chat';
 import { createClient } from '@/lib/supabase/client';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-// import { ScrollArea } from '@/components/ui/scroll-area';
+import NeoButton from '@/components/neo/NeoButton';
 import { Send } from 'lucide-react';
 import { useEffect, useRef, useState, useTransition } from 'react';
+import styles from './group-chat.module.css';
 
 type MessageWithSender = {
     id: string;
@@ -16,7 +14,7 @@ type MessageWithSender = {
     sender: {
         name: string | null;
         email: string;
-        userId: string; // Assuming 'userId' is the field in Profile, or 'id' if it's the PK
+        userId: string;
     };
     userId: string;
 };
@@ -37,7 +35,6 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
         });
 
         // Realtime subscription using Broadcast
-        // This is more reliable for client-to-client updates without complex DB replication setup
         const channel = supabase.channel(`group-chat:${groupId}`);
         channelRef.current = channel;
 
@@ -67,7 +64,6 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
 
     const scrollToBottom = () => {
         if (scrollRef.current) {
-            // setTimeout to allow render to finish
             setTimeout(() => {
                 scrollRef.current?.scrollIntoView({ behavior: 'smooth' });
             }, 100);
@@ -110,54 +106,47 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
     };
 
     return (
-        <Card className="flex flex-col h-[600px]">
-            <CardHeader className="p-4 border-b">
-                <CardTitle>グループチャット</CardTitle>
-            </CardHeader>
-            <CardContent className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className={styles.container}>
+            <div className={styles.header}>
+                <h3 className={styles.title}>グループチャット</h3>
+            </div>
+            <div className={styles.messageList}>
                 {messages.length === 0 ? (
-                    <div className="flex h-full items-center justify-center text-muted-foreground text-sm">
+                    <div className={styles.emptyState}>
                         メッセージはまだありません。会話を始めましょう！
                     </div>
                 ) : (
                     messages.map((msg) => (
                         <div
                             key={msg.id}
-                            className={`flex flex-col ${msg.userId === currentUserId ? 'items-end' : 'items-start'
-                                }`}
+                            className={`${styles.messageItem} ${msg.userId === currentUserId ? styles.own : styles.other}`}
                         >
-                            <div className="flex items-center gap-2 mb-1">
-                                <span className="text-xs font-semibold text-muted-foreground">
-                                    {msg.sender.name || '不明なユーザー'}
-                                </span>
+                            <div className={styles.senderName}>
+                                {msg.sender.name || '不明なユーザー'}
                             </div>
-                            <div
-                                className={`rounded-lg p-3 max-w-[80%] text-sm ${msg.userId === currentUserId
-                                    ? 'bg-primary text-primary-foreground'
-                                    : 'bg-muted'
-                                    }`}
-                            >
+                            <div className={styles.messageBubble}>
                                 {msg.content}
                             </div>
                         </div>
                     ))
                 )}
                 <div ref={scrollRef} />
-            </CardContent>
-            <CardFooter className="p-4">
-                <form onSubmit={handleSend} className="flex w-full gap-2">
-                    <Input
+            </div>
+            <div className={styles.footer}>
+                <form onSubmit={handleSend} className={styles.inputForm}>
+                    <input
+                        className={styles.input}
                         placeholder="メッセージを入力..."
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
                         disabled={isPending}
                     />
-                    <Button type="submit" size="icon" disabled={isPending || !inputValue.trim()}>
+                    <NeoButton type="submit" size="md" disabled={isPending || !inputValue.trim()} style={{ width: 'auto', padding: '0 1rem' }}>
                         <Send className="h-4 w-4" />
                         <span className="sr-only">送信</span>
-                    </Button>
+                    </NeoButton>
                 </form >
-            </CardFooter >
-        </Card >
+            </div >
+        </div >
     );
 }

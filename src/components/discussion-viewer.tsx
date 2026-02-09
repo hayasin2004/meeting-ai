@@ -1,11 +1,10 @@
 'use client'
 
 import { cn } from '@/lib/utils'
-import { Bot, Sparkles, User, AlertTriangle, CheckCircle, Info } from 'lucide-react'
+import { Bot, Sparkles, AlertTriangle, CheckCircle, Info } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import { useState, useEffect } from 'react'
-import { Badge } from '@/components/ui/badge'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import styles from './discussion-viewer.module.css'
 
 export type VerificationIssue = {
     index: number
@@ -114,32 +113,28 @@ export function DiscussionViewer({ content, verification }: DiscussionViewerProp
 
     if (!isParsed) {
         return (
-            <div className="prose dark:prose-invert max-w-none text-sm p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                <ReactMarkdown>{content}</ReactMarkdown>
+            <div className={styles.rawContainer}>
+                <div className={styles.markdown}>
+                    <ReactMarkdown>{content}</ReactMarkdown>
+                </div>
             </div>
         )
     }
 
     return (
-        <div className="space-y-6">
+        <div className={styles.container}>
             {verification && (
-                <div className="flex items-center gap-4 p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
-                    <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">信頼性スコア:</span>
-                        <Badge variant={verification.score === 'High' ? 'default' : verification.score === 'Medium' ? 'secondary' : 'destructive'}
-                            className={cn(
-                                verification.score === 'High' ? 'bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-900/30 dark:text-green-400' :
-                                    verification.score === 'Medium' ? 'bg-yellow-100 text-yellow-800 hover:bg-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-400' :
-                                        'bg-red-100 text-red-800 hover:bg-red-200 dark:bg-red-900/30 dark:text-red-400'
-                            )}
-                        >
-                            {verification.score === 'High' ? <CheckCircle className="w-3 h-3 mr-1" /> : <AlertTriangle className="w-3 h-3 mr-1" />}
+                <div className={styles.verificationCard}>
+                    <div className={styles.verificationHeader}>
+                        <span className={styles.verificationLabel}>信頼性スコア:</span>
+                        <span className={`${styles.badge} ${styles[verification.score]}`}>
+                            {verification.score === 'High' ? <CheckCircle size={14} style={{ marginRight: '4px' }} /> : <AlertTriangle size={14} style={{ marginRight: '4px' }} />}
                             {verification.score}
-                        </Badge>
+                        </span>
                     </div>
                     {verification.issues.length > 0 && (
-                        <div className="text-xs text-gray-500 flex items-center gap-1">
-                            <Info className="w-4 h-4" />
+                        <div className={styles.issueCount}>
+                            <Info size={16} />
                             {verification.issues.length} 件の懸念点が検出されました
                         </div>
                     )}
@@ -151,12 +146,12 @@ export function DiscussionViewer({ content, verification }: DiscussionViewerProp
 
                 if (isSummary) {
                     return (
-                        <div key={index} className="bg-primary/5 border border-primary/20 rounded-lg p-6">
-                            <div className="flex items-center gap-2 mb-3 text-primary font-semibold">
-                                <Sparkles className="w-5 h-5" />
+                        <div key={index} className={styles.summaryCard}>
+                            <div className={styles.summarySpeaker}>
+                                <Sparkles size={20} />
                                 <span>{msg.speaker}</span>
                             </div>
-                            <div className="prose dark:prose-invert max-w-none text-sm">
+                            <div className={styles.markdown}>
                                 <ReactMarkdown>{msg.content}</ReactMarkdown>
                             </div>
                         </div>
@@ -164,25 +159,26 @@ export function DiscussionViewer({ content, verification }: DiscussionViewerProp
                 }
 
                 return (
-                    <div key={index} className="flex gap-4 group">
-                        <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center border border-gray-200 dark:border-gray-700">
-                            <Bot className="w-6 h-6 text-gray-500 dark:text-gray-400" />
+                    <div key={index} className={styles.messageRow}>
+                        <div className={styles.avatar}>
+                            <Bot size={24} color="#666" />
                         </div>
-                        <div className="flex-1 space-y-1 max-w-[85%]">
-                            <div className="font-semibold text-sm ml-1 text-gray-700 dark:text-gray-300">{msg.speaker}</div>
-                            <div className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl rounded-tl-none p-4 text-sm leading-relaxed shadow-sm">
-                                <div className="prose dark:prose-invert max-w-none">
+                        <div className={styles.messageContentWrapper}>
+                            <div className={styles.speakerName}>{msg.speaker}</div>
+                            <div className={styles.messageBubble}>
+                                <div className={styles.markdown}>
                                     <ReactMarkdown>{msg.content}</ReactMarkdown>
                                 </div>
                             </div>
                             {verification?.issues.find(i => i.index === index) && (
-                                <Alert variant="destructive" className="mt-2 py-2">
-                                    <AlertTriangle className="h-4 w-4" />
-                                    <AlertTitle className="text-xs font-semibold">検証アラート</AlertTitle>
-                                    <AlertDescription className="text-xs">
+                                <div className={styles.alert}>
+                                    <div className={styles.alertTitle}>
+                                        <AlertTriangle size={14} /> 検証アラート
+                                    </div>
+                                    <div className={styles.alertDescription}>
                                         {verification.issues.find(i => i.index === index)?.reason}
-                                    </AlertDescription>
-                                </Alert>
+                                    </div>
+                                </div>
                             )}
                         </div>
                     </div>

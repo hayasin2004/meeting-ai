@@ -1,8 +1,8 @@
 'use client'
 
-import { Button } from '@/components/ui/button'
 import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
+import styles from './meeting-widgets.module.css'
 
 export function CopyButton({ text }: { text: string }) {
     const [isCopied, setIsCopied] = useState(false)
@@ -18,14 +18,12 @@ export function CopyButton({ text }: { text: string }) {
     }
 
     return (
-        <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-50"
+        <button
+            className={styles.copyButton}
             onClick={copyToClipboard}
+            aria-label="コピー"
         >
-            {isCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            <span className="sr-only">コピー</span>
-        </Button>
+            {isCopied ? <Check size={16} /> : <Copy size={16} />}
+        </button>
     )
 }

@@ -1,0 +1,108 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    border: 2px solid var(--ink);
+    font-family: var(--font-head);
+    white-space: nowrap;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 transparent;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Variants */
+.primary {
+    background-color: var(--accent-lime);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.primary:hover {
+    background-color: #eaff00;
+    /* Slightly lighter/brighter lime */
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.secondary {
+    background-color: var(--accent-purple);
+    color: white;
+    box-shadow: 4px 4px 0 var(--ink);
+    border-color: var(--ink);
+}
+
+.secondary:hover {
+    background-color: #9333ea;
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.outline {
+    background-color: transparent;
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.outline:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.ghost {
+    background-color: transparent;
+    color: var(--ink);
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.ghost:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.destructive {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-color: #991b1b;
+    box-shadow: 4px 4px 0 #991b1b;
+}
+
+.destructive:hover {
+    background-color: #fecaca;
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 #991b1b;
+}
+
+/* Sizes */
+.sm {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    height: 32px;
+}
+
+.md {
+    font-size: 0.875rem;
+    padding: 0.75rem 1.5rem;
+    height: 40px;
+}
+
+.lg {
+    font-size: 1rem;
+    padding: 1rem 2rem;
+    height: 48px;
+}

@@ -1,11 +1,11 @@
 'use client'
 
 import React from 'react'
-
 import useEmblaCarousel from 'embla-carousel-react'
-import { ChevronLeft, ChevronRight, Presentation, Download } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { ChevronLeft, ChevronRight, Download } from 'lucide-react'
+import NeoButton from '@/components/neo/NeoButton'
 import { exportToPPTX } from '@/lib/export-utils'
+import styles from './meeting-widgets.module.css'
 
 interface Slide {
     title: string
@@ -29,29 +29,29 @@ export function SlideViewer({ slides }: SlideViewerProps) {
     }, [emblaApi])
 
     return (
-        <div className="relative bg-gray-900 rounded-xl overflow-hidden shadow-2xl aspect-[16/9] flex flex-col">
-            <div className="overflow-hidden flex-1" ref={emblaRef}>
-                <div className="flex h-full">
+        <div className={styles.slideViewerContainer}>
+            <div className={styles.slideViewport} ref={emblaRef}>
+                <div className={styles.slideContainer}>
                     {slides.map((slide, index) => (
-                        <div className="flex-[0_0_100%] min-w-0 h-full p-8 md:p-12 flex flex-col justify-center items-center text-center text-white bg-gradient-to-br from-indigo-900 to-purple-900 selection:bg-white/30" key={index}>
-                            <div className="max-w-4xl w-full space-y-6 flex flex-col items-center">
-                                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-2 leading-tight drop-shadow-lg">
+                        <div className={styles.slide} key={index}>
+                            <div className={styles.slideContent}>
+                                <h2 className={styles.slideTitle}>
                                     {slide.title}
                                 </h2>
                                 {slide.bullets && slide.bullets.length > 0 && (
-                                    <ul className="text-left space-y-3 text-lg md:text-xl list-disc pl-6 opacity-95 max-w-3xl w-full mx-auto">
+                                    <ul className={styles.slideBullets}>
                                         {slide.bullets.map((bullet, i) => (
-                                            <li key={i} className="leading-relaxed drop-shadow-md">{bullet}</li>
+                                            <li key={i} className={styles.slideBullet}>{bullet}</li>
                                         ))}
                                     </ul>
                                 )}
                                 {slide.content && (
-                                    <p className="text-base md:text-lg opacity-90 mt-4 leading-relaxed max-w-2xl mx-auto drop-shadow-md">
+                                    <p className={styles.slideText}>
                                         {slide.content}
                                     </p>
                                 )}
                             </div>
-                            <div className="absolute bottom-6 right-6 text-sm opacity-60 font-medium tracking-wider">
+                            <div className={styles.slideNumber}>
                                 {index + 1} / {slides.length}
                             </div>
                         </div>
@@ -59,33 +59,33 @@ export function SlideViewer({ slides }: SlideViewerProps) {
                 </div>
             </div>
 
-            <Button
-                variant="ghost"
-                size="icon"
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white hover:bg-white/10"
+            <button
+                className={`${styles.navButton} ${styles.prevButton}`}
                 onClick={scrollPrev}
+                aria-label="Previous slide"
             >
-                <ChevronLeft className="w-8 h-8" />
-            </Button>
+                <ChevronLeft size={32} />
+            </button>
 
-            <Button
-                variant="ghost"
-                size="icon"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white hover:bg-white/10"
+            <button
+                className={`${styles.navButton} ${styles.nextButton}`}
                 onClick={scrollNext}
+                aria-label="Next slide"
             >
-                <ChevronRight className="w-8 h-8" />
-            </Button>
+                <ChevronRight size={32} />
+            </button>
 
-            <Button
-                variant="outline"
-                size="sm"
-                className="absolute top-4 right-4 bg-white/10 text-white border-white/20 hover:bg-white/20"
-                onClick={() => exportToPPTX(slides, 'ミーティング・プレゼンテーション')}
-            >
-                <Download className="w-4 h-4 mr-2" />
-                PPTX
-            </Button>
+            <div className={styles.downloadButton}>
+                <NeoButton
+                    variant="outline"
+                    size="sm"
+                    style={{ borderColor: 'rgba(255,255,255,0.3)', color: 'white', backgroundColor: 'rgba(255,255,255,0.1)' }}
+                    onClick={() => exportToPPTX(slides, 'ミーティング・プレゼンテーション')}
+                >
+                    <Download size={16} style={{ marginRight: '0.5rem' }} />
+                    PPTX
+                </NeoButton>
+            </div>
         </div>
     )
 }

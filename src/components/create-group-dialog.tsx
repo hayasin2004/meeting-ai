@@ -1,22 +1,12 @@
 'use client';
 
 import { createGroup } from '@/actions/groups';
-import { Button } from '@/components/ui/button';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+import NeoButton from '@/components/neo/NeoButton';
+import { NeoDialog, NeoDialogContent, NeoDialogTrigger } from '@/components/neo/NeoDialog';
 import { Plus } from 'lucide-react';
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import styles from './dialogs.module.css';
 
 export function CreateGroupDialog() {
     const [open, setOpen] = useState(false);
@@ -37,42 +27,44 @@ export function CreateGroupDialog() {
     }
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-                <Button>
-                    <Plus className="mr-2 h-4 w-4" />
+        <NeoDialog open={open} onOpenChange={setOpen}>
+            <NeoDialogTrigger asChild>
+                <NeoButton>
+                    <Plus size={16} style={{ marginRight: '0.5rem' }} />
                     グループを作成
-                </Button>
-            </DialogTrigger>
-            <DialogContent>
-                <form action={onSubmit}>
-                    <DialogHeader>
-                        <DialogTitle>新しいグループを作成</DialogTitle>
-                        <DialogDescription>
-                            チームメンバーと共同作業するためのグループを作成します。
-                        </DialogDescription>
-                    </DialogHeader>
-                    <div className="grid gap-4 py-4">
-                        <div className="grid gap-2">
-                            <Label htmlFor="name">グループ名</Label>
-                            <Input id="name" name="name" placeholder="例: デザインチーム" required />
-                        </div>
-                        <div className="grid gap-2">
-                            <Label htmlFor="description">説明</Label>
-                            <Textarea
-                                id="description"
-                                name="description"
-                                placeholder="グループの簡単な説明..."
-                            />
-                        </div>
+                </NeoButton>
+            </NeoDialogTrigger>
+            <NeoDialogContent title="新しいグループを作成" className="sm:max-w-[500px]">
+                <form action={onSubmit} className={styles.form}>
+                    <div style={{ marginBottom: '1rem', fontSize: '0.875rem', color: '#666' }}>
+                        チームメンバーと共同作業するためのグループを作成します。
                     </div>
-                    <DialogFooter>
-                        <Button type="submit" disabled={isPending}>
+                    <div className={styles.inputGroup}>
+                        <label htmlFor="name" className={styles.label} style={{ textAlign: 'left' }}>グループ名</label>
+                        <input
+                            id="name"
+                            name="name"
+                            placeholder="例: デザインチーム"
+                            required
+                            className={styles.input}
+                        />
+                    </div>
+                    <div className={styles.inputGroup}>
+                        <label htmlFor="description" className={styles.label} style={{ textAlign: 'left' }}>説明</label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="グループの簡単な説明..."
+                            className={styles.textarea}
+                        />
+                    </div>
+                    <div className={styles.footer}>
+                        <NeoButton type="submit" disabled={isPending}>
                             {isPending ? '作成中...' : 'グループを作成'}
-                        </Button>
-                    </DialogFooter>
+                        </NeoButton>
+                    </div>
                 </form>
-            </DialogContent>
-        </Dialog>
+            </NeoDialogContent>
+        </NeoDialog>
     );
 }

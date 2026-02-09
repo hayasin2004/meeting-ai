@@ -1,10 +1,8 @@
 import { login } from '@/app/auth/actions'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import NeoButton from '@/components/neo/NeoButton'
+import NeoCard from '@/components/neo/NeoCard'
 import Link from 'next/link'
-import { DismissibleError } from '@/components/auth/dismissible-error'
+import styles from '../auth/auth.module.css'
 
 export default async function LoginPage({
     searchParams,
@@ -14,42 +12,58 @@ export default async function LoginPage({
     const { error, message } = await searchParams
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-900">
-            <Card className="w-full max-w-md">
-                <CardHeader>
-                    <CardTitle className="text-2xl">ログイン</CardTitle>
-                    <CardDescription>
+        <div className={styles.container}>
+            <NeoCard className={styles.card}>
+                <div className={styles.header}>
+                    <h1 className={styles.title}>ログイン</h1>
+                    <p className={styles.description}>
                         メールアドレスを入力してログインしてください
-                    </CardDescription>
-                </CardHeader>
-                <form>
-                    <CardContent className="space-y-4">
-                        {error && <DismissibleError error={Array.isArray(error) ? error[0] : error} />}
-                        {message && (
-                            <div className="p-3 text-sm text-green-500 bg-green-50 border border-green-200 rounded-md">
-                                {message}
-                            </div>
-                        )}
-                        <div className="space-y-2">
-                            <Label htmlFor="email">メールアドレス</Label>
-                            <Input id="email" name="email" type="email" placeholder="m@example.com" required />
+                    </p>
+                </div>
+                <form className={styles.form}>
+                    {error && (
+                        <div className={styles.errorAlert}>
+                            {Array.isArray(error) ? error[0] : error}
                         </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="password">パスワード</Label>
-                            <Input id="password" name="password" type="password" required />
+                    )}
+                    {message && (
+                        <div className={styles.successAlert}>
+                            {message}
                         </div>
-                    </CardContent>
-                    <CardFooter className="flex flex-col space-y-4">
-                        <Button formAction={login} className="w-full">ログイン</Button>
-                        <div className="text-sm text-center text-gray-500">
+                    )}
+                    <div className={styles.inputGroup}>
+                        <label htmlFor="email" className={styles.label}>メールアドレス</label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="m@example.com"
+                            required
+                            className={styles.input}
+                        />
+                    </div>
+                    <div className={styles.inputGroup}>
+                        <label htmlFor="password" className={styles.label}>パスワード</label>
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            required
+                            className={styles.input}
+                        />
+                    </div>
+
+                    <div className={styles.footer}>
+                        <NeoButton formAction={login} style={{ width: '100%' }}>ログイン</NeoButton>
+                        <div>
                             アカウントをお持ちでないですか？{' '}
-                            <Link href="/signup" className="underline">
+                            <Link href="/signup" className={styles.link}>
                                 新規登録
                             </Link>
                         </div>
-                    </CardFooter>
+                    </div>
                 </form>
-            </Card>
+            </NeoCard>
         </div>
     )
 }

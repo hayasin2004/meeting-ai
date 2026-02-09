@@ -1,0 +1,159 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.titleSection h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: var(--font-head);
+    margin-bottom: 0.5rem;
+}
+
+.titleSection p {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Grids */
+.groupGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.emptyState {
+    background-color: rgba(0, 0, 0, 0.03);
+    border: 2px dashed #ccc;
+    padding: 3rem;
+    text-align: center;
+    color: #666;
+    border-radius: 4px;
+}
+
+/* Group Detail Specifics */
+.detailHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Members List */
+.membersGrid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.memberItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    border: 1px solid var(--ink);
+    background: var(--bg-surface);
+    margin-bottom: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.memberItem:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.memberInfo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: var(--accent-cyan);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.roleBadge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    background-color: #eee;
+    border: 1px solid #ccc;
+    text-transform: capitalize;
+}
+
+/* Tabs */
+.tabsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.tabsList {
+    display: flex;
+    gap: 1rem;
+    border-bottom: var(--border-w) solid var(--ink);
+    padding-bottom: 0.5rem;
+}
+
+.tabButton {
+    background: none;
+    border: none;
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #666;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.tabButtonActive {
+    color: var(--ink);
+}
+
+.tabButtonActive::after {
+    content: '';
+    position: absolute;
+    bottom: -0.6rem;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--accent-purple);
+}
+
+.invitationItem {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    border-bottom: 1px solid #eee;
+    font-size: 0.875rem;
+}
+
+/* Pending Invitations Component overrides */
+.pendingSection {
+    margin-bottom: 2rem;
+}

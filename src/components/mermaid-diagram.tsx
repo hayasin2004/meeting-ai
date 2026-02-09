@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import mermaid from 'mermaid'
 import { useTheme } from 'next-themes'
+import styles from './meeting-widgets.module.css'
 
 interface MermaidDiagramProps {
     code: string
@@ -37,7 +38,7 @@ export function MermaidDiagram({ code }: MermaidDiagramProps) {
                     setSvg(svg)
                 } catch (error) {
                     console.error('Mermaid render error:', error)
-                    setSvg('<div class="text-red-500 text-sm">図解のレンダリングに失敗しました。</div>')
+                    setSvg('<div style="color: red; padding: 1rem;">図解のレンダリングに失敗しました。</div>')
                 }
             }
         }
@@ -48,7 +49,7 @@ export function MermaidDiagram({ code }: MermaidDiagramProps) {
     return (
         <div
             ref={containerRef}
-            className="w-full overflow-x-auto bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-100 dark:border-gray-700 flex justify-center"
+            className={styles.mermaidContainer}
             dangerouslySetInnerHTML={{ __html: svg }}
         />
     )

@@ -1,15 +1,10 @@
 import { getUserGroups, getUserInvitations } from '@/actions/groups';
 import { CreateGroupDialog } from '@/components/create-group-dialog';
-import { PendingInvitations } from '@/components/pending-invitations';
-import {
-    Card,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from '@/components/ui/card';
+import { PendingInvitations } from '@/components/pending-invitations'; // Review this later
+import NeoCard from '@/components/neo/NeoCard';
 import { Users } from 'lucide-react';
 import Link from 'next/link';
+import styles from './groups.module.css';
 
 export default async function GroupsPage() {
     const [groups, invitations] = await Promise.all([
@@ -18,11 +13,11 @@ export default async function GroupsPage() {
     ]);
 
     return (
-        <div className="container mx-auto py-8">
-            <div className="flex justify-between items-center mb-8">
-                <div>
-                    <h1 className="text-3xl font-bold">グループ</h1>
-                    <p className="text-muted-foreground mt-2">
+        <div className={styles.container}>
+            <div className={styles.header}>
+                <div className={styles.titleSection}>
+                    <h1>グループ</h1>
+                    <p>
                         チームと共同作業スペースを管理します。
                     </p>
                 </div>
@@ -30,33 +25,33 @@ export default async function GroupsPage() {
                 <CreateGroupDialog />
             </div>
 
-            <PendingInvitations invitations={invitations} />
+            <div className={styles.pendingSection}>
+                <PendingInvitations invitations={invitations} />
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className={styles.groupGrid}>
                 {groups.map((group) => (
-                    <Link href={`/groups/${group.id}`} key={group.id} className="block group">
-                        <Card className="h-full transition-colors hover:border-primary/50">
-                            <CardHeader>
-                                <CardTitle>{group.name}</CardTitle>
-                                <CardDescription className="line-clamp-2">
+                    <Link href={`/groups/${group.id}`} key={group.id} style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}>
+                        <NeoCard style={{ height: '100%' }}>
+                            <div style={{ marginBottom: '1rem' }}>
+                                <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>{group.name}</h3>
+                                <p style={{ fontSize: '0.875rem', color: '#666', minHeight: '3em', lineHeight: '1.5' }}>
                                     {group.description || '説明文がありません。'}
-                                </CardDescription>
-                            </CardHeader>
-                            <CardFooter className="text-sm text-muted-foreground">
-                                <div className="flex items-center">
-                                    <Users className="mr-2 h-4 w-4" />
-                                    {group._count.members} メンバー
-                                </div>
-                            </CardFooter>
-                        </Card>
+                                </p>
+                            </div>
+                            <div style={{ fontSize: '0.875rem', color: '#888', display: 'flex', alignItems: 'center' }}>
+                                <Users size={16} style={{ marginRight: '0.5rem' }} />
+                                {group._count.members} メンバー
+                            </div>
+                        </NeoCard>
                     </Link>
                 ))}
 
                 {groups.length === 0 && (
-                    <div className="col-span-full text-center py-12 bg-muted/30 rounded-lg border border-dashed">
-                        <Users className="mx-auto h-12 w-12 text-muted-foreground/50" />
-                        <h3 className="mt-4 text-lg font-semibold">グループがありません</h3>
-                        <p className="text-muted-foreground">
+                    <div className={styles.emptyState} style={{ gridColumn: '1 / -1' }}>
+                        <Users size={48} style={{ margin: '0 auto', opacity: 0.5, marginBottom: '1rem' }} />
+                        <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>グループがありません</h3>
+                        <p>
                             最初のグループを作成して共同作業を始めましょう。
                         </p>
                     </div>

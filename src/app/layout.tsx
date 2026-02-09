@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { ThemeStyleScript } from "@/components/theme-style-script";
 
-const inter = Inter({ subsets: ["latin"] });
+import { SidebarLayoutShell } from "@/components/sidebar-layout-shell";
 
 export const metadata: Metadata = {
   title: "Meeting AI - AI参加者と会議を自動化",
@@ -17,17 +14,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja" className="dark" suppressHydrationWarning>
-      <body className={inter.className} suppressHydrationWarning>
-        <ThemeStyleScript />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+    <html lang="ja">
+      <body>
+        <SidebarLayoutShell>
           {children}
-        </ThemeProvider>
+        </SidebarLayoutShell>
       </body>
     </html>
   );

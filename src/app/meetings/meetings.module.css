@@ -1,0 +1,252 @@
+.container {
+    max-width: 1600px;
+    /* Wider for 2-col layout */
+    margin: 0 auto;
+    padding: 1.5rem;
+    height: calc(100vh - 80px);
+    /* Fill screen minus header */
+    display: flex;
+    gap: 1.5rem;
+    overflow: hidden;
+    /* Prevent body scroll, handle internally */
+}
+
+/* Sidebar (Left) */
+.sidebar {
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex-shrink: 0;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+    /* Dotted Background for Sidebar area */
+    background-image: radial-gradient(var(--ink) 1px, transparent 1px);
+    background-size: 20px 20px;
+    padding: 1.5rem;
+    border-right: 2px solid var(--ink);
+    /* Explicit separation */
+    height: 100%;
+}
+
+/* Main Content (Right - Chat) */
+.mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 1);
+    border-radius: 0;
+    overflow: hidden;
+}
+
+/* Header within Sidebar */
+.sidebarHeader {
+    background-color: transparent;
+    /* Remove white box if we want elements to float on dots, OR keep white box style */
+    /* Let's keep it clean but maybe less boxy if we want "pop" individual elements */
+    /* Actually, the image shows "Workspace / Live Room" as text on dots. */
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    margin-bottom: 2rem;
+}
+
+.meetingMeta {
+    margin-bottom: 1rem;
+}
+
+.statusLive {
+    display: inline-flex;
+    align-items: center;
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 0.25rem 0.5rem;
+    font-weight: 700;
+    font-size: 0.75rem;
+    border: 1px solid #166534;
+    margin-bottom: 0.5rem;
+}
+
+.statusLiveDot {
+    width: 6px;
+    height: 6px;
+    background-color: #16a34a;
+    border-radius: 50%;
+    margin-right: 4px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.meetingTitle {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+.meetingDate {
+    font-size: 0.75rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* List Styles */
+.sectionTitle {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.listItem {
+    background-color: #fff;
+    border: 2px solid var(--ink);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 1);
+    transition: transform 0.1s;
+}
+
+.listItem:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 1);
+}
+
+.participantItem {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 0;
+    /* Square for Neo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    border: 2px solid var(--ink);
+    font-size: 1.25rem;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Chat Area Styles */
+.chatHeader {
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid var(--ink);
+    background-color: #f9f9f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chatTitle {
+    font-weight: 700;
+    font-size: 1.125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.chatWindow {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    background-image: radial-gradient(#ddd 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Create Meeting Page */
+.createContainer {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.createCard {
+    padding: 2rem;
+}
+
+.formGroup {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.label {
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--ink);
+    text-transform: uppercase;
+}
+
+.input,
+.textarea,
+.select {
+    width: 100%;
+    padding: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    transition: all 0.2s;
+    background-color: #fff;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+    outline: none;
+    box-shadow: 4px 4px 0 var(--accent-purple);
+    border-color: var(--accent-purple);
+}
+
+.textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.formFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 2px solid #f3f4f6;
+}

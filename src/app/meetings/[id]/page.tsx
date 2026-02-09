@@ -3,12 +3,12 @@ import { getCurrentUserForPresence } from '@/app/meetings/user-actions'
 import { PresenceIndicator } from '@/components/presence-indicator'
 import { StreamingDiscussionView } from '@/components/streaming-discussion-view'
 import { VerificationResult } from '@/components/discussion-viewer'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { ThemeToggle } from '@/components/theme-toggle'
+import NeoButton from '@/components/neo/NeoButton'
+import NeoCard from '@/components/neo/NeoCard'
 import { notFound } from 'next/navigation'
-import { Calendar, MapPin, Users, List, Trash2, Plus } from 'lucide-react'
+import { Calendar, MapPin, Users, List, Trash2, Plus, ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
+import styles from '../meetings.module.css'
 
 export default async function MeetingDetailsPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params
@@ -20,7 +20,6 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
 
     const deleteMeetingWithId = deleteMeeting.bind(null, meeting.id)
     const addAgendaItemWithId = addAgendaItem.bind(null, meeting.id)
-
     const addParticipantWithId = addParticipant.bind(null, meeting.id)
 
     const latestResult = meeting.results.length > 0 ? meeting.results[meeting.results.length - 1] : null
@@ -31,192 +30,164 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
     const visuals = latestResult?.visuals as { mermaidCode?: string, imageUrl?: string, imagePrompt?: string } | null
     const presentation = latestResult?.presentation as { slides: [] } | null
 
-    // Meeting createdAt is available from schema
-    const meetingDate = meeting.createdAt ? new Date(meeting.createdAt).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '日付不明'
-
     const currentUser = await getCurrentUserForPresence()
-
-    // Check if current user is the owner of the meeting
-    // meeting object should have userId field (author)
-    // We assume meeting has userId field or we might need to fetch it if getMeeting limits fields
     const isOwner = currentUser && (meeting as any).userId === currentUser.id;
 
+    const isLive = meeting.status === 'live' || meeting.status === 'in_progress'
+
     return (
-        <div className="container mx-auto py-10 space-y-8 max-w-5xl">
-            {/* Meeting Header */}
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-8">
-                <div className="flex justify-between items-start mb-6">
-                    <div className="space-y-4">
-                        <div className="flex items-center gap-3">
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 capitalize">
-                                {meeting.format === 'brainstorming' ? 'ブレインストーミング' :
-                                    meeting.format === 'debate' ? 'ディベート' :
-                                        meeting.format === 'interview' ? 'インタビュー' :
-                                            meeting.format === 'feedback' ? 'フィードバック' :
-                                                meeting.format}
-                            </span>
-                            <span className="flex items-center text-sm text-gray-500 dark:text-gray-400 gap-1">
-                                <Calendar className="w-4 h-4" />
-                                {meetingDate}
-                            </span>
+        <div className={styles.container}>
+            {/* Sidebar (Left) */}
+            <div className={styles.sidebar}>
+                <div className={styles.sidebarHeader}>
+                    <div className={styles.meetingMeta}>
+                        <Link href="/" style={{ fontSize: '0.75rem', color: '#666', display: 'flex', alignItems: 'center', marginBottom: '1rem' }}>
+                            <ArrowLeft size={12} style={{ marginRight: '4px' }} /> Dashboard
+                        </Link>
+                        {isLive && (
+                            <div className={styles.statusLive}>
+                                <div className={styles.statusLiveDot} />
+                                LIVE ROOM
+                            </div>
+                        )}
+                        <h1 className={styles.meetingTitle}>{meeting.title}</h1>
+                        <div className={styles.meetingDate}>
+                            <Calendar size={14} /> {new Date(meeting.createdAt).toLocaleDateString()}
                         </div>
-                        <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100">{meeting.title}</h1>
-                        <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl">{meeting.description || '説明なし'}</p>
                     </div>
-                    <div className="flex items-center gap-2">
+                </div>
+
+                {/* Agents Section */}
+                <div>
+                    <div className={styles.sectionTitle}>
+                        <span>Agents</span>
+                        <span className={styles.count}>{meeting.participants.length}</span>
+                    </div>
+                    {meeting.participants.length === 0 ? (
+                        <p style={{ color: '#888', fontStyle: 'italic', fontSize: '0.875rem' }}>No agents added.</p>
+                    ) : (
+                        <ul className={styles.list}>
+                            {meeting.participants.map((participant: { id: string; name: string; role: string }) => (
+                                <li key={participant.id} className={styles.listItem}>
+                                    <div className={styles.participantItem}>
+                                        <div className={styles.avatar} style={{ backgroundColor: getColorForPersona(participant.name) }}>
+                                            {participant.name.charAt(0)}
+                                        </div>
+                                        <div>
+                                            <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{participant.name}</div>
+                                            <div style={{ fontSize: '0.75rem', color: '#666' }}>{participant.role}</div>
+                                        </div>
+                                    </div>
+                                    {isOwner && (
+                                        <form action={deleteParticipant.bind(null, participant.id, meeting.id)}>
+                                            <button type="submit" style={{ opacity: 0.5, cursor: 'pointer', border: 'none', background: 'none' }}>
+                                                <Trash2 size={14} />
+                                            </button>
+                                        </form>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                    {isOwner && (
+                        <form action={addParticipantWithId} style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                            <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                <input name="name" placeholder="Name" required className={styles.input} style={{ width: '40%', fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
+                                <input name="role" placeholder="Role (e.g. Critical)" required className={styles.input} style={{ flex: 1, fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
+                            </div>
+                            <NeoButton type="submit" size="md" variant="primary" style={{ width: '100%', justifyContent: 'center' }}>
+                                <Plus size={16} style={{ marginRight: '8px' }} /> Add Agent
+                            </NeoButton>
+                        </form>
+                    )}
+                </div>
+
+                {/* Agenda Section */}
+                <div>
+                    <div className={styles.sectionTitle}>
+                        <span>Topic / Agenda</span>
+                    </div>
+                    {/* Floating List Items instead of Card for Pop Look? Or NeoCard? Let's use NeoCard but transparent or white */}
+                    <NeoCard style={{ padding: '1rem', border: '2px solid black', boxShadow: '4px 4px 0 black' }}>
+                        <ul className={styles.list}>
+                            {meeting.agendaItems.map((item: { id: string; content: string }) => (
+                                <li key={item.id} style={{ fontSize: '1rem', fontWeight: 700, display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px dashed #ccc' }}>
+                                    {item.content}
+                                    {isOwner && (
+                                        <form action={deleteAgendaItem.bind(null, item.id, meeting.id)}>
+                                            <button type="submit" style={{ opacity: 0.5, cursor: 'pointer', border: 'none', background: 'none' }}>
+                                                <Trash2 size={16} />
+                                            </button>
+                                        </form>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                        {isOwner && (
+                            <form action={addAgendaItemWithId} style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem' }}>
+                                <input name="content" placeholder="Add topic..." required className={styles.input} style={{ flex: 1, fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
+                                <NeoButton type="submit" size="sm" style={{ padding: '0 0.75rem' }}><Plus size={16} /></NeoButton>
+                            </form>
+                        )}
+                    </NeoCard>
+                </div>
+            </div>
+
+            {/* Main Content (Chat) */}
+            <div className={styles.mainContent}>
+                <div className={styles.chatHeader}>
+                    <div className={styles.chatTitle}>
+                        TOPIC: {meeting.agendaItems[0]?.content || 'General Discussion'}
+                    </div>
+                    <div className={styles.headerActions}>
                         {currentUser && (
                             <PresenceIndicator
                                 meetingId={meeting.id}
                                 currentUser={currentUser}
                             />
                         )}
-                        <ThemeToggle />
-                        <form action={deleteMeetingWithId}>
-                            <Button variant="ghost" size="icon" className="text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20">
-                                <Trash2 className="w-5 h-5" />
-                            </Button>
-                        </form>
+                        {/* Only show delete if strictly needed, or maybe move to settings to cleaner UI */}
+                        {isOwner && (
+                            <form action={deleteMeetingWithId}>
+                                <NeoButton variant="destructive" size="sm" style={{ padding: '0.5rem' }}>
+                                    <Trash2 size={16} />
+                                </NeoButton>
+                            </form>
+                        )}
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 pt-6 border-t border-gray-100 dark:border-gray-700">
-                    <div className="flex items-start gap-3 text-sm">
-                        <MapPin className="w-5 h-5 text-gray-400 mt-0.5" />
-                        <div>
-                            <span className="font-semibold block text-gray-700 dark:text-gray-300">場所</span>
-                            <span className="text-gray-600 dark:text-gray-400">オンライン / 仮想会議室</span>
-                        </div>
-                    </div>
-                    <div className="flex items-start gap-3 text-sm">
-                        <Users className="w-5 h-5 text-gray-400 mt-0.5" />
-                        <div>
-                            <span className="font-semibold block text-gray-700 dark:text-gray-300">主催者 (ファシリテーター)</span>
-                            <span className="text-gray-600 dark:text-gray-400">あなた (AIアシスタント)</span>
-                        </div>
-                    </div>
+                <div className={styles.chatWindow}>
+                    <StreamingDiscussionView
+                        meetingId={meeting.id}
+                        initialResult={latestResult ? {
+                            content: latestResult.content,
+                            verification: latestResult.verification as unknown as VerificationResult,
+                            visuals: visuals,
+                            presentation: presentation,
+                            multiModelResults: latestResult.multiModelResults
+                        } : null}
+                        context={{
+                            title: meeting.title,
+                            format: meeting.format,
+                            agendaItems: meeting.agendaItems,
+                            participants: meeting.participants
+                        }}
+                        generateVisualsAction={generateVisualsWithId}
+                        generatePresentationAction={generatePresentationWithId}
+                        generateConsensusAction={generateConsensusWithId}
+                        isOwner={!!isOwner}
+                    />
                 </div>
             </div>
-
-            {/* Agenda & Participants Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card className="h-full flex flex-col">
-                    <CardHeader className="pb-3">
-                        <div className="flex items-center gap-2">
-                            <div className="p-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-lg">
-                                <List className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-                            </div>
-                            <div>
-                                <CardTitle className="text-lg">議題アイテム</CardTitle>
-                                <CardDescription>議論するトピック</CardDescription>
-                            </div>
-                        </div>
-                    </CardHeader>
-                    <CardContent className="flex-1 flex flex-col gap-4">
-                        <div className="flex-1 space-y-2">
-                            {meeting.agendaItems.length === 0 ? (
-                                <p className="text-sm text-gray-500 italic py-4 text-center">議題アイテムはまだありません。</p>
-                            ) : (
-                                <ul className="space-y-2">
-                                    {meeting.agendaItems.map((item: { id: string; content: string }) => (
-                                        <li key={item.id} className="flex justify-between items-start p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-colors">
-                                            <span className="text-sm font-medium pt-1">{item.content}</span>
-                                            <form action={deleteAgendaItem.bind(null, item.id, meeting.id)}>
-                                                <Button variant="ghost" size="icon" className="h-6 w-6 text-gray-400 hover:text-red-500">
-                                                    <Trash2 className="w-3 h-3" />
-                                                </Button>
-                                            </form>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </div>
-                        <form action={addAgendaItemWithId} className="flex gap-2 pt-2">
-                            <Input name="content" placeholder="新しい議題を追加..." required className="bg-white dark:bg-gray-900" />
-                            <Button type="submit" size="sm" className="shrink-0">
-                                <Plus className="w-4 h-4 mr-1" /> 追加
-                            </Button>
-                        </form>
-                    </CardContent>
-                </Card>
-
-                <Card className="h-full flex flex-col">
-                    <CardHeader className="pb-3">
-                        <div className="flex items-center gap-2">
-                            <div className="p-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg">
-                                <Users className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                            </div>
-                            <div>
-                                <CardTitle className="text-lg">AI参加者</CardTitle>
-                                <CardDescription>議論に参加するペルソナ</CardDescription>
-                            </div>
-                        </div>
-                    </CardHeader>
-                    <CardContent className="flex-1 flex flex-col gap-4">
-                        <div className="flex-1 space-y-2">
-                            {meeting.participants.length === 0 ? (
-                                <p className="text-sm text-gray-500 italic py-4 text-center">参加者が設定されていません。</p>
-                            ) : (
-                                <ul className="space-y-2">
-                                    {meeting.participants.map((participant: { id: string; name: string; role: string }) => (
-                                        <li key={participant.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-colors">
-                                            <div className="flex items-center gap-3">
-                                                <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                                                    {participant.name.charAt(0)}
-                                                </div>
-                                                <div>
-                                                    <div className="font-medium text-sm">{participant.name}</div>
-                                                    <div className="text-xs text-gray-500">{participant.role}</div>
-                                                </div>
-                                            </div>
-                                            <form action={deleteParticipant.bind(null, participant.id, meeting.id)}>
-                                                <Button variant="ghost" size="icon" className="h-6 w-6 text-gray-400 hover:text-red-500">
-                                                    <Trash2 className="w-3 h-3" />
-                                                </Button>
-                                            </form>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </div>
-
-                        <form action={addParticipantWithId} className="space-y-3 pt-2">
-                            <div className="grid grid-cols-[1fr,1fr,auto] gap-2">
-                                <div className="space-y-1">
-                                    <Input id="name" name="name" placeholder="名前" required className="h-9 bg-white dark:bg-gray-900" />
-                                </div>
-                                <div className="space-y-1">
-                                    <Input id="role" name="role" placeholder="役割" required className="h-9 bg-white dark:bg-gray-900" />
-                                </div>
-                                <Button type="submit" size="sm" className="h-9 px-3">
-                                    <Plus className="w-4 h-4" />
-                                </Button>
-                            </div>
-                        </form>
-                    </CardContent>
-                </Card>
-            </div>
-
-            {/* Discussion Section */}
-            <StreamingDiscussionView
-                meetingId={meeting.id}
-                initialResult={latestResult ? {
-                    content: latestResult.content,
-                    verification: latestResult.verification as unknown as VerificationResult,
-                    visuals: visuals,
-                    presentation: presentation,
-                    multiModelResults: latestResult.multiModelResults
-                } : null}
-                context={{
-                    title: meeting.title,
-                    format: meeting.format,
-                    agendaItems: meeting.agendaItems,
-                    participants: meeting.participants
-                }}
-                generateVisualsAction={generateVisualsWithId}
-                generatePresentationAction={generatePresentationWithId}
-                generateConsensusAction={generateConsensusWithId}
-                isOwner={!!isOwner}
-            />
         </div>
     )
+}
+
+function getColorForPersona(name: string) {
+    const n = name.toLowerCase();
+    if (n.includes('leo') || n.includes('lion')) return '#fde047'; // Yellow
+    if (n.includes('owl') || n.includes('logic')) return '#0ea5e9'; // Blue
+    if (n.includes('uni') || n.includes('creative')) return '#c084fc'; // Purple
+    return '#f3f4f6'; // Gray
 }

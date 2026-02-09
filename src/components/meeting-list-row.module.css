@@ -1,0 +1,157 @@
+.rowLink {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    /* Date | Content | Status */
+    gap: 1.5rem;
+    padding: 1rem;
+    background-color: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 1);
+    transition: transform 0.1s, box-shadow 0.1s;
+    align-items: center;
+}
+
+.row:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px rgba(0, 0, 0, 1);
+}
+
+.row:active {
+    transform: translate(0, 0);
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 1);
+}
+
+/* Date Box */
+.dateCol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dateBox {
+    background-color: var(--ink);
+    /* Black bg */
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 4px;
+    /* Slightly rounded or sharp? */
+}
+
+.month {
+    font-size: 0.6rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.day {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Info Column */
+.infoCol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow: hidden;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--ink);
+}
+
+.metaRow {
+    color: #666;
+    font-size: 0.875rem;
+}
+
+.participants {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+/* Status Column */
+.statusCol {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 80px;
+}
+
+.liveBadge {
+    display: flex;
+    align-items: center;
+    background-color: #dcfce7;
+    /* Greenish bg handled by Neo? No, custom here for strict match */
+    color: #166534;
+    /* Dark green text */
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border: 1px solid #166534;
+}
+
+.liveDot {
+    width: 8px;
+    height: 8px;
+    background-color: #16a34a;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse-live 1.5s infinite;
+}
+
+.doneBadge {
+    background-color: #fff;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    /* Rounded pill */
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+@keyframes pulse-live {
+    0% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+    }
+}

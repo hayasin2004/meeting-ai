@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect } from 'react'
 
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Sparkles, Loader2, LayoutTemplate, Presentation } from 'lucide-react'
+import { Sparkles, Loader2, LayoutTemplate, Presentation, Image as ImageIcon, X } from 'lucide-react'
+import NeoButton from '@/components/neo/NeoButton'
+import NeoCard from '@/components/neo/NeoCard'
 import { DiscussionViewer, VerificationResult } from '@/components/discussion-viewer'
 import { saveDiscussionResult } from '@/app/meetings/actions'
 import { toast } from 'sonner'
@@ -13,9 +13,9 @@ import { SlideViewer } from '@/components/slide-viewer'
 import { ConsensusViewer } from '@/components/consensus-viewer'
 import { MermaidDiagram } from '@/components/mermaid-diagram'
 import { CopyButton } from '@/components/copy-button'
-import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog"
-import { Image, ImageIcon } from 'lucide-react'
+import { NeoDialog, NeoDialogContent, NeoDialogTrigger } from '@/components/neo/NeoDialog'
 import { createClient } from '@/lib/supabase/client'
+import styles from './meeting-widgets.module.css'
 
 // types
 interface MeetingContext {
@@ -65,8 +65,6 @@ export function StreamingDiscussionView({
         // However, if the owner refreshes the page during streaming, they lose state.
         // Persistence of streaming state is complex, so we assume single session for now.
 
-
-
         const channel = supabase.channel(`meeting-stream:${meetingId}`)
 
         const subscription = channel
@@ -113,8 +111,8 @@ export function StreamingDiscussionView({
         4. STAY IN CHARACTER. Do NOT refer to this as a "test", "simulation", or "AI generation". Treat it as a real meeting.
         5. The conversation MUST be in Japanese.
         6. Each object must have:
-           - "speaker": Name of the participant.
-           - "content": Their speech text.
+        - "speaker": Name of the participant.
+        - "content": Their speech text.
         
         Example:
         [
@@ -199,11 +197,11 @@ export function StreamingDiscussionView({
     const hasContent = displayContent.length > 0
 
     return (
-        <div className="space-y-4">
-            <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                    <Sparkles className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">ディスカッション</h2>
+        <div className={styles.streamingContainer}>
+            <div className={styles.streamingHeader}>
+                <div className={styles.streamingTitleGroup}>
+                    <Sparkles size={24} color="#9333ea" />
+                    <h2 className={styles.streamingTitle}>ディスカッション</h2>
                 </div>
                 {/* DEBUG SECTION */}
 
@@ -214,31 +212,28 @@ export function StreamingDiscussionView({
 
             {!hasContent && !isLoading ? (
                 /* Empty State */
-                <Card className="border-dashed">
-                    <CardContent className="flex flex-col items-center justify-center py-16 text-center space-y-4">
-                        <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-full">
-                            <Sparkles className="w-8 h-8 text-gray-400" />
-                        </div>
-                        <div className="space-y-1">
-                            <h3 className="font-semibold text-lg">ディスカッションを開始</h3>
-                            <p className="text-sm text-gray-500 max-w-sm">
-                                議題と参加者を設定して、AIによる議論シミュレーションを開始しましょう。
-                            </p>
-                        </div>
-                        <Button
-                            size="lg"
-                            className="mt-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md"
-                            onClick={handleStart}
-                        >
-                            <Sparkles className="w-4 h-4 mr-2" />
-                            議論を開始する
-                        </Button>
-
-                    </CardContent>
-                </Card>
+                <div className={styles.emptyStateCard}>
+                    <div className={styles.emptyStateIcon}>
+                        <Sparkles size={32} />
+                    </div>
+                    <div className={styles.emptyStateText}>
+                        <h3 className={styles.emptyStateTitle}>ディスカッションを開始</h3>
+                        <p className={styles.emptyStateDescription}>
+                            議題と参加者を設定して、AIによる議論シミュレーションを開始しましょう。
+                        </p>
+                    </div>
+                    <NeoButton
+                        size="lg"
+                        variant="primary"
+                        onClick={handleStart}
+                    >
+                        <Sparkles size={16} style={{ marginRight: '8px' }} />
+                        議論を開始する
+                    </NeoButton>
+                </div>
             ) : (
                 /* Content State (Streaming or Static) */
-                <div className="space-y-6">
+                <div className={styles.streamingContainer}>
                     <DiscussionViewer
                         content={displayContent}
                         verification={!isStreaming && initialResult ? initialResult.verification : null}
@@ -246,33 +241,33 @@ export function StreamingDiscussionView({
 
                     {/* Action Buttons (Only show when NOT streaming and we have result) */}
                     {!isStreaming && initialResult && (
-                        <div className="flex justify-center pt-4 gap-4 flex-wrap">
-                            <Button variant="outline" size="lg" className="gap-2" onClick={handleStart}>
-                                <Sparkles className="w-4 h-4" />
+                        <div className={styles.actionButtons}>
+                            <NeoButton variant="outline" size="md" onClick={handleStart}>
+                                <Sparkles size={16} style={{ marginRight: '8px' }} />
                                 再生成する
-                            </Button>
+                            </NeoButton>
                             {generateVisualsAction && (
                                 <form action={generateVisualsAction}>
-                                    <Button variant="default" size="lg" className="gap-2 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white">
-                                        <LayoutTemplate className="w-4 h-4" />
+                                    <NeoButton variant="primary" size="md">
+                                        <LayoutTemplate size={16} style={{ marginRight: '8px' }} />
                                         資料・図解を生成
-                                    </Button>
+                                    </NeoButton>
                                 </form>
                             )}
                             {generatePresentationAction && (
                                 <form action={generatePresentationAction}>
-                                    <Button variant="outline" size="lg" className="gap-2 border-indigo-200 hover:bg-indigo-50 dark:border-indigo-800 dark:hover:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300">
-                                        <Presentation className="w-4 h-4" />
+                                    <NeoButton variant="secondary" size="md">
+                                        <Presentation size={16} style={{ marginRight: '8px' }} />
                                         スライド生成
-                                    </Button>
+                                    </NeoButton>
                                 </form>
                             )}
                             {generateConsensusAction && (
                                 <form action={generateConsensusAction}>
-                                    <Button variant="outline" size="lg" className="gap-2 border-purple-200 hover:bg-purple-50 dark:border-purple-800 dark:hover:bg-purple-900/20 text-purple-700 dark:text-purple-300">
-                                        <Sparkles className="w-4 h-4" />
+                                    <NeoButton variant="outline" size="md">
+                                        <Sparkles size={16} style={{ marginRight: '8px' }} />
                                         他モデルと合意形成
-                                    </Button>
+                                    </NeoButton>
                                 </form>
                             )}
                         </div>
@@ -282,58 +277,57 @@ export function StreamingDiscussionView({
 
                     {/* Show visual/presentation/consensus results only if static and present */}
                     {!isStreaming && initialResult && initialResult.presentation && (
-                        <div className="mt-8 mb-4">
-                            <Dialog>
-                                <DialogTrigger asChild>
-                                    <div className="bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 p-8 rounded-xl cursor-pointer hover:shadow-xl transition-all group relative overflow-hidden">
-                                        <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
-                                        <div className="relative z-10 flex flex-col items-center justify-center text-white space-y-3">
-                                            <Presentation className="w-12 h-12 text-white/80 group-hover:scale-110 transition-transform duration-300" />
-                                            <div className="text-xl font-bold">プレゼンテーションを表示</div>
-                                            <p className="text-white/60 text-sm">クリックしてフルスクリーンで表示</p>
+                        <div style={{ marginTop: '2rem', marginBottom: '1rem' }}>
+                            <NeoDialog>
+                                <NeoDialogTrigger asChild>
+                                    <button className={styles.presentationTrigger}>
+                                        <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.2)', transition: 'background-color 0.3s' }} />
+                                        <div style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
+                                            <Presentation size={48} color="rgba(255,255,255,0.8)" />
+                                            <div className={styles.presentationTriggerTitle}>プレゼンテーションを表示</div>
+                                            <p className={styles.presentationTriggerSubtitle}>クリックしてフルスクリーンで表示</p>
                                         </div>
-                                    </div>
-                                </DialogTrigger>
-                                <DialogContent className="max-w-5xl w-full bg-transparent border-none p-0 shadow-none">
-                                    <DialogTitle className="sr-only">プレゼンテーションスライド</DialogTitle>
-                                    <div className="w-full">
+                                    </button>
+                                </NeoDialogTrigger>
+                                <NeoDialogContent title="プレゼンテーションスライド" className={styles.dialogContent}>
+                                    <div style={{ width: '100%', height: '100%' }}>
                                         <SlideViewer slides={initialResult.presentation.slides} />
                                     </div>
-                                </DialogContent>
-                            </Dialog>
+                                </NeoDialogContent>
+                            </NeoDialog>
                         </div>
                     )}
 
                     {!isStreaming && initialResult && initialResult.visuals && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <div className={styles.visualsGrid}>
                             {initialResult.visuals.mermaidCode && (
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="flex items-center gap-2 text-lg">
-                                            <LayoutTemplate className="w-5 h-5 text-indigo-500" />
-                                            構造図解
-                                        </CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <MermaidDiagram code={initialResult.visuals.mermaidCode} />
-                                    </CardContent>
-                                </Card>
+                                <NeoCard>
+                                    <div className={styles.neoCardHeader}>
+                                        <div className={styles.neoCardIcon}>
+                                            <LayoutTemplate size={20} color="#6366f1" />
+                                        </div>
+                                        <div className={styles.neoCardTitleGroup}>
+                                            <div className={styles.neoCardTitle}>構造図解</div>
+                                        </div>
+                                    </div>
+                                    <MermaidDiagram code={initialResult.visuals.mermaidCode} />
+                                </NeoCard>
                             )}
                             {initialResult.visuals.imageUrl && (
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="flex items-center gap-2 text-lg">
-                                            <ImageIcon className="w-5 h-5 text-pink-500" />
-                                            コンセプトイメージ
-                                        </CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <div className="relative aspect-square rounded-lg overflow-hidden border border-gray-100">
-                                            <img src={initialResult.visuals.imageUrl} alt="Meeting Concept" className="object-cover w-full h-full" />
+                                <NeoCard>
+                                    <div className={styles.neoCardHeader}>
+                                        <div className={styles.neoCardIcon}>
+                                            <ImageIcon size={20} color="#ec4899" />
                                         </div>
-                                        <p className="text-xs text-gray-400 mt-2 italic">{initialResult.visuals.imagePrompt}</p>
-                                    </CardContent>
-                                </Card>
+                                        <div className={styles.neoCardTitleGroup}>
+                                            <div className={styles.neoCardTitle}>コンセプトイメージ</div>
+                                        </div>
+                                    </div>
+                                    <div className={styles.visualImageContainer}>
+                                        <img src={initialResult.visuals.imageUrl} alt="Meeting Concept" className={styles.visualImage} />
+                                    </div>
+                                    <p className={styles.visualPrompt}>{initialResult.visuals.imagePrompt}</p>
+                                </NeoCard>
                             )}
                         </div>
                     )}

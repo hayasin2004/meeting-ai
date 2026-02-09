@@ -1,20 +1,11 @@
 'use client';
 
 import { inviteUser } from '@/actions/groups';
-import { Button } from '@/components/ui/button';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import NeoButton from '@/components/neo/NeoButton';
+import { NeoDialog, NeoDialogContent, NeoDialogTrigger } from '@/components/neo/NeoDialog';
 import { UserPlus } from 'lucide-react';
 import { useState, useTransition } from 'react';
+import styles from './dialogs.module.css';
 
 export function InviteMemberDialog({ groupId }: { groupId: string }) {
     const [open, setOpen] = useState(false);
@@ -48,50 +39,51 @@ export function InviteMemberDialog({ groupId }: { groupId: string }) {
     };
 
     return (
-        <Dialog open={open} onOpenChange={handleOpenChange}>
-            <DialogTrigger asChild>
-                <Button>
-                    <UserPlus className="mr-2 h-4 w-4" />
+        <NeoDialog open={open} onOpenChange={handleOpenChange}>
+            <NeoDialogTrigger asChild>
+                <NeoButton variant="secondary" size="sm">
+                    <UserPlus size={16} style={{ marginRight: '0.5rem' }} />
                     メンバーを招待
-                </Button>
-            </DialogTrigger>
-            <DialogContent>
-                <DialogHeader>
-                    <DialogTitle>メンバーを招待</DialogTitle>
-                    <DialogDescription>
-                        このグループに参加するための招待をメールで送信します。
-                    </DialogDescription>
-                </DialogHeader>
-
+                </NeoButton>
+            </NeoDialogTrigger>
+            <NeoDialogContent title="メンバーを招待" className="sm:max-w-[500px]">
                 {inviteUrl ? (
-                    <div className="grid gap-4 py-4">
-                        <div className="flex items-center gap-2 p-4 bg-muted rounded-lg break-all">
-                            <p className="text-sm font-mono">{inviteUrl}</p>
+                    <div style={{ padding: '1rem 0' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '1rem', background: '#f4f4f5', marginBottom: '1rem', wordBreak: 'break-all', borderRadius: '4px', border: '1px solid #e5e7eb' }}>
+                            <p style={{ fontFamily: 'monospace', fontSize: '0.875rem' }}>{inviteUrl}</p>
                         </div>
-                        <p className="text-sm text-muted-foreground">
+                        <p style={{ fontSize: '0.875rem', color: '#666', marginBottom: '1rem' }}>
                             このリンクをユーザーに共有してグループに参加させてください。
                         </p>
-                        <Button onClick={handleCopy} variant="secondary" className="w-full">
+                        <NeoButton onClick={handleCopy} variant="secondary" style={{ width: '100%' }}>
                             リンクをコピー
-                        </Button>
+                        </NeoButton>
                     </div>
                 ) : (
-                    <form action={onSubmit}>
-                        <input type="hidden" name="groupId" value={groupId} />
-                        <div className="grid gap-4 py-4">
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">メールアドレス</Label>
-                                <Input id="email" name="email" type="email" placeholder="colleague@example.com" required />
-                            </div>
+                    <form action={onSubmit} className={styles.form}>
+                        <div style={{ marginBottom: '1rem', fontSize: '0.875rem', color: '#666' }}>
+                            このグループに参加するための招待をメールで送信します。
                         </div>
-                        <DialogFooter>
-                            <Button type="submit" disabled={isPending}>
+                        <input type="hidden" name="groupId" value={groupId} />
+                        <div className={styles.inputGroup}>
+                            <label htmlFor="email" className={styles.label} style={{ textAlign: 'left' }}>メールアドレス</label>
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                placeholder="colleague@example.com"
+                                required
+                                className={styles.input}
+                            />
+                        </div>
+                        <div className={styles.footer}>
+                            <NeoButton type="submit" disabled={isPending}>
                                 {isPending ? 'リンク生成中...' : '招待リンクを生成'}
-                            </Button>
-                        </DialogFooter>
+                            </NeoButton>
+                        </div>
                     </form>
                 )}
-            </DialogContent>
-        </Dialog>
+            </NeoDialogContent>
+        </NeoDialog>
     );
 }

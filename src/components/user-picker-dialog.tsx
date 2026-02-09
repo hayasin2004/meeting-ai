@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-
+import { NeoDialog, NeoDialogContent, NeoDialogTrigger } from '@/components/neo/NeoDialog'
+import NeoButton from '@/components/neo/NeoButton'
+import styles from './dialogs.module.css'
 
 interface User {
     id: string
@@ -22,37 +22,32 @@ export function UserPickerDialog({ users, onSelect }: UserPickerDialogProps) {
     const [open, setOpen] = useState(false)
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-                <Button variant="secondary" size="sm">新規メッセージ</Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px]">
-                <DialogHeader>
-                    <DialogTitle>新規メッセージ</DialogTitle>
-                </DialogHeader>
-                <div className="h-[300px] overflow-auto border rounded-md p-2">
-                    <div className="space-y-2">
+        <NeoDialog open={open} onOpenChange={setOpen}>
+            <NeoDialogTrigger asChild>
+                <NeoButton variant="secondary" size="sm">新規メッセージ</NeoButton>
+            </NeoDialogTrigger>
+            <NeoDialogContent title="新規メッセージ" className="sm:max-w-[425px]">
+                <div className={styles.userList}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                         {users.map((user) => (
                             <div
                                 key={user.id}
-                                className="flex items-center gap-3 p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg cursor-pointer transition-colors"
+                                className={styles.userItem}
                                 onClick={() => {
                                     onSelect(user)
                                     setOpen(false)
                                 }}
                             >
-                                <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden shrink-0">
+                                <div className={styles.userAvatar}>
                                     {user.avatarUrl ? (
-                                        <img src={user.avatarUrl} alt={user.name || 'User'} className="w-full h-full object-cover" />
+                                        <img src={user.avatarUrl} alt={user.name || 'User'} />
                                     ) : (
-                                        <div className="flex items-center justify-center h-full text-gray-500 font-bold">
-                                            {user.name?.[0] || 'U'}
-                                        </div>
+                                        <span>{user.name?.[0] || 'U'}</span>
                                     )}
                                 </div>
-                                <div className="flex-1">
-                                    <p className="font-medium text-sm">{user.name || '不明なユーザー'}</p>
-                                    <p className="text-xs text-muted-foreground">
+                                <div className={styles.userInfo}>
+                                    <p className={styles.userName}>{user.name || '不明なユーザー'}</p>
+                                    <p className={styles.userRole}>
                                         {user.role === 'PRESIDENT' ? '社長' :
                                             user.role === 'MANAGER' ? '部長' :
                                                 user.role === 'EMPLOYEE' ? '平社員' :
@@ -65,7 +60,7 @@ export function UserPickerDialog({ users, onSelect }: UserPickerDialogProps) {
                         ))}
                     </div>
                 </div>
-            </DialogContent>
-        </Dialog>
+            </NeoDialogContent>
+        </NeoDialog>
     )
 }
