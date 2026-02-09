@@ -23,7 +23,7 @@ export function DismissibleError({ error }: { error: string }) {
             <button
                 onClick={() => setIsVisible(false)}
                 className="absolute top-2 right-2 text-red-400 hover:text-red-600 focus:outline-none"
-                aria-label="Close error"
+                aria-label="エラーを閉じる"
             >
                 <X size={16} />
             </button>

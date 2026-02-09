@@ -43,7 +43,7 @@ export async function getCurrentUserForPresence() {
 
     return {
         id: user.id,
-        name: profile?.email.split('@')[0] || user.email?.split('@')[0] || 'Guest',
+        name: profile?.email.split('@')[0] || user.email?.split('@')[0] || 'ゲスト',
         color: color
     }
 }

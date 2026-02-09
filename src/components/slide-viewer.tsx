@@ -81,7 +81,7 @@ export function SlideViewer({ slides }: SlideViewerProps) {
                 variant="outline"
                 size="sm"
                 className="absolute top-4 right-4 bg-white/10 text-white border-white/20 hover:bg-white/20"
-                onClick={() => exportToPPTX(slides, 'Meeting Presentation')}
+                onClick={() => exportToPPTX(slides, 'ミーティング・プレゼンテーション')}
             >
                 <Download className="w-4 h-4 mr-2" />
                 PPTX

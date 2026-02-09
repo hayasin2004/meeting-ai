@@ -49,7 +49,11 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                     <div className="space-y-4">
                         <div className="flex items-center gap-3">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 capitalize">
-                                {meeting.format}
+                                {meeting.format === 'brainstorming' ? 'ブレインストーミング' :
+                                    meeting.format === 'debate' ? 'ディベート' :
+                                        meeting.format === 'interview' ? 'インタビュー' :
+                                            meeting.format === 'feedback' ? 'フィードバック' :
+                                                meeting.format}
                             </span>
                             <span className="flex items-center text-sm text-gray-500 dark:text-gray-400 gap-1">
                                 <Calendar className="w-4 h-4" />

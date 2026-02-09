@@ -36,10 +36,10 @@ export function PendingInvitations({ invitations }: { invitations: any[] }) {
             <CardHeader>
                 <CardTitle className="flex items-center text-lg">
                     <Mail className="mr-2 h-5 w-5 text-primary" />
-                    Pending Invitations
+                    保留中の招待
                 </CardTitle>
                 <CardDescription>
-                    You have been invited to join the following groups.
+                    以下のグループへの招待が届いています。
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -49,7 +49,7 @@ export function PendingInvitations({ invitations }: { invitations: any[] }) {
                             <div className="flex-1">
                                 <h4 className="font-semibold">{invite.group.name}</h4>
                                 <p className="text-sm text-muted-foreground">
-                                    Invited by {invite.inviter.name || invite.inviter.email}
+                                    招待者: {invite.inviter.name || invite.inviter.email}
                                 </p>
                             </div>
                             <Button
@@ -57,7 +57,7 @@ export function PendingInvitations({ invitations }: { invitations: any[] }) {
                                 disabled={isPending}
                                 size="sm"
                             >
-                                {isPending ? 'Joining...' : 'Accept Invitation'}
+                                {isPending ? '参加中...' : '招待を承諾'}
                             </Button>
                         </div>
                     ))}

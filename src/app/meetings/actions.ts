@@ -49,6 +49,7 @@ export async function createMeeting(formData: FormData) {
     const title = formData.get('title') as string
     const description = formData.get('description') as string
     const format = formData.get('format') as string
+    const groupId = formData.get('groupId') as string | null
 
     const meeting = await prisma.meeting.create({
         data: {
@@ -56,9 +57,13 @@ export async function createMeeting(formData: FormData) {
             description,
             format,
             profileId,
+            groupId: groupId || undefined,
         },
     })
 
+    if (groupId) {
+        revalidatePath(`/groups/${groupId}`)
+    }
     revalidatePath('/dashboard')
     redirect(`/meetings/${meeting.id}`)
 }
@@ -112,11 +117,32 @@ export async function deleteMeeting(id: string) {
     redirect('/dashboard')
 }
 
-export async function getMeetings() {
+export async function getMeetings(groupId?: string) {
     const profileId = await getProfileId()
 
+    if (groupId) {
+        // Verify group membership
+        const member = await prisma.groupMember.findUnique({
+            where: {
+                userId_groupId: {
+                    userId: (await createClient().then(c => c.auth.getUser())).data.user!.id,
+                    groupId
+                }
+            }
+        });
+
+        if (!member) {
+            return [] // Or throw error? For now returning empty list is safer for UI
+        }
+
+        return await prisma.meeting.findMany({
+            where: { groupId },
+            orderBy: { createdAt: 'desc' },
+        })
+    }
+
     return await prisma.meeting.findMany({
-        where: { profileId },
+        where: { profileId, groupId: null }, // Only show personal meetings if no group specified
         orderBy: { createdAt: 'desc' },
     })
 }
@@ -474,6 +500,6 @@ export async function saveDiscussionResult(meetingId: string, content: string) {
         revalidatePath(`/meetings/${meetingId}`)
     } catch (error) {
         console.error('Error saving discussion result:', error)
-        throw new Error('Failed to save discussion result')
+        throw new Error('議論結果の保存に失敗しました')
     }
 }

@@ -178,7 +178,7 @@ export function DiscussionViewer({ content, verification }: DiscussionViewerProp
                             {verification?.issues.find(i => i.index === index) && (
                                 <Alert variant="destructive" className="mt-2 py-2">
                                     <AlertTriangle className="h-4 w-4" />
-                                    <AlertTitle className="text-xs font-semibold">Verification Alert</AlertTitle>
+                                    <AlertTitle className="text-xs font-semibold">検証アラート</AlertTitle>
                                     <AlertDescription className="text-xs">
                                         {verification.issues.find(i => i.index === index)?.reason}
                                     </AlertDescription>

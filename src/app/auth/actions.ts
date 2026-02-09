@@ -62,7 +62,8 @@ export async function signup(formData: FormData) {
     }
 
     revalidatePath('/', 'layout')
-    redirect('/login?message=Check email to continue sign in process')
+    redirect('/login?message=メールを確認してサインインプロセスを続行してください')
+
 }
 
 export async function signout() {

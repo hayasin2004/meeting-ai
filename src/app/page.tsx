@@ -37,9 +37,14 @@ export default function LandingPage() {
           </div>
           <div className="flex items-center gap-4">
             {user ? (
-              <Link href="/dashboard">
-                <Button>ダッシュボードへ</Button>
-              </Link>
+              <>
+                <Link href="/groups">
+                  <Button variant="ghost">グループ</Button>
+                </Link>
+                <Link href="/dashboard">
+                  <Button>ダッシュボードへ</Button>
+                </Link>
+              </>
             ) : (
               <>
                 <Link href="/login">
@@ -62,7 +67,7 @@ export default function LandingPage() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
-            Gemini 1.5 Flash 搭載
+            Gemini 2.5 Flash 搭載
           </div>
           <h1 className="hero-text text-5xl md:text-7xl font-bold tracking-tight mb-8 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
             AI参加者と会議を<br className="hidden md:block" />自動化しよう

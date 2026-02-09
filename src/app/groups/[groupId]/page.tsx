@@ -1,7 +1,10 @@
 import { getGroupDetails } from '@/actions/groups';
+import { getMeetings } from '@/app/meetings/actions';
 import { GroupChat } from '@/components/group-chat';
 import { DevTools } from '@/components/debug-user-tools';
 import { InviteMemberDialog } from '@/components/invite-member-dialog';
+import { CreateMeetingDialog } from '@/components/create-meeting-dialog';
+import { GroupMeetingList } from '@/components/group-meeting-list';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -16,7 +19,10 @@ import { notFound } from 'next/navigation';
 
 export default async function GroupDetailPage(props: { params: Promise<{ groupId: string }> }) {
     const params = await props.params;
-    const group = await getGroupDetails(params.groupId);
+    const [group, meetings] = await Promise.all([
+        getGroupDetails(params.groupId),
+        getMeetings(params.groupId)
+    ]);
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
 
@@ -30,13 +36,13 @@ export default async function GroupDetailPage(props: { params: Promise<{ groupId
                 <div>
                     <h1 className="text-3xl font-bold">{group.name}</h1>
                     <p className="text-muted-foreground mt-2">
-                        {group.description || 'No description'}
+                        {group.description || '説明なし'}
                     </p>
                 </div>
                 <div className="flex gap-2">
                     <Button variant="outline">
                         <Settings className="mr-2 h-4 w-4" />
-                        Settings
+                        設定
                     </Button>
                     <InviteMemberDialog groupId={group.id} />
                 </div>
@@ -44,9 +50,9 @@ export default async function GroupDetailPage(props: { params: Promise<{ groupId
 
             <Tabs defaultValue="members" className="w-full">
                 <TabsList>
-                    <TabsTrigger value="members">Members</TabsTrigger>
-                    <TabsTrigger value="chat">Chat</TabsTrigger>
-                    <TabsTrigger value="meetings">Meetings</TabsTrigger>
+                    <TabsTrigger value="members">メンバー</TabsTrigger>
+                    <TabsTrigger value="chat">チャット</TabsTrigger>
+                    <TabsTrigger value="meetings">ミーティング</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="members" className="mt-6">
@@ -55,7 +61,7 @@ export default async function GroupDetailPage(props: { params: Promise<{ groupId
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <Users className="h-5 w-5" />
-                                    Active Members ({group.members.length})
+                                    アクティブメンバー ({group.members.length})
                                 </CardTitle>
                             </CardHeader>
                             <CardContent>
@@ -67,12 +73,14 @@ export default async function GroupDetailPage(props: { params: Promise<{ groupId
                                                     {member.profile?.name?.[0] || '?'}
                                                 </div>
                                                 <div>
-                                                    <p className="font-medium">{member.profile?.name || 'Unknown User'}</p>
-                                                    <p className="text-sm text-muted-foreground">{member.profile?.email || 'No Email'}</p>
+                                                    <p className="font-medium">{member.profile?.name || '不明なユーザー'}</p>
+                                                    <p className="text-sm text-muted-foreground">{member.profile?.email || 'メールアドレスなし'}</p>
                                                 </div>
                                             </div>
                                             <div className="text-sm capitalize px-2 py-1 bg-muted rounded">
-                                                {member.role}
+                                                {member.role === 'ADMIN' ? '管理者' :
+                                                    member.role === 'MEMBER' ? 'メンバー' :
+                                                        member.role}
                                             </div>
                                         </div>
                                     ))}
@@ -85,7 +93,7 @@ export default async function GroupDetailPage(props: { params: Promise<{ groupId
                                 <CardHeader>
                                     <CardTitle className="flex items-center gap-2 text-muted-foreground">
                                         <Mail className="h-5 w-5" />
-                                        Pending Invitations ({group.invitations.length})
+                                        保留中の招待 ({group.invitations.length})
                                     </CardTitle>
                                 </CardHeader>
                                 <CardContent>
@@ -93,7 +101,12 @@ export default async function GroupDetailPage(props: { params: Promise<{ groupId
                                         {group.invitations.map((invitation) => (
                                             <div key={invitation.id} className="flex items-center justify-between p-2 text-sm text-muted-foreground">
                                                 <span>{invitation.email}</span>
-                                                <span>{invitation.status}</span>
+                                                <span>
+                                                    {invitation.status === 'PENDING' ? '保留中' :
+                                                        invitation.status === 'ACCEPTED' ? '承認済み' :
+                                                            invitation.status === 'REJECTED' ? '拒否済み' :
+                                                                invitation.status}
+                                                </span>
                                             </div>
                                         ))}
                                     </div>
@@ -107,12 +120,14 @@ export default async function GroupDetailPage(props: { params: Promise<{ groupId
                     <GroupChat groupId={group.id} currentUserId={user.id} />
                 </TabsContent>
 
-                <TabsContent value="meetings">
-                    <Card className="h-[400px] flex items-center justify-center text-muted-foreground">
-                        Group meetings feature coming soon...
-                    </Card>
+                <TabsContent value="meetings" className="mt-6">
+                    <div className="flex justify-end mb-4">
+                        <CreateMeetingDialog groupId={group.id} />
+                    </div>
+                    <GroupMeetingList meetings={meetings} />
                 </TabsContent>
             </Tabs>
+
 
             <DevTools groupId={group.id} currentUserId={user.id} currentUserEmail={user.email!} />
         </div>

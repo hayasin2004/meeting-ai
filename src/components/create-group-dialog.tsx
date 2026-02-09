@@ -31,7 +31,7 @@ export function CreateGroupDialog() {
                 // Router refresh is handled by server action revalidatePath, but explicit refresh can be good
                 // router.refresh(); 
             } else {
-                alert('Failed to create group: ' + result.error);
+                alert('グループの作成に失敗しました: ' + result.error);
             }
         });
     }
@@ -41,34 +41,34 @@ export function CreateGroupDialog() {
             <DialogTrigger asChild>
                 <Button>
                     <Plus className="mr-2 h-4 w-4" />
-                    Create Group
+                    グループを作成
                 </Button>
             </DialogTrigger>
             <DialogContent>
                 <form action={onSubmit}>
                     <DialogHeader>
-                        <DialogTitle>Create a New Group</DialogTitle>
+                        <DialogTitle>新しいグループを作成</DialogTitle>
                         <DialogDescription>
-                            Create a group to collaborate with your team members.
+                            チームメンバーと共同作業するためのグループを作成します。
                         </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                         <div className="grid gap-2">
-                            <Label htmlFor="name">Group Name</Label>
-                            <Input id="name" name="name" placeholder="e.g. Design Team" required />
+                            <Label htmlFor="name">グループ名</Label>
+                            <Input id="name" name="name" placeholder="例: デザインチーム" required />
                         </div>
                         <div className="grid gap-2">
-                            <Label htmlFor="description">Description</Label>
+                            <Label htmlFor="description">説明</Label>
                             <Textarea
                                 id="description"
                                 name="description"
-                                placeholder="Brief description of the group..."
+                                placeholder="グループの簡単な説明..."
                             />
                         </div>
                     </div>
                     <DialogFooter>
                         <Button type="submit" disabled={isPending}>
-                            {isPending ? 'Creating...' : 'Create Group'}
+                            {isPending ? '作成中...' : 'グループを作成'}
                         </Button>
                     </DialogFooter>
                 </form>

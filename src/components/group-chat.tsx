@@ -112,12 +112,12 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
     return (
         <Card className="flex flex-col h-[600px]">
             <CardHeader className="p-4 border-b">
-                <CardTitle>Group Chat</CardTitle>
+                <CardTitle>グループチャット</CardTitle>
             </CardHeader>
             <CardContent className="flex-1 overflow-y-auto p-4 space-y-4">
                 {messages.length === 0 ? (
                     <div className="flex h-full items-center justify-center text-muted-foreground text-sm">
-                        No messages yet. Start the conversation!
+                        メッセージはまだありません。会話を始めましょう！
                     </div>
                 ) : (
                     messages.map((msg) => (
@@ -128,7 +128,7 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
                         >
                             <div className="flex items-center gap-2 mb-1">
                                 <span className="text-xs font-semibold text-muted-foreground">
-                                    {msg.sender.name || 'Unknown'}
+                                    {msg.sender.name || '不明なユーザー'}
                                 </span>
                             </div>
                             <div
@@ -147,14 +147,14 @@ export function GroupChat({ groupId, currentUserId }: { groupId: string, current
             <CardFooter className="p-4">
                 <form onSubmit={handleSend} className="flex w-full gap-2">
                     <Input
-                        placeholder="Type a message..."
+                        placeholder="メッセージを入力..."
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
                         disabled={isPending}
                     />
                     <Button type="submit" size="icon" disabled={isPending || !inputValue.trim()}>
                         <Send className="h-4 w-4" />
-                        <span className="sr-only">Send</span>
+                        <span className="sr-only">送信</span>
                     </Button>
                 </form >
             </CardFooter >

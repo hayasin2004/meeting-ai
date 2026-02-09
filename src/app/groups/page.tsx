@@ -21,9 +21,9 @@ export default async function GroupsPage() {
         <div className="container mx-auto py-8">
             <div className="flex justify-between items-center mb-8">
                 <div>
-                    <h1 className="text-3xl font-bold">Groups</h1>
+                    <h1 className="text-3xl font-bold">グループ</h1>
                     <p className="text-muted-foreground mt-2">
-                        Manage your teams and collaborative spaces.
+                        チームと共同作業スペースを管理します。
                     </p>
                 </div>
 
@@ -39,13 +39,13 @@ export default async function GroupsPage() {
                             <CardHeader>
                                 <CardTitle>{group.name}</CardTitle>
                                 <CardDescription className="line-clamp-2">
-                                    {group.description || 'No description provided.'}
+                                    {group.description || '説明文がありません。'}
                                 </CardDescription>
                             </CardHeader>
                             <CardFooter className="text-sm text-muted-foreground">
                                 <div className="flex items-center">
                                     <Users className="mr-2 h-4 w-4" />
-                                    {group._count.members} Members
+                                    {group._count.members} メンバー
                                 </div>
                             </CardFooter>
                         </Card>
@@ -55,9 +55,9 @@ export default async function GroupsPage() {
                 {groups.length === 0 && (
                     <div className="col-span-full text-center py-12 bg-muted/30 rounded-lg border border-dashed">
                         <Users className="mx-auto h-12 w-12 text-muted-foreground/50" />
-                        <h3 className="mt-4 text-lg font-semibold">No groups yet</h3>
+                        <h3 className="mt-4 text-lg font-semibold">グループがありません</h3>
                         <p className="text-muted-foreground">
-                            Create your first group to start collaborating.
+                            最初のグループを作成して共同作業を始めましょう。
                         </p>
                     </div>
                 )}

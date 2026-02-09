@@ -28,7 +28,7 @@ export function InviteMemberDialog({ groupId }: { groupId: string }) {
                 setInviteUrl(result.inviteUrl);
                 // alert('Invitation sent successfully!');
             } else {
-                alert('Failed to invite user: ' + result.error);
+                alert('ユーザーの招待に失敗しました: ' + result.error);
             }
         });
     }
@@ -36,7 +36,7 @@ export function InviteMemberDialog({ groupId }: { groupId: string }) {
     const handleCopy = () => {
         if (inviteUrl) {
             navigator.clipboard.writeText(inviteUrl);
-            alert('Copied to clipboard!');
+            alert('クリップボードにコピーしました！');
         }
     };
 
@@ -52,14 +52,14 @@ export function InviteMemberDialog({ groupId }: { groupId: string }) {
             <DialogTrigger asChild>
                 <Button>
                     <UserPlus className="mr-2 h-4 w-4" />
-                    Invite Member
+                    メンバーを招待
                 </Button>
             </DialogTrigger>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Invite Member</DialogTitle>
+                    <DialogTitle>メンバーを招待</DialogTitle>
                     <DialogDescription>
-                        Send an invitation to join this group via email.
+                        このグループに参加するための招待をメールで送信します。
                     </DialogDescription>
                 </DialogHeader>
 
@@ -69,10 +69,10 @@ export function InviteMemberDialog({ groupId }: { groupId: string }) {
                             <p className="text-sm font-mono">{inviteUrl}</p>
                         </div>
                         <p className="text-sm text-muted-foreground">
-                            Share this link with the user to let them join the group.
+                            このリンクをユーザーに共有してグループに参加させてください。
                         </p>
                         <Button onClick={handleCopy} variant="secondary" className="w-full">
-                            Copy Link
+                            リンクをコピー
                         </Button>
                     </div>
                 ) : (
@@ -80,13 +80,13 @@ export function InviteMemberDialog({ groupId }: { groupId: string }) {
                         <input type="hidden" name="groupId" value={groupId} />
                         <div className="grid gap-4 py-4">
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email Address</Label>
+                                <Label htmlFor="email">メールアドレス</Label>
                                 <Input id="email" name="email" type="email" placeholder="colleague@example.com" required />
                             </div>
                         </div>
                         <DialogFooter>
                             <Button type="submit" disabled={isPending}>
-                                {isPending ? 'Generating Link...' : 'Generate Invite Link'}
+                                {isPending ? 'リンク生成中...' : '招待リンクを生成'}
                             </Button>
                         </DialogFooter>
                     </form>

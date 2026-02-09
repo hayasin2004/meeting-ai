@@ -121,7 +121,7 @@ export function ProfileEditDialog({ profile }: ProfileEditDialogProps) {
                                     </div>
                                 ) : (
                                     <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
-                                        No Image
+                                        画像なし
                                     </div>
                                 )}
                                 <p className="text-xs text-muted-foreground text-center">

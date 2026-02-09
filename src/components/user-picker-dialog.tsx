@@ -52,7 +52,14 @@ export function UserPickerDialog({ users, onSelect }: UserPickerDialogProps) {
                                 </div>
                                 <div className="flex-1">
                                     <p className="font-medium text-sm">{user.name || '不明なユーザー'}</p>
-                                    <p className="text-xs text-muted-foreground">{user.role}</p>
+                                    <p className="text-xs text-muted-foreground">
+                                        {user.role === 'PRESIDENT' ? '社長' :
+                                            user.role === 'MANAGER' ? '部長' :
+                                                user.role === 'EMPLOYEE' ? '平社員' :
+                                                    user.role === 'GUEST' ? 'ゲスト' :
+                                                        user.role === 'USER' ? 'ユーザー' :
+                                                            user.role}
+                                    </p>
                                 </div>
                             </div>
                         ))}

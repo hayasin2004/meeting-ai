@@ -111,14 +111,15 @@ export function StreamingDiscussionView({
         2. Format the output STRICTLY as a JSON array of objects.
         3. Do NOT include any markdown formatting (like \`\`\`json or \`\`\`).
         4. STAY IN CHARACTER. Do NOT refer to this as a "test", "simulation", or "AI generation". Treat it as a real meeting.
-        5. Each object must have:
+        5. The conversation MUST be in Japanese.
+        6. Each object must have:
            - "speaker": Name of the participant.
            - "content": Their speech text.
         
         Example:
         [
-          { "speaker": "Alice", "content": "Hello everyone." },
-          { "speaker": "Bob", "content": "Hi Alice." }
+          { "speaker": "Alice", "content": "こんにちは。" },
+          { "speaker": "Bob", "content": "こんにちは、Alice。" }
         ]
         `
 
@@ -186,7 +187,7 @@ export function StreamingDiscussionView({
 
         } catch (e: any) {
             console.error('Streaming error:', e);
-            const msg = `エラーが発生しました: ${e.message || 'Unknown error'}`;
+            const msg = `エラーが発生しました: ${e.message || '不明なエラー'}`;
             setError(msg);
             toast.error(msg);
             setIsStreaming(false)

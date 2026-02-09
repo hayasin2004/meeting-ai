@@ -48,6 +48,9 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                         <Button variant="ghost" size="sm" type="submit">ログアウト</Button>
                     </form>
                     <ThemeToggle />
+                    <Link href="/groups">
+                        <Button variant="outline">グループ</Button>
+                    </Link>
                     <Link href="/meetings/new">
                         <Button>新規ミーティング作成</Button>
                     </Link>
@@ -185,7 +188,14 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                                 <div className="space-y-1">
                                     <h3 className="text-2xl font-bold">{currentProfile.name}</h3>
                                     <div className="flex gap-2">
-                                        <Badge>{currentProfile.role}</Badge>
+                                        <Badge>
+                                            {currentProfile.role === 'PRESIDENT' ? '社長' :
+                                                currentProfile.role === 'MANAGER' ? '部長' :
+                                                    currentProfile.role === 'EMPLOYEE' ? '平社員' :
+                                                        currentProfile.role === 'GUEST' ? 'ゲスト' :
+                                                            currentProfile.role === 'USER' ? 'ユーザー' :
+                                                                currentProfile.role}
+                                        </Badge>
                                         {currentProfile.statusMessage && (
                                             <Badge variant="outline" className="font-normal">
                                                 {currentProfile.statusMessage}
