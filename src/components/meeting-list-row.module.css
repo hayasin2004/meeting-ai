@@ -1,7 +1,4 @@
-.rowLink {
-    text-decoration: none;
-    color: inherit;
-    display: block;
+.rowContainer {
     margin-bottom: 0.75rem;
 }
 
@@ -17,6 +14,7 @@
     box-shadow: 4px 4px 0px rgba(0, 0, 0, 1);
     transition: transform 0.1s, box-shadow 0.1s;
     align-items: center;
+    cursor: pointer;
 }
 
 .row:hover {
@@ -87,6 +85,16 @@
     color: var(--ink);
 }
 
+.historyCount {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #666;
+    background-color: #f3f4f6;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
 .metaRow {
     color: #666;
     font-size: 0.875rem;
@@ -104,6 +112,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    gap: 0.5rem;
     min-width: 80px;
 }
 
@@ -140,6 +149,74 @@
     /* Rounded pill */
     font-weight: 600;
     font-size: 0.75rem;
+}
+
+.expandIcon {
+    display: flex;
+    align-items: center;
+    color: var(--ink);
+}
+
+/* History List */
+.historyList {
+    margin-top: 0.5rem;
+    padding-left: 76px;
+    /* Align with content, accounting for date column + gap */
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.historyItem {
+    display: block;
+    padding: 0.75rem 1rem;
+    background-color: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 4px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+}
+
+.historyItem:hover {
+    background-color: #f3f4f6;
+    border-color: var(--ink);
+    transform: translateX(4px);
+}
+
+.historyHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.historyIndex {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ink);
+    background-color: #fff;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+}
+
+.historyDate {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.historyPreview {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 @keyframes pulse-live {

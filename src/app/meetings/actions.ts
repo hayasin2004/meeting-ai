@@ -138,12 +138,24 @@ export async function getMeetings(groupId?: string) {
         return await prisma.meeting.findMany({
             where: { groupId },
             orderBy: { createdAt: 'desc' },
+            include: {
+                participants: true,
+                results: {
+                    orderBy: { createdAt: 'desc' }
+                }
+            }
         })
     }
 
     return await prisma.meeting.findMany({
         where: { profileId, groupId: null }, // Only show personal meetings if no group specified
         orderBy: { createdAt: 'desc' },
+        include: {
+            participants: true,
+            results: {
+                orderBy: { createdAt: 'desc' }
+            }
+        }
     })
 }
 
