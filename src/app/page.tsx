@@ -137,7 +137,7 @@ export default function LandingPage() {
           <h1 className={styles.heroTitle}>
             「会議、もっと面白くできないかな?」
             <br />
-            は自動でよくね？
+            は自動化でよくね？
           </h1>
 
           <p className={styles.heroSubtitle}>

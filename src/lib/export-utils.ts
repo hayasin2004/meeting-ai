@@ -13,147 +13,255 @@ export interface Slide {
     statValue?: string
 }
 
+// Neo-Brutalist Color Palette from Design System
+const NEO_COLORS = {
+    ink: '121212',       // Almost Black
+    bg: 'F4F4F0',        // Warm Grey/Cream
+    surface: 'FFFFFF',   // Pure White
+    lime: 'D4FF00',      // Accents
+    purple: 'A855F7',
+    cyan: '06B6D4',
+    magenta: 'FF00FF',
+    gray: 'E5E7EB'
+}
+
+const FONTS = {
+    heading: 'Arial Black',
+    body: 'Meiryo', // Good for Japanese
+    mono: 'Courier New'
+}
+
 export const exportToPPTX = async (slides: Slide[], meetingTitle: string) => {
     const pres = new pptxgen()
 
-    // Define colors
-    const colors = {
-        ink: '111827',
-        bg: 'FFFFFF',
-        accent: '9CA3AF', // Gray accent
-        blue: '111827', // Ink/Dark Blue
-        gray: 'F3F4F6'
-    }
+    // 1. Define Layout / Master Slide
+    // We can't easily do a "Master" in the same way as templates, but we can define a function to apply the base style
+    // function applyBaseStyle(slide: pptxgen.Slide) {
+    //     slide.background = { color: NEO_COLORS.bg }
 
-    // Common layout options
-    const marginX = '5%'
-    const contentW = '90%'
+    //     // Add purely decorative background dots/grid if distinct enough, else keep clean
+    //     // For performance, let's stick to a clean background with strong borders on content
+    // }
 
-    // Title Slide (custom)
+    // Using defineSlideMaster for consistent footer/bg
+    pres.defineSlideMaster({
+        title: 'NEO_MASTER',
+        background: { color: NEO_COLORS.bg },
+        slideNumber: { x: '92%', y: '92%', w: '6%', h: '5%', align: 'center', valign: 'middle', color: NEO_COLORS.surface, fontSize: 10, fontFace: FONTS.heading },
+        objects: [
+            // Page Number background box (since slideNumber only does text)
+            {
+                rect: { x: '92%', y: '92%', w: '6%', h: '5%', fill: { color: NEO_COLORS.ink } }
+            },
+            // Footer Meeting Title
+            {
+                text: {
+                    text: meetingTitle,
+                    options: { x: '5%', y: '93%', w: '80%', h: '4%', fontSize: 9, color: '6B7280', fontFace: FONTS.body }
+                }
+            }
+        ]
+    })
+
+    // 2. Generators for specific Slide Types
+
+    // --- Title Slide ---
     const titleSlideMeta = slides.find(s => s.type === 'title')
     const mainTitle = titleSlideMeta ? titleSlideMeta.title : meetingTitle
     const subtitle = titleSlideMeta?.subtitle || 'Meeting Summary'
 
-    const titleSlide = pres.addSlide()
-    titleSlide.background = { color: colors.gray }
+    const titleSlide = pres.addSlide({ masterName: 'NEO_MASTER' })
 
-    // Add decorative border frame for title slide
+    // Decorative abstract shapes for "Pop" feel
     titleSlide.addShape(pres.ShapeType.rect, {
-        x: '5%', y: '5%', w: '90%', h: '90%',
-        line: { color: colors.ink, width: 3 },
-        fill: { color: colors.bg }
+        x: '55%', y: '15%', w: '40%', h: '60%',
+        fill: { color: NEO_COLORS.lime },
+        line: { color: NEO_COLORS.ink, width: 3 },
+        shadow: { type: 'outer', angle: 45, blur: 0, offset: 10, color: NEO_COLORS.ink } // Hard shadow
+    })
+
+    // Main Title Block
+    titleSlide.addShape(pres.ShapeType.rect, {
+        x: '5%', y: '30%', w: '65%', h: '40%',
+        fill: { color: NEO_COLORS.surface },
+        line: { color: NEO_COLORS.ink, width: 4 },
+        shadow: { type: 'outer', angle: 45, blur: 0, offset: 10, color: NEO_COLORS.ink }
     })
 
     titleSlide.addText(mainTitle, {
-        x: '10%', y: '35%', w: '80%', h: 1.5,
-        fontSize: 48, bold: true, align: 'center', color: colors.ink, fontFace: 'Meiryo'
+        x: '7%', y: '32%', w: '61%', h: '36%',
+        fontSize: 44, bold: true, color: NEO_COLORS.ink, fontFace: FONTS.heading,
+        align: 'left', valign: 'middle'
     })
+
+    // Subtitle Badge - Background drawn via text shape below
+
+    // Subtitle Text
+    // Re-draw subtitle properly with background
     titleSlide.addText(subtitle, {
-        x: '10%', y: '55%', w: '80%', h: 1.0,
-        fontSize: 24, align: 'center', color: '4B5563', fontFace: 'Meiryo'
+        shape: pres.ShapeType.rect,
+        x: '5%', y: '73%', w: '50%', h: 0.8,
+        fill: { color: NEO_COLORS.cyan },
+        line: { color: NEO_COLORS.ink, width: 2 },
+        color: NEO_COLORS.ink, fontSize: 18, fontFace: FONTS.heading, align: 'center'
     })
 
-    // Content Slides
+
+    // --- Processing Other Slides ---
     slides.forEach((slide) => {
-        if (slide.type === 'title') return; // Skip title slide
+        if (slide.type === 'title') return;
 
-        const pptSlide = pres.addSlide()
-        pptSlide.background = { color: colors.gray } // Background consistent with app
+        const pptSlide = pres.addSlide({ masterName: 'NEO_MASTER' })
 
-        // Card Container (White box with border)
-        pptSlide.addShape(pres.ShapeType.rect, {
-            x: '3%', y: '3%', w: '94%', h: '94%',
-            fill: { color: colors.bg },
-            line: { color: colors.ink, width: 2 },
-            shadow: { type: 'outer', angle: 45, blur: 5, offset: 5, color: '000000', opacity: 0.1 }
-        })
+        // Common Header for content slides (excluding specific layouts that handle their own titles)
+        // Quote slides use title as author, so we skip the standard header
+        if (slide.type !== 'quote' && slide.type !== 'stat') {
+            // "Tab" style header
+            pptSlide.addShape(pres.ShapeType.rect, {
+                x: '5%', y: '5%', w: '40%', h: '10%',
+                fill: { color: NEO_COLORS.ink },
+                line: { color: NEO_COLORS.ink, width: 0 }
+            })
+            pptSlide.addText(slide.title, {
+                x: '5%', y: '5%', w: '40%', h: '10%',
+                fontSize: 20, color: NEO_COLORS.lime, fontFace: FONTS.heading,
+                align: 'center', valign: 'middle'
+            })
+        }
 
-        // Header Line
-        pptSlide.addShape(pres.ShapeType.line, {
-            x: '5%', y: '16%', w: '90%', h: 0,
-            line: { color: colors.ink, width: 1 }
-        })
+        // Content Area Container (The "Neo Card")
+        const cardX = '5%'
+        const cardY = '18%'
+        const cardW = '90%'
+        const cardH = '70%'
 
-        // Common Title
-        pptSlide.addText(slide.title, {
-            x: '5%', y: '5%', w: '90%', h: 1.0,
-            fontSize: 32, bold: true, color: colors.ink, fontFace: 'Meiryo', valign: 'middle'
-        })
+        // Draw card background for non-full-bleed layouts
+        if (slide.type !== 'stat') {
+            pptSlide.addShape(pres.ShapeType.rect, {
+                x: cardX, y: cardY, w: cardW, h: cardH,
+                fill: { color: NEO_COLORS.surface },
+                line: { color: NEO_COLORS.ink, width: 2 },
+                shadow: { type: 'outer', angle: 45, blur: 0, offset: 6, color: NEO_COLORS.ink } // Consistent hard shadow
+            })
+        }
 
-        // Handle Types
         if (slide.type === 'split') {
-            const colY = 1.25 // inches
-            const colH = 4.5
+            // Split Layout
+            const colW = '42%'
+            const leftX = '8%'
+            const rightX = '52%'
 
             // Vertical Divider
             pptSlide.addShape(pres.ShapeType.line, {
-                x: '50%', y: '20%', w: 0, h: '70%',
-                line: { color: 'E5E7EB', width: 1, dashType: 'dash' }
+                x: '50%', y: '25%', w: 0, h: '55%',
+                line: { color: NEO_COLORS.gray, width: 1, dashType: 'dash' }
             })
 
-            // Left Column
+            // Left Header
             pptSlide.addText(slide.leftTitle || 'Option A', {
-                x: '5%', y: '18%', w: '42%', h: 0.5,
-                fontSize: 20, bold: true, color: '4B5563', fontFace: 'Meiryo'
+                x: leftX, y: '22%', w: colW, h: 0.5,
+                fontSize: 18, bold: true, color: NEO_COLORS.ink, fontFace: FONTS.heading
             })
+            // Left Content
             if (slide.left && slide.left.length > 0) {
-                const leftBullets = slide.left.map(b => ({ text: b, options: { bullet: { code: '2022' } } }))
-                pptSlide.addText(leftBullets, {
-                    x: '5%', y: '25%', w: '42%', h: colH,
-                    fontSize: 16, color: '374151', lineSpacing: 28, valign: 'top', fontFace: 'Meiryo'
+                const bullets = slide.left.map(b => ({ text: b, options: { bullet: { code: '2022' } } }))
+                pptSlide.addText(bullets, {
+                    x: leftX, y: '28%', w: colW, h: '55%',
+                    fontSize: 14, color: NEO_COLORS.ink, fontFace: FONTS.body, lineSpacing: 24, valign: 'top'
                 })
             }
 
-            // Right Column
+            // Right Header
             pptSlide.addText(slide.rightTitle || 'Option B', {
-                x: '53%', y: '18%', w: '42%', h: 0.5,
-                fontSize: 20, bold: true, color: '4B5563', fontFace: 'Meiryo'
+                x: rightX, y: '22%', w: colW, h: 0.5,
+                fontSize: 18, bold: true, color: NEO_COLORS.ink, fontFace: FONTS.heading
             })
+            // Right Content
             if (slide.right && slide.right.length > 0) {
-                const rightBullets = slide.right.map(b => ({ text: b, options: { bullet: { code: '2022' } } }))
-                pptSlide.addText(rightBullets, {
-                    x: '53%', y: '25%', w: '42%', h: colH,
-                    fontSize: 16, color: '374151', lineSpacing: 28, valign: 'top', fontFace: 'Meiryo'
+                const bullets = slide.right.map(b => ({ text: b, options: { bullet: { code: '2022' } } }))
+                pptSlide.addText(bullets, {
+                    x: rightX, y: '28%', w: colW, h: '55%',
+                    fontSize: 14, color: NEO_COLORS.ink, fontFace: FONTS.body, lineSpacing: 24, valign: 'top'
                 })
             }
-        } else if (slide.type === 'quote') {
-            pptSlide.addText(`"${slide.content || ''}"`, {
-                x: '10%', y: '30%', w: '80%', h: 3.0,
-                fontSize: 28, align: 'center', italic: true, color: '4B5563', fontFace: 'Meiryo'
-            })
+
         } else if (slide.type === 'stat') {
-            // Stat Value
+            // Stat Layout - Big Impact
+            // Card container specific for Stat (centered?)
+            pptSlide.addShape(pres.ShapeType.rect, {
+                x: cardX, y: cardY, w: cardW, h: cardH,
+                fill: { color: NEO_COLORS.surface },
+                line: { color: NEO_COLORS.ink, width: 2 },
+                shadow: { type: 'outer', angle: 45, blur: 0, offset: 6, color: NEO_COLORS.ink }
+            })
+
+            // Background Accent Shape inside the card
+            pptSlide.addShape(pres.ShapeType.ellipse, {
+                x: '35%', y: '30%', w: '30%', h: '45%',
+                fill: { color: NEO_COLORS.purple },
+                line: { color: 'none' }
+            })
+
+            // Value
+            pptSlide.addText(slide.content || slide.statValue || '', {
+                x: '10%', y: '25%', w: '80%', h: '30%',
+                fontSize: 80, align: 'center', bold: true, color: NEO_COLORS.surface, fontFace: FONTS.heading,
+                shadow: { type: 'outer', blur: 0, offset: 4, color: NEO_COLORS.ink }
+            })
+
+            // Title (Label) - This matches Web UI "slide.title" as the main label under the value
+            pptSlide.addText(slide.title || '', {
+                x: '10%', y: '55%', w: '80%', h: '10%',
+                fontSize: 24, align: 'center', color: NEO_COLORS.ink, bold: true, fontFace: FONTS.body
+            })
+
+            // Subtitle
+            if (slide.subtitle) {
+                pptSlide.addText(slide.subtitle, {
+                    x: '10%', y: '65%', w: '80%', h: '10%',
+                    fontSize: 18, align: 'center', color: '#666666', fontFace: FONTS.body
+                })
+            }
+
+        } else if (slide.type === 'quote') {
+            // Quote Layout
+            pptSlide.addText('“', {
+                x: '8%', y: '20%', w: '10%', h: '10%',
+                fontSize: 80, color: NEO_COLORS.magenta, fontFace: 'Georgia',
+            })
+
             pptSlide.addText(slide.content || '', {
-                x: '10%', y: '35%', w: '80%', h: 1.5,
-                fontSize: 60, align: 'center', bold: true, color: colors.blue, fontFace: 'Meiryo'
+                x: '15%', y: '30%', w: '70%', h: '40%',
+                fontSize: 24, align: 'center', italic: true, color: NEO_COLORS.ink, fontFace: FONTS.body
             })
-            // Stat Label
-            pptSlide.addText(slide.subtitle || '', {
-                x: '10%', y: '55%', w: '80%', h: 1.0,
-                fontSize: 24, align: 'center', color: '6B7280', bold: true, fontFace: 'Meiryo'
+
+            pptSlide.addText('”', {
+                x: '82%', y: '60%', w: '10%', h: '10%',
+                fontSize: 80, color: NEO_COLORS.magenta, fontFace: 'Georgia', align: 'right'
             })
+
+            // Author (Title)
+            pptSlide.addText(`— ${slide.title}`, {
+                x: '20%', y: '75%', w: '60%', h: '10%',
+                fontSize: 18, align: 'center', color: NEO_COLORS.ink, bold: true, fontFace: FONTS.body
+            })
+
         } else {
-            // Default Content
+            // Generic Content (Bullets)
             if (slide.bullets && slide.bullets.length > 0) {
-                const bulletText = slide.bullets.map(b => ({ text: b, options: { bullet: { code: '2022' } } }))
-                pptSlide.addText(bulletText, {
-                    x: '6%', y: '22%', w: '88%', h: 4.8,
-                    fontSize: 20, color: '374151', lineSpacing: 36, valign: 'top', fontFace: 'Meiryo'
+                const bullets = slide.bullets.map(b => ({ text: b, options: { bullet: { code: '25AA', color: NEO_COLORS.purple } } })) // Square bullet
+                pptSlide.addText(bullets, {
+                    x: '8%', y: '22%', w: '84%', h: '62%',
+                    fontSize: 18, color: NEO_COLORS.ink, lineSpacing: 32, valign: 'top', fontFace: FONTS.body
                 })
             }
             if (slide.content) {
                 pptSlide.addText(slide.content, {
-                    x: '6%', y: '85%', w: '88%', h: 0.8,
-                    fontSize: 14, color: '6B7280', italic: true, fontFace: 'Meiryo'
+                    x: '8%', y: '22%', w: '84%', h: '62%',
+                    fontSize: 18, color: NEO_COLORS.ink, fontFace: FONTS.body, valign: 'top'
                 })
             }
         }
-
-        // Footer (Page Number)
-        pptSlide.addText(`${slide.title} - Meeting Summary`, {
-            x: '5%', y: '94%', w: '90%', h: 0.3,
-            fontSize: 10, color: '9CA3AF', align: 'center', fontFace: 'Meiryo'
-        })
     })
 
     await pres.writeFile({ fileName: `Meeting-Presentation-${new Date().toISOString().split('T')[0]}.pptx` })
