@@ -133,8 +133,21 @@ ${discussionContent.substring(0, 10000)}
 Requirements:
 - Output ONLY the mermaid code.
 - Do not include \`\`\`mermaid or \`\`\` tags.
-- Use safe IDs (no spaces or special chars in IDs).
 - Start with 'graph TD' or 'mindmap' or 'sequenceDiagram'.
+
+CRITICAL SYNTAX RULES:
+1. Node IDs must be alphanumeric only (e.g., A, B, Node1, Start, End). NO spaces, NO special characters.
+2. Node labels (text) containing Japanese, parentheses (), brackets [], or special characters MUST be wrapped in double quotes "".
+3. Example CORRECT syntax:
+   - A["夏派(冬実の意見)"]
+   - B["ProSummer: 賛成"]
+   - Start["開始"] --> End["終了"]
+4. Example INCORRECT syntax (DO NOT USE):
+   - A[夏派(冬実の意見)]  ❌ Missing quotes around Japanese text with parentheses
+   - ProSummer[夏派]  ❌ Node ID contains non-alphanumeric characters
+5. Always use this pattern: NodeID["Label Text"]
+
+Follow these rules strictly to avoid parse errors.
 `
 
     const result = await model.generateContent(prompt)
@@ -177,36 +190,62 @@ export async function generateSlides(discussionContent: string) {
     const model = genAI.getGenerativeModel({ model: 'gemini-2.5-pro' })
 
     const prompt = `
-Based on the following meeting discussion, generate a high-quality slide deck summary.
-The goal is to create a professional presentation that synthesizes the key insights, decisions, and future actions.
+    You are a top-tier business consultant creating a high-impact presentation deck based on a meeting transcript.
+    Your goal is to synthesize the meeting discussion into a professional, insightful, and visually structured presentation.
 
-Discussion content:
-${discussionContent.substring(0, 15000)}
+    Discussion content:
+    ${discussionContent.substring(0, 15000)}
 
-Instructions:
-1. **Synthesize, Don't Transcribe**: Do NOT just list what people said (e.g., avoid "Mr. Tanaka said..."). Instead, state the distinct point, decision, or insight directly.
-2. **Structure**: Create 4 to 6 slides following a logical flow (e.g., Agenda -> Key Issues -> Decisions -> Next Steps).
-3. **Conciseness (CRITICAL)**:
-   - **Slide Titles**: Max 25 characters (Japanese) or 10 words (English).
-   - **Bullet Points**: Max 4 bullets per slide.
-   - **Bullet Content**: Max 60 characters (Japanese) or 15 words (English) per bullet. Keep it punchy.
-   - **Content Body**: If used, keep it under 100 characters.
-4. **Language**: Output in the same language as the discussion (likely Japanese).
+    **Instructions:**
+    1.  **Language**: The output MUST be in **Japanese** (日本語). Do NOT use English unless it is a specific technical term.
+    2.  **Analyze, Don't Just Summarize**: Extract core conflicts, consensus points, strategic implications, and actionable next steps.
+    3.  **Structured Narrative**: Create a logical flow: Executive Summary -> Context/Problem -> Key Debate Points -> Decisions/Consensus -> Action Plan.
+    4.  **Slide Variety & Constraints**:
+        -   \`title\`: The main cover slide.
+        -   \`content\`: Standard slide with a title and bullet points (3-5 items).
+        -   \`split\`: A slide comparing two sides (e.g., Pros vs Cons, Idea A vs Idea B).
+        -   \`quote\`: A slide highlighting a powerful key insight. **MAX 40 characters**.
+        -   \`stat\`: A slide focusing on a key number or ONE word. **MAX 10 characters** (e.g., "150% Growth", "Unanimous"). NEVER long sentences.
+    5.  **Professional Tone**: Use authoritative, direct business Japanese. Avoid generic AI phrases.
 
-IMPORTANT: Output strictly as a JSON object with a "slides" array.
-Do not include \`\`\`json or markdown.
+    **JSON Output Format (Strict constraints):**
+    Return a SINGLE JSON Object with a "slides" array.
+    Do not include markdown formatting (\`\`\`json).
 
-Format:
-{
-  "slides": [
+    Schema:
     {
-      "title": "Short Impactful Title",
-      "bullets": ["Concise point 1", "Concise point 2"],
-      "content": "Optional short elaboration if absolutely necessary."
+      "slides": [
+        {
+          "type": "title",
+          "title": "Creating Value in Q3",
+          "subtitle": "Strategic Review Meeting",
+           "content": "2024-10-25 / Participants: Alice, Bob"
+        },
+        {
+          "type": "content",
+          "title": "Market Analysis",
+          "bullets": [
+             "Competitor A is gaining traction in the mid-market sector.",
+             "Our user retention has dropped by 5% due to UI complexity."
+          ]
+        },
+        {
+          "type": "split",
+          "title": "Proposed Solutions Comparison",
+          "leftTitle": "Option A: Aggressive Growth",
+          "left": ["High risk, high reward", "Requires 2M investment"],
+          "rightTitle": "Option B: Organic Stability",
+          "right": ["Low risk, steady growth", "No extra budget needed"]
+        },
+        {
+          "type": "stat",
+          "title": "Key Metric",
+          "content": "30% Increase",
+          "subtitle": "In User Retention"
+        }
+      ]
     }
-  ]
-}
-`
+    `
 
     const result = await model.generateContent(prompt)
     const response = await result.response

@@ -281,18 +281,15 @@ export function StreamingDiscussionView({
                             <NeoDialog>
                                 <NeoDialogTrigger asChild>
                                     <button className={styles.presentationTrigger}>
-                                        <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.2)', transition: 'background-color 0.3s' }} />
-                                        <div style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem' }}>
-                                            <Presentation size={48} color="rgba(255,255,255,0.8)" />
+                                        <div className={styles.presentationTriggerContent}>
+                                            <Presentation size={48} className={styles.presentationIcon} />
                                             <div className={styles.presentationTriggerTitle}>プレゼンテーションを表示</div>
                                             <p className={styles.presentationTriggerSubtitle}>クリックしてフルスクリーンで表示</p>
                                         </div>
                                     </button>
                                 </NeoDialogTrigger>
-                                <NeoDialogContent title="プレゼンテーションスライド" className={styles.dialogContent}>
-                                    <div style={{ width: '100%', height: '100%' }}>
-                                        <SlideViewer slides={initialResult.presentation.slides} />
-                                    </div>
+                                <NeoDialogContent title="プレゼンテーションスライド" className={styles.dialogContent} variant="presentation">
+                                    <SlideViewer slides={initialResult.presentation.slides} />
                                 </NeoDialogContent>
                             </NeoDialog>
                         </div>

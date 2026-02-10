@@ -23,26 +23,44 @@ NeoDialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 const NeoDialogContent = React.forwardRef<
     React.ElementRef<typeof DialogPrimitive.Content>,
-    React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { title?: string }
->(({ className, children, title, ...props }, ref) => (
+    React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { title?: string; variant?: 'default' | 'presentation' }
+>(({ className, children, title, variant = 'default', ...props }, ref) => (
     <NeoDialogPortal>
-        <NeoDialogOverlay />
+        <NeoDialogOverlay className={variant === 'presentation' ? styles.overlayPresentation : styles.overlay} style={variant === 'presentation' ? { backgroundColor: 'rgba(0,0,0,0.85)' } : undefined} />
         <DialogPrimitive.Content
             ref={ref}
-            className={`${styles.content} ${className || ''}`}
+            className={`${variant === 'presentation' ? styles.presentationContent : styles.content} ${className || ''}`}
             {...props}
         >
-            <div className={styles.header}>
-                <DialogPrimitive.Title className={styles.title}>
-                    {title || 'Dialog'}
-                </DialogPrimitive.Title>
-                <DialogPrimitive.Close className={styles.closeButton} aria-label="Close">
-                    <X size={20} />
-                </DialogPrimitive.Close>
-            </div>
-            <div className={styles.body}>
-                {children}
-            </div>
+            {variant === 'presentation' ? (
+                <>
+                    <div className={styles.presentationHeader}>
+                        <DialogPrimitive.Title className={styles.visuallyHidden}>
+                            {title || 'Presentation'}
+                        </DialogPrimitive.Title>
+                        <DialogPrimitive.Close className={styles.presentationCloseButton} aria-label="Close">
+                            <X size={24} />
+                        </DialogPrimitive.Close>
+                    </div>
+                    <div className={styles.presentationBody}>
+                        {children}
+                    </div>
+                </>
+            ) : (
+                <>
+                    <div className={styles.header}>
+                        <DialogPrimitive.Title className={styles.title}>
+                            {title || 'Dialog'}
+                        </DialogPrimitive.Title>
+                        <DialogPrimitive.Close className={styles.closeButton} aria-label="Close">
+                            <X size={20} />
+                        </DialogPrimitive.Close>
+                    </div>
+                    <div className={styles.body}>
+                        {children}
+                    </div>
+                </>
+            )}
         </DialogPrimitive.Content>
     </NeoDialogPortal>
 ))

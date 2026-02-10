@@ -7,6 +7,16 @@
     backdrop-filter: blur(2px);
 }
 
+.overlayPresentation {
+    background-color: rgba(0, 0, 0, 0.85);
+    /* Darker for presentation */
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    animation: fadeIn 0.2s ease-out;
+    backdrop-filter: blur(4px);
+}
+
 .content {
     position: fixed;
     top: 50%;
@@ -62,6 +72,71 @@
     padding: 1.5rem;
 }
 
+/* Presentation Variant */
+.presentationContent {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90vw;
+    /* Limit width to aspect ratio approx */
+    aspect-ratio: 16/9;
+    max-width: 1600px;
+    height: auto;
+    max-height: 95vh;
+    padding: 0;
+    border: none;
+    background: transparent;
+    z-index: 51;
+    animation: contentShow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: none;
+    outline: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.presentationHeader {
+    position: absolute;
+    top: -3rem;
+    right: 0;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: none;
+    z-index: 60;
+}
+
+.presentationBody {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.presentationCloseButton {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+    backdrop-filter: blur(4px);
+}
+
+.presentationCloseButton:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1);
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -71,6 +146,7 @@
         opacity: 1;
     }
 }
+
 
 @keyframes contentShow {
     from {
@@ -82,4 +158,16 @@
         opacity: 1;
         transform: translate(-50%, -50%) scale(1);
     }
+}
+
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
 }
