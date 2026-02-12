@@ -233,7 +233,7 @@ export function StreamingDiscussionView({
                 </div>
             ) : (
                 /* Content State (Streaming or Static) */
-                <div className={styles.streamingContainer}>
+                <div className={styles.streamingContent}>
                     <DiscussionViewer
                         content={displayContent}
                         verification={!isStreaming && initialResult ? initialResult.verification : null}

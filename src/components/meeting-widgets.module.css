@@ -369,6 +369,14 @@
     /* Fill available space */
 }
 
+.streamingContent {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: auto;
+    width: 100%;
+}
+
 .streamingHeader {
     display: flex;
     align-items: center;

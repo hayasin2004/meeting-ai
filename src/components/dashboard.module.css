@@ -5,6 +5,37 @@
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* 背景装飾 - 控えめなドットパターン */
+.container::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* アクセント装飾 - 右上 */
+.container::after {
+    content: '';
+    position: fixed;
+    top: 10%;
+    right: 5%;
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--accent-lime);
+    border-radius: 50%;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
 }
 
 /* Header */
@@ -14,6 +45,8 @@
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 1rem;
+    position: relative;
+    z-index: 1;
 }
 
 .titleSection h1 {
@@ -28,6 +61,12 @@
     font-size: 1rem;
 }
 
+.breadcrumb {
+    font-size: 0.875rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+
 .actions {
     display: flex;
     align-items: center;
@@ -40,6 +79,11 @@
     align-items: center;
     gap: 0.75rem;
     font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.adminUser:hover {
+    transform: translateY(-2px);
 }
 
 /* Tabs */
@@ -47,6 +91,8 @@
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    position: relative;
+    z-index: 1;
 }
 
 .tabsList {
@@ -65,6 +111,11 @@
     padding: 0.5rem 0;
     position: relative;
     cursor: pointer;
+    transition: color 0.2s;
+}
+
+.tabButton:hover {
+    color: var(--ink);
 }
 
 .tabButtonActive {
@@ -81,6 +132,17 @@
     width: 100%;
     height: 3px;
     background-color: var(--accent-lime);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
 }
 
 /* Stats */
@@ -89,6 +151,8 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
     margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
 }
 
 .statLabel {
@@ -111,11 +175,27 @@
     font-size: 1.125rem;
     font-weight: 700;
     margin-bottom: 1rem;
+    position: relative;
+    padding-left: 1rem;
+}
+
+.sectionTitle::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 1.5rem;
+    background-color: var(--accent-lime);
+    border-radius: 2px;
 }
 
 .meetingList {
     display: flex;
     flex-direction: column;
+    position: relative;
+    z-index: 1;
 }
 
 .emptyState {

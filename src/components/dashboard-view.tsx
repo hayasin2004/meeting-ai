@@ -11,6 +11,9 @@ import { ProfileEditDialog } from '@/components/profile-edit-dialog'
 import { DMChatView } from '@/components/dm-chat-view'
 import { UserPickerDialog } from '@/components/user-picker-dialog'
 import { MeetingListRow } from '@/components/meeting-list-row'
+import { BackgroundDecorations } from '@/components/neo/BackgroundDecorations'
+import { NeoTape } from '@/components/neo/NeoTape'
+import { MarkerHighlight } from '@/components/neo/MarkerHighlight'
 import styles from './dashboard.module.css'
 
 interface DashboardViewProps {
@@ -44,6 +47,9 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
 
     return (
         <div className={styles.container}>
+            {/* Background Decorations */}
+            <BackgroundDecorations />
+
             {/* Header Section */}
             <div className={styles.header}>
                 <div className={styles.titleSection}>
@@ -66,30 +72,45 @@ export function DashboardView({ meetings, currentProfile, users, recentConversat
                         className={`${styles.tabButton} ${activeTab === 'overview' ? styles.tabButtonActive : ''}`}
                         onClick={() => setActiveTab('overview')}
                     >
-                        ダッシュボード
+                        <MarkerHighlight color={activeTab === 'overview' ? 'var(--accent-lime)' : 'transparent'}>
+                            ダッシュボード
+                        </MarkerHighlight>
                     </button>
                     <button
                         className={`${styles.tabButton} ${activeTab === 'profile' ? styles.tabButtonActive : ''}`}
                         onClick={() => setActiveTab('profile')}
                     >
-                        プロフィール
+                        <MarkerHighlight color={activeTab === 'profile' ? 'var(--accent-cyan)' : 'transparent'}>
+                            プロフィール
+                        </MarkerHighlight>
                     </button>
                 </div>
 
                 {/* Overview Tab (Meetings) */}
                 {activeTab === 'overview' && (
-                    <div className="space-y-6">
+                    <div className="space-y-6" style={{ position: 'relative', zIndex: 1 }}>
                         {/* Stats Grid */}
                         <div className={styles.statsGrid}>
-                            <NeoCard style={{ padding: '1.5rem' }}>
+                            <NeoCard style={{ padding: '1.5rem', position: 'relative', paddingTop: '2.5rem' }}>
+                                <NeoTape
+                                    position="top-left"
+                                    color="var(--accent-cyan)"
+                                    style={{ top: '10px', left: '-40px' }}
+                                />
                                 <div className={styles.statLabel}>総会議数</div>
                                 <div className={styles.statNumber}>{totalMeetings}</div>
                             </NeoCard>
-                            <NeoCard style={{ padding: '1.5rem', backgroundColor: 'var(--accent-purple)', color: 'white', border: '2px solid black' }}>
+                            <NeoCard style={{ padding: '1.5rem', backgroundColor: 'var(--accent-purple)', color: 'white', border: '2px solid black', position: 'relative' }}>
+                                <NeoTape position="bottom-right" color="var(--accent-yellow)" />
                                 <div className={styles.statLabel} style={{ color: 'rgba(255,255,255,0.9)' }}>節約時間</div>
                                 <div className={styles.statNumber} style={{ color: 'white' }}>{hoursSaved}</div>
                             </NeoCard>
-                            <NeoCard style={{ padding: '1.5rem' }}>
+                            <NeoCard style={{ padding: '1.5rem', position: 'relative' }}>
+                                <NeoTape
+                                    position="bottom-right"
+                                    color="var(--accent-lime)"
+                                    style={{ bottom: '-5px', right: '-25px' }}
+                                />
                                 <div className={styles.statLabel}>アクティブAI</div>
                                 <div className={styles.statNumber}>{activeAgents}</div>
                             </NeoCard>

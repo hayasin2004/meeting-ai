@@ -58,39 +58,43 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                 </div>
 
                 {/* Agents Section */}
-                <div>
+                <div className={`${styles.sidebarWidget} ${styles.agentsWidget}`}>
                     <div className={styles.sectionTitle}>
                         <span>参加AI</span>
                         <span className={styles.count}>{meeting.participants.length}</span>
                     </div>
-                    {meeting.participants.length === 0 ? (
-                        <p className={styles.emptyStateText}>参加しているAIはいません。</p>
-                    ) : (
-                        <ul className={styles.list}>
-                            {meeting.participants.map((participant: { id: string; name: string; role: string }) => (
-                                <li key={participant.id} className={styles.listItem}>
-                                    <div className={styles.participantItem}>
-                                        <div className={styles.avatar} style={{ backgroundColor: getColorForPersona(participant.name) }}>
-                                            {participant.name.charAt(0)}
+
+                    <div className={styles.widgetScrollArea}>
+                        {meeting.participants.length === 0 ? (
+                            <p className={styles.emptyStateText}>参加しているAIはいません。</p>
+                        ) : (
+                            <ul className={styles.list}>
+                                {meeting.participants.map((participant: { id: string; name: string; role: string }) => (
+                                    <li key={participant.id} className={styles.listItem}>
+                                        <div className={styles.participantItem}>
+                                            <div className={styles.avatar} style={{ backgroundColor: getColorForPersona(participant.name) }}>
+                                                {participant.name.charAt(0)}
+                                            </div>
+                                            <div>
+                                                <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{participant.name}</div>
+                                                <div style={{ fontSize: '0.75rem', color: '#666' }}>{participant.role}</div>
+                                            </div>
                                         </div>
-                                        <div>
-                                            <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{participant.name}</div>
-                                            <div style={{ fontSize: '0.75rem', color: '#666' }}>{participant.role}</div>
-                                        </div>
-                                    </div>
-                                    {isOwner && (
-                                        <form action={deleteParticipant.bind(null, participant.id, meeting.id)}>
-                                            <button type="submit" style={{ opacity: 0.5, cursor: 'pointer', border: 'none', background: 'none' }}>
-                                                <Trash2 size={14} />
-                                            </button>
-                                        </form>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
-                    )}
+                                        {isOwner && (
+                                            <form action={deleteParticipant.bind(null, participant.id, meeting.id)}>
+                                                <button type="submit" style={{ opacity: 0.5, cursor: 'pointer', border: 'none', background: 'none' }}>
+                                                    <Trash2 size={14} />
+                                                </button>
+                                            </form>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+
                     {isOwner && (
-                        <form action={addParticipantWithId} style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                        <form action={addParticipantWithId} style={{ marginTop: 'auto', paddingTop: '0.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                             <div style={{ display: 'flex', gap: '0.5rem' }}>
                                 <input name="name" placeholder="名前" required className={styles.input} style={{ width: '40%', fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
                                 <input name="role" placeholder="役割 (例: 批判的)" required className={styles.input} style={{ flex: 1, fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
@@ -103,16 +107,15 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                 </div>
 
                 {/* Agenda Section */}
-                <div>
+                <div className={`${styles.sidebarWidget} ${styles.agendaWidget}`}>
                     <div className={styles.sectionTitle}>
                         <span>議題</span>
                     </div>
-                    {/* Floating List Items instead of Card for Pop Look? Or NeoCard? Let's use NeoCard but transparent or white */}
-                    <NeoCard style={{ padding: '1rem', border: '2px solid black', boxShadow: '4px 4px 0 black' }}>
+                    <div className={styles.widgetScrollArea}>
                         <ul className={styles.list}>
                             {meeting.agendaItems.map((item: { id: string; content: string }) => (
-                                <li key={item.id} style={{ fontSize: '1rem', fontWeight: 700, display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px dashed #ccc' }}>
-                                    {item.content}
+                                <li key={item.id} className={styles.listItem}>
+                                    <div style={{ fontSize: '1rem', fontWeight: 700 }}>{item.content}</div>
                                     {isOwner && (
                                         <form action={deleteAgendaItem.bind(null, item.id, meeting.id)}>
                                             <button type="submit" style={{ opacity: 0.5, cursor: 'pointer', border: 'none', background: 'none' }}>
@@ -123,13 +126,13 @@ export default async function MeetingDetailsPage({ params }: { params: Promise<{
                                 </li>
                             ))}
                         </ul>
-                        {isOwner && (
-                            <form action={addAgendaItemWithId} style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem' }}>
-                                <input name="content" placeholder="議題を追加..." required className={styles.input} style={{ flex: 1, fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
-                                <NeoButton type="submit" size="sm" style={{ padding: '0 0.75rem' }}><Plus size={16} /></NeoButton>
-                            </form>
-                        )}
-                    </NeoCard>
+                    </div>
+                    {isOwner && (
+                        <form action={addAgendaItemWithId} style={{ marginTop: 'auto', paddingTop: '0.5rem', display: 'flex', gap: '0.5rem' }}>
+                            <input name="content" placeholder="議題を追加..." required className={styles.input} style={{ flex: 1, fontSize: '0.9rem', border: '2px solid black', padding: '0.5rem' }} />
+                            <NeoButton type="submit" size="sm" style={{ padding: '0 0.75rem' }}><Plus size={16} /></NeoButton>
+                        </form>
+                    )}
                 </div>
             </div>
 
